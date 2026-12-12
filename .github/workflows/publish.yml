@@ -1,0 +1,56 @@
+name: Publish to TER
+
+# Uploads a release to the TYPO3 Extension Repository (extensions.typo3.org).
+# Runs for every version tag (v1.2.3) or manually for an existing tag.
+# Needs the repository secret TYPO3_API_TOKEN (typo3.org access token with extension:read and extension:write).
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to publish, e.g. v0.1.0'
+        required: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      TYPO3_EXTENSION_KEY: slotwise
+      TYPO3_API_TOKEN: ${{ secrets.TYPO3_API_TOKEN }}
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - name: Check tag
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Tag $TAG is not a version like v1.2.3"; exit 1
+          fi
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
+          fetch-depth: 0
+
+      - name: Check version in ext_emconf.php
+        run: grep -q "'version' => '$VERSION'" ext_emconf.php || { echo "ext_emconf.php has another version than $VERSION"; exit 1; }
+
+      - name: Upload comment
+        run: |
+          COMMENT=$(git tag -n99 -l "$TAG" | sed "s/^$TAG[ ]*//")
+          [ -n "$COMMENT" ] || COMMENT="Release $VERSION, see https://github.com/andrelindner/slotwise/releases/tag/$TAG"
+          { echo 'COMMENT<<EOF'; echo "$COMMENT"; echo 'EOF'; } >> "$GITHUB_ENV"
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: intl, mbstring, json, zip, curl
+          tools: composer:v2
+
+      - name: Install tailor
+        run: composer global require typo3/tailor --prefer-dist --no-progress
+
+      - name: Publish to TER
+        run: php ~/.composer/vendor/bin/tailor ter:publish --comment "$COMMENT" "$VERSION"
