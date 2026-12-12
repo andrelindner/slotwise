@@ -1,0 +1,5 @@
+/.Build/
+/vendor/
+/composer.lock
+/Documentation-GENERATED-temp/
+.DS_Store

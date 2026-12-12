@@ -1,0 +1,65 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+<f:section name="Content">
+<f:render partial="Backend/Tabs" arguments="{tabs: tabs}" />
+<div class="tk tk-edit">
+    <p><a href="{backUrl}">← Team &amp; Räume</a></p>
+    <h1><f:if condition="{values.uid}"><f:then>{values.title}</f:then><f:else>Neuer Eintrag</f:else></f:if></h1>
+    <f:if condition="{error}"><f:be.infobox state="2" title="Nicht gespeichert">{error}</f:be.infobox></f:if>
+
+    <form method="post" action="{saveUrl}" class="tk-form">
+        <input type="hidden" name="resource[uid]" value="{values.uid}">
+        <div class="tk-form-row">
+            <div class="form-group">
+                <label class="form-label" for="tk-title">Name</label>
+                <input class="form-control" id="tk-title" name="resource[title]" value="{values.title}" required maxlength="255" placeholder="z. B. Therapeutin 1 oder Raum 2">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="tk-email">E-Mail für Benachrichtigungen <span class="text-body-secondary">(optional)</span></label>
+                <input class="form-control" type="email" id="tk-email" name="resource[email]" value="{values.email}" maxlength="255">
+            </div>
+        </div>
+
+        <fieldset class="tk-fieldset">
+            <legend>Arbeitszeiten</legend>
+            <p class="tk-help">Freie Tage leer lassen. Für eine Pause am Tag das zweite Zeitfenster nutzen (z. B. 10–14 und 15–20 Uhr).</p>
+            <div class="tk-hours">
+                <f:for each="{values.hours}" as="day" key="weekday">
+                    <div class="tk-hours-row">
+                        <span class="tk-hours-day">{day.name}</span>
+                        <f:for each="{day.ranges}" as="range" key="i">
+                            <span class="tk-hours-range{f:if(condition: '{i} == 1', then: ' tk-hours-range--second')}">
+                                <input class="form-control" type="time" step="900" name="resource[hours][{weekday}][{i}][from]" value="{range.from}" aria-label="{day.name} von">
+                                <span aria-hidden="true">–</span>
+                                <input class="form-control" type="time" step="900" name="resource[hours][{weekday}][{i}][to]" value="{range.to}" aria-label="{day.name} bis">
+                            </span>
+                        </f:for>
+                        <button type="button" class="btn btn-default btn-sm" data-tk-clear-day title="Frei" aria-label="{day.name} frei">frei</button>
+                    </div>
+                </f:for>
+            </div>
+            <button type="button" class="btn btn-default btn-sm" data-tk-copy-monday>Montag auf alle Werktage übertragen</button>
+        </fieldset>
+
+        <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" name="resource[active]" value="1" id="tk-active"{f:if(condition: values.active, then: ' checked')}>
+            <label class="form-check-label" for="tk-active">Buchbar (aus = erscheint weder online noch im Kalender)</label>
+        </div>
+        <p class="tk-help">Für Urlaub oder Krankheit bitte den Reiter „Urlaub &amp; Schließtage“ nutzen.</p>
+
+        <div class="tk-form-actions">
+            <button type="submit" class="btn btn-primary">Speichern</button>
+            <a href="{backUrl}" class="btn btn-default">Abbrechen</a>
+        </div>
+    </form>
+
+    <f:if condition="{values.uid}">
+        <form method="post" action="{deleteUrl}" class="tk-delete">
+            <input type="hidden" name="uid" value="{values.uid}">
+            <button class="btn btn-danger btn-sm" data-tk-confirm="„{values.title}“ löschen?">Eintrag löschen</button>
+        </form>
+    </f:if>
+</div>
+<f:asset.module identifier="@andrelindner/slotwise/calendar.js" />
+</f:section>
+</html>

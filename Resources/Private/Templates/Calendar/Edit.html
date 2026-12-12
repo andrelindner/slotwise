@@ -1,0 +1,128 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+
+<f:section name="Content">
+<div class="tk tk-edit">
+    <h1><f:if condition="{booking}"><f:then>Termin von {booking.name}</f:then><f:else>Neuer Termin</f:else></f:if></h1>
+
+    <f:if condition="{booking}">
+        <div class="tk-status-card tk-status-card--{booking.statusKey}">
+            <p class="tk-status-line">
+                <span class="tk-status-pill tk-booking--{booking.statusKey}">{booking.statusLabel}</span>
+                <strong>{booking.date}, {booking.time}</strong>
+            </p>
+            <p>
+                {booking.service}<f:if condition="{booking.resource}"> · {resourceLabel}: {booking.resource}</f:if><br>
+                <f:if condition="{booking.phone}"><a href="tel:{booking.phone}">{booking.phone}</a></f:if>
+                <f:if condition="{booking.email}"><f:if condition="{booking.phone}"> · </f:if><a href="mailto:{booking.email}">{booking.email}</a></f:if>
+            </p>
+            <p class="text-body-secondary">
+                <f:if condition="{booking.backend}"><f:then>Im Backend eingetragen</f:then><f:else>Online angefragt</f:else></f:if><f:if condition="{booking.created}"> am {booking.created}</f:if>
+            </p>
+            <form method="post" action="{statusUrl}" class="tk-status-form">
+                <input type="hidden" name="uid" value="{uid}">
+                <div class="tk-status-buttons">
+                    <f:if condition="{booking.requested}">
+                        <button class="btn btn-success" name="status" value="1">Bestätigen</button>
+                    </f:if>
+                    <f:if condition="{booking.active}">
+                        <f:then>
+                            <button class="btn btn-default" name="status" value="2" data-tk-confirm="Termin absagen? Die Zeit wird wieder frei.">Absagen (durch uns)</button>
+                            <button class="btn btn-default" name="status" value="3" data-tk-confirm="Als „von der Kundin abgesagt“ markieren? Die Zeit wird wieder frei.">Kundin hat abgesagt</button>
+                        </f:then>
+                        <f:else>
+                            <button class="btn btn-default" name="status" value="1">Wieder eintragen (bestätigt)</button>
+                        </f:else>
+                    </f:if>
+                </div>
+                <f:if condition="{booking.hasEmail}">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="notify" value="1" id="tk-status-notify" checked>
+                        <label class="form-check-label" for="tk-status-notify">Kundin per E-Mail informieren (bei Bestätigen und Absagen)</label>
+                    </div>
+                </f:if>
+            </form>
+        </div>
+        <h2>Ändern</h2>
+    </f:if>
+
+    <f:if condition="{error}">
+        <f:be.infobox state="2" title="Nicht gespeichert">{error}</f:be.infobox>
+    </f:if>
+
+    <form method="post" action="{saveUrl}" class="tk-form">
+        <input type="hidden" name="termin[uid]" value="{uid}">
+        <div class="tk-form-row">
+            <div class="form-group">
+                <label class="form-label" for="tk-date">Datum</label>
+                <input class="form-control" type="date" id="tk-date" name="termin[date]" value="{values.date}" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="tk-time">Uhrzeit</label>
+                <input class="form-control" type="time" id="tk-time" name="termin[time]" value="{values.time}" step="{interval}" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="tk-resource">{resourceLabel}</label>
+                <select class="form-select" id="tk-resource" name="termin[resource]" required>
+                    <f:for each="{resources}" as="resource">
+                        <option value="{resource.uid}"{f:if(condition: '{resource.uid} == {values.resource}', then: ' selected')}>{resource.title}</option>
+                    </f:for>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="tk-variant">Behandlung und Dauer</label>
+            <select class="form-select" id="tk-variant" name="termin[variant]" required>
+                <option value="">Bitte wählen</option>
+                <f:for each="{services}" as="service">
+                    <optgroup label="{service.title}">
+                        <f:for each="{service.variants}" as="variant">
+                            <option value="{variant.uid}"{f:if(condition: '{variant.uid} == {values.variant}', then: ' selected')}>{service.title}, {variant.displayLabel}<f:if condition="{variant.price}"> ({variant.price})</f:if></option>
+                        </f:for>
+                    </optgroup>
+                </f:for>
+            </select>
+        </div>
+        <div class="tk-form-row">
+            <div class="form-group">
+                <label class="form-label" for="tk-name">Name</label>
+                <input class="form-control" type="text" id="tk-name" name="termin[name]" value="{values.name}" required maxlength="255" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="tk-phone">Telefon</label>
+                <input class="form-control" type="tel" id="tk-phone" name="termin[phone]" value="{values.phone}" maxlength="64" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="tk-email">E-Mail <span class="text-body-secondary">(optional)</span></label>
+                <input class="form-control" type="email" id="tk-email" name="termin[email]" value="{values.email}" maxlength="255" autocomplete="off">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="tk-note">Notiz</label>
+            <textarea class="form-control" id="tk-note" name="termin[note]" rows="3">{values.note}</textarea>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="termin[notify]" value="1" id="tk-notify"{f:if(condition: values.notify, then: ' checked')}>
+            <label class="form-check-label" for="tk-notify">
+                <f:if condition="{booking}">
+                    <f:then>Kundin per E-Mail informieren, wenn sich Zeit oder {resourceLabel} ändern</f:then>
+                    <f:else>Bestätigung per E-Mail an die Kundin senden (wenn eine E-Mail-Adresse angegeben ist)</f:else>
+                </f:if>
+            </label>
+        </div>
+        <f:if condition="{offerOutside}">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="termin[allowOutside]" value="1" id="tk-outside"{f:if(condition: values.allowOutside, then: ' checked')}>
+                <label class="form-check-label" for="tk-outside">Trotzdem eintragen (außerhalb der Arbeitszeit oder an einem Schließtag)</label>
+            </div>
+        </f:if>
+        <div class="tk-form-actions">
+            <button type="submit" class="btn btn-primary"><f:if condition="{booking}"><f:then>Speichern</f:then><f:else>Termin eintragen</f:else></f:if></button>
+            <a href="{returnUrl}" class="btn btn-default">Abbrechen</a>
+        </div>
+    </form>
+</div>
+<f:asset.module identifier="@andrelindner/slotwise/calendar.js" />
+</f:section>
+</html>

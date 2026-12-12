@@ -1,0 +1,7 @@
+plugin.tx_slotwise {
+  view {
+    templateRootPaths.0 = EXT:slotwise/Resources/Private/Templates/
+    partialRootPaths.0 = EXT:slotwise/Resources/Private/Partials/
+    layoutRootPaths.0 = EXT:slotwise/Resources/Private/Layouts/
+  }
+}

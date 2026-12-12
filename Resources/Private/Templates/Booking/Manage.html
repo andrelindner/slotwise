@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="main">
+  <div class="tx-slotwise__result">
+    <f:if condition="{booking}">
+      <f:then>
+        <h2 class="tx-slotwise__result-title">Terminanfrage</h2>
+        <f:if condition="{message}"><p class="tx-slotwise__ok" role="status">{message}</p></f:if>
+        <f:render partial="Summary" arguments="{booking: booking, config: {chooseResource: 1, resourceLabel: config.resourceLabel}, showStatus: 1}" />
+        <dl class="tx-slotwise__summary">
+          <div><dt>Name</dt><dd>{booking.name}</dd></div>
+          <div><dt>E-Mail</dt><dd><a href="mailto:{booking.email}">{booking.email}</a></dd></div>
+          <f:if condition="{booking.phone}"><div><dt>Telefon</dt><dd><a href="tel:{booking.phone}">{booking.phone}</a></dd></div></f:if>
+          <f:if condition="{booking.note}"><div><dt>Nachricht</dt><dd>{booking.note -> f:format.nl2br()}</dd></div></f:if>
+        </dl>
+        <f:if condition="{open}">
+          <f:form action="manage" method="post" class="tx-slotwise__actions">
+            <f:form.hidden name="token" value="{token}" />
+            <f:if condition="{booking.status} == 0"><button type="submit" name="tx_slotwise_booking[do]" value="confirm" class="tx-slotwise__submit">Bestätigen</button></f:if>
+            <button type="submit" name="tx_slotwise_booking[do]" value="decline" class="tx-slotwise__submit tx-slotwise__submit--secondary">Absagen</button>
+          </f:form>
+        </f:if>
+      </f:then>
+      <f:else><p class="tx-slotwise__notice">Dieser Link ist ungültig.</p></f:else>
+    </f:if>
+  </div>
+</f:section>
+</html>

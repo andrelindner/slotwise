@@ -1,0 +1,118 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+    data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+
+<f:section name="Content">
+<f:if condition="{notConfigured}">
+    <f:then>
+        <h1>Termine</h1>
+        <f:be.infobox state="1" title="Terminbuchung nicht eingerichtet">
+            In den Site-Einstellungen ist kein Ordner für die Terminbuchung (slotwise.storagePid) eingetragen.
+        </f:be.infobox>
+    </f:then>
+    <f:else>
+        <f:asset.module identifier="@andrelindner/slotwise/calendar.js" />
+        <f:render partial="Backend/Tabs" arguments="{tabs: tabs}" />
+        <div class="tk" data-explicit-view="{f:if(condition: explicitView, then: '1', else: '0')}" data-day-url="{urls.day}"
+             data-new-url="{newUrl}" data-min-minute="{minMinute}" data-ppm="{ppm}" data-interval="{interval}">
+
+            <div class="tk-toolbar">
+                <h1 class="tk-title">{title}</h1>
+                <div class="tk-nav">
+                    <div class="btn-group" role="group" aria-label="Zeitraum">
+                        <a class="btn btn-default" href="{urls.prev}" title="Zurück" aria-label="Zurück"><core:icon identifier="actions-chevron-left" /></a>
+                        <a class="btn btn-default" href="{urls.today}">Heute</a>
+                        <a class="btn btn-default" href="{urls.next}" title="Weiter" aria-label="Weiter"><core:icon identifier="actions-chevron-right" /></a>
+                    </div>
+                    <div class="btn-group" role="group" aria-label="Ansicht">
+                        <a class="btn btn-default{f:if(condition: '{mode} == \'day\'', then: ' active')}" href="{urls.day}">Tag</a>
+                        <a class="btn btn-default{f:if(condition: '{mode} == \'week\'', then: ' active')}" href="{urls.week}">Woche</a>
+                    </div>
+                    <f:if condition="{resourceOptions}">
+                        <div class="btn-group tk-filter" role="group" aria-label="{resourceLabel}">
+                            <f:for each="{resourceOptions}" as="option">
+                                <a class="btn btn-default{f:if(condition: option.active, then: ' active')}" href="{option.url}">{option.title}</a>
+                            </f:for>
+                        </div>
+                    </f:if>
+                </div>
+            </div>
+
+            <f:if condition="{requests}">
+                <div class="tk-requests">
+                    <h2>Offene Anfragen <span class="badge badge-warning">{requests -> f:count()}</span></h2>
+                    <ul>
+                        <f:for each="{requests}" as="request">
+                            <li>
+                                <a href="{request.editUrl}">
+                                    <strong>{request.date}, {request.start} Uhr</strong>
+                                    <span>{request.name} · {request.service}<f:if condition="{request.resource}"> · {request.resource}</f:if></span>
+                                </a>
+                            </li>
+                        </f:for>
+                    </ul>
+                </div>
+            </f:if>
+
+            <p class="tk-hint">Auf eine freie Stelle im Kalender klicken, um dort einen Termin einzutragen. Ein Klick auf einen Termin öffnet ihn.</p>
+
+            <div class="tk-scroll">
+                <div class="tk-grid tk-grid--{mode}" style="--tk-days: {days -> f:count()}; --tk-lanes: {laneCount};">
+                    <div class="tk-head tk-head--corner"></div>
+                    <f:for each="{days}" as="day">
+                        <div class="tk-head{f:if(condition: day.isToday, then: ' is-today')}">
+                            <a href="{day.dayUrl}" class="tk-day-link" title="{day.longLabel}">
+                                <span class="tk-weekday">{day.weekday}</span> <span class="tk-date">{day.label}</span>
+                            </a>
+                            <f:for each="{day.closures}" as="closure">
+                                <span class="tk-closure-label" title="Urlaub / Schließtag">{f:if(condition: closure.title, then: closure.title, else: 'geschlossen')}</span>
+                            </f:for>
+                            <f:if condition="{laneCount} > 1">
+                                <div class="tk-lane-heads">
+                                    <f:for each="{day.lanes}" as="lane"><span>{lane.title}</span></f:for>
+                                </div>
+                            </f:if>
+                        </div>
+                    </f:for>
+
+                    <div class="tk-axis" style="height: {height}px">
+                        <f:for each="{axis}" as="mark"><span style="top: {mark.top}px">{mark.label}</span></f:for>
+                    </div>
+                    <f:for each="{days}" as="day">
+                        <div class="tk-day{f:if(condition: day.isToday, then: ' is-today')}" style="height: {height}px">
+                            <f:for each="{axis}" as="mark"><i class="tk-line" style="top: {mark.top}px"></i></f:for>
+                            <f:for each="{day.lanes}" as="lane">
+                                <div class="tk-lane{f:if(condition: lane.closed, then: ' is-closed')}" data-date="{day.date}" data-resource="{lane.uid}"
+                                     title="{lane.title}">
+                                    <f:for each="{lane.open}" as="open"><i class="tk-open" style="top: {open.top}px; height: {open.height}px"></i></f:for>
+                                    <f:for each="{lane.bookings}" as="b">
+                                        <a href="{b.editUrl}" class="tk-booking tk-booking--{b.statusKey}{f:if(condition: b.past, then: ' is-past')}"
+                                           style="top: {b.top}px; height: {b.height}px; --tk-buffer: {b.buffer}px"
+                                           title="{b.time} Uhr · {b.name} · {b.service} · {b.statusLabel}{f:if(condition: b.backend, then: ' · im Backend eingetragen')}">
+                                            <span class="tk-booking-time">{b.time}</span>
+                                            <span class="tk-booking-name">{b.name}</span>
+                                            <span class="tk-booking-service">{b.service}</span>
+                                            <f:if condition="{b.status} == 0"><span class="tk-booking-badge">Anfrage</span></f:if>
+                                        </a>
+                                    </f:for>
+                                </div>
+                            </f:for>
+                            <f:if condition="{day.nowLine}"><i class="tk-now" style="top: {day.nowLine}px"></i></f:if>
+                        </div>
+                    </f:for>
+                </div>
+            </div>
+
+            <ul class="tk-legend">
+                <li><i class="tk-booking--requested"></i> Anfrage (noch bestätigen)</li>
+                <li><i class="tk-booking--confirmed"></i> bestätigt</li>
+                <li><i class="tk-booking--declined"></i> abgesagt / storniert</li>
+                <li><i class="tk-legend-open"></i> Arbeitszeit</li>
+                <li><i class="tk-legend-buffer"></i> Pufferzeit</li>
+            </ul>
+        </div>
+    </f:else>
+</f:if>
+</f:section>
+</html>

@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="main">
+  <div class="tx-slotwise__result" role="status">
+    <f:if condition="{instant}">
+      <f:then>
+        <h2 class="tx-slotwise__result-title">Ihr Termin ist gebucht.</h2>
+        <p>Die Bestätigung mit Kalendereintrag ist unterwegs an <strong>{booking.email}</strong>.</p>
+      </f:then>
+      <f:else>
+        <h2 class="tx-slotwise__result-title">Danke, Ihre Anfrage ist eingegangen.</h2>
+        <p>Wir halten die Zeit für Sie frei und bestätigen so schnell wie möglich per E-Mail<f:if condition="{booking.email}"> an <strong>{booking.email}</strong></f:if>.</p>
+      </f:else>
+    </f:if>
+    <f:if condition="{booking}"><f:render partial="Summary" arguments="{booking: booking, config: config}" /></f:if>
+    <p class="tx-slotwise__small">Keine Mail bekommen? Bitte auch im Spam-Ordner nachsehen.<f:render partial="Phone" arguments="{config: config}" /></p>
+  </div>
+</f:section>
+</html>

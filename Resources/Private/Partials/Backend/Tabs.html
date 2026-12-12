@@ -1,0 +1,7 @@
+<f:if condition="{tabs}">
+    <nav class="tk-tabs" aria-label="Bereiche">
+        <f:for each="{tabs}" as="tab">
+            <a href="{tab.url}" class="tk-tab{f:if(condition: tab.active, then: ' is-active')}" aria-current="{f:if(condition: tab.active, then: 'page', else: 'false')}">{tab.title}</a>
+        </f:for>
+    </nav>
+</f:if>

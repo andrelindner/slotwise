@@ -1,0 +1,17 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  AndreLindner\Slotwise\:
+    resource: '../Classes/*'
+
+  AndreLindner\Slotwise\Hooks\BookingStatusHook:
+    public: true
+
+  AndreLindner\Slotwise\Command\CleanupCommand:
+    tags:
+      - name: console.command
+        command: 'slotwise:cleanup'
+        description: 'Löscht vergangene Buchungen nach der eingestellten Aufbewahrungsfrist'

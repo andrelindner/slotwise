@@ -1,0 +1,38 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+<f:section name="Content">
+<f:render partial="Backend/Tabs" arguments="{tabs: tabs}" />
+<div class="tk tk-manage">
+    <div class="tk-manage-head">
+        <div>
+            <h1>Leistungen</h1>
+            <p class="tk-intro">Was online gebucht werden kann, mit Dauer und Preis. Inaktive Leistungen sind online nicht sichtbar.</p>
+        </div>
+        <a href="{newUrl}" class="btn btn-primary">Neue Leistung</a>
+    </div>
+    <f:if condition="{services}">
+        <f:then>
+            <ul class="tk-cards">
+                <f:for each="{services}" as="service" iteration="it">
+                    <li class="tk-card{f:if(condition: service.active, else: ' is-inactive')}">
+                        <a href="{service.editUrl}" class="tk-card-main">
+                            <strong class="tk-card-title">{service.title}</strong>
+                            <f:if condition="{service.active}"><f:else><span class="tk-pill">inaktiv</span></f:else></f:if>
+                            <span class="tk-card-meta">{service.durations}<f:if condition="{service.prices}"> · {service.prices}</f:if></span>
+                            <span class="tk-card-meta">{resourceLabel}: {service.who}</span>
+                        </a>
+                        <form method="post" action="{moveUrl}" class="tk-card-order">
+                            <input type="hidden" name="uid" value="{service.uid}">
+                            <button class="btn btn-sm btn-default" name="direction" value="-1" title="Nach oben" aria-label="{service.title} nach oben"{f:if(condition: it.isFirst, then: ' disabled')}>↑</button>
+                            <button class="btn btn-sm btn-default" name="direction" value="1" title="Nach unten" aria-label="{service.title} nach unten"{f:if(condition: it.isLast, then: ' disabled')}>↓</button>
+                        </form>
+                    </li>
+                </f:for>
+            </ul>
+        </f:then>
+        <f:else><p>Noch keine Leistungen angelegt.</p></f:else>
+    </f:if>
+    <p class="tk-intro">Nach jeder Behandlung bleiben standardmäßig {defaultBuffer} Minuten frei (Pufferzeit). Pro Leistung lässt sich das ändern.</p>
+</div>
+</f:section>
+</html>

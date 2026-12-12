@@ -1,0 +1,25 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Erledigte Schritte sind Links zurück, solange die Buchung noch nicht abgeschickt ist (step 2 und 3).</f:comment>
+<ol class="tx-slotwise__steps" aria-label="Schritte der Buchung">
+  <f:if condition="{step} == 1">
+    <f:then><li class="is-current" aria-current="step"><span>1</span> Behandlung</li></f:then>
+    <f:else if="{step} < 4">
+      <li class="is-done"><f:link.action action="list" arguments="{service: service.uid}" class="tx-slotwise__step-link" title="Behandlung oder Dauer ändern"><span>1</span> Behandlung</f:link.action></li>
+    </f:else>
+    <f:else><li class="is-done"><span>1</span> Behandlung</li></f:else>
+  </f:if>
+  <f:if condition="{step} == 2">
+    <f:then><li class="is-current" aria-current="step"><span>2</span> Termin</li></f:then>
+    <f:else if="{step} == 3">
+      <li class="is-done"><f:link.action action="slots" arguments="{variant: variant.uid, from: dayParam, date: dayParam, resource: resource}" class="tx-slotwise__step-link" title="Tag oder Uhrzeit ändern"><span>2</span> Termin</f:link.action></li>
+    </f:else>
+    <f:else if="{step} > 3"><li class="is-done"><span>2</span> Termin</li></f:else>
+    <f:else><li><span>2</span> Termin</li></f:else>
+  </f:if>
+  <f:if condition="{step} == 3">
+    <f:then><li class="is-current" aria-current="step"><span>3</span> Angaben</li></f:then>
+    <f:else if="{step} > 3"><li class="is-done"><span>3</span> Angaben</li></f:else>
+    <f:else><li><span>3</span> Angaben</li></f:else>
+  </f:if>
+</ol>
+</html>

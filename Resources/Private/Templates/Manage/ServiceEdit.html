@@ -1,0 +1,86 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+<f:section name="Content">
+<f:render partial="Backend/Tabs" arguments="{tabs: tabs}" />
+<div class="tk tk-edit">
+    <p><a href="{backUrl}">← Alle Leistungen</a></p>
+    <h1><f:if condition="{values.uid}"><f:then>{values.title}</f:then><f:else>Neue Leistung</f:else></f:if></h1>
+    <f:if condition="{error}"><f:be.infobox state="2" title="Nicht gespeichert">{error}</f:be.infobox></f:if>
+
+    <form method="post" action="{saveUrl}" class="tk-form">
+        <input type="hidden" name="service[uid]" value="{values.uid}">
+        <div class="form-group">
+            <label class="form-label" for="tk-title">Name</label>
+            <input class="form-control" id="tk-title" name="service[title]" value="{values.title}" required maxlength="255">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="tk-description">Kurzbeschreibung <span class="text-body-secondary">(optional, wird bei der Buchung angezeigt)</span></label>
+            <textarea class="form-control" id="tk-description" name="service[description]" rows="2">{values.description}</textarea>
+        </div>
+
+        <fieldset class="tk-fieldset">
+            <legend>Dauer und Preis</legend>
+            <div class="tk-variants" data-tk-rows>
+                <div class="tk-variant tk-variant--head" aria-hidden="true"><span>Minuten</span><span>Preis</span><span>Bezeichnung (optional)</span><span></span></div>
+                <f:for each="{values.variants}" as="variant" iteration="it">
+                    <div class="tk-variant" data-tk-row>
+                        <input type="hidden" name="service[variants][{it.index}][uid]" value="{variant.uid}">
+                        <input class="form-control" type="number" min="5" max="600" step="5" name="service[variants][{it.index}][duration]" value="{variant.duration}" aria-label="Dauer in Minuten" placeholder="60">
+                        <input class="form-control" name="service[variants][{it.index}][price]" value="{variant.price}" aria-label="Preis" placeholder="53 €" maxlength="64">
+                        <input class="form-control" name="service[variants][{it.index}][label]" value="{variant.label}" aria-label="Bezeichnung" placeholder="z. B. Paar-Massage" maxlength="255">
+                        <button type="button" class="btn btn-default" data-tk-remove-row title="Entfernen" aria-label="Diese Dauer entfernen">✕</button>
+                    </div>
+                </f:for>
+            </div>
+            <button type="button" class="btn btn-default btn-sm" data-tk-add-row>+ Weitere Dauer</button>
+            <p class="tk-help">Preis als Zahl eingeben (z. B. 53), das €-Zeichen kommt automatisch dazu.</p>
+        </fieldset>
+
+        <fieldset class="tk-fieldset">
+            <legend>Wer kann das anbieten?</legend>
+            <f:if condition="{resources}">
+                <f:then>
+                    <div class="tk-checks">
+                        <f:for each="{resources}" as="resource">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="service[resources][]" value="{resource.uid}" id="tk-res-{resource.uid}"{f:if(condition: resource.checked, then: ' checked')}>
+                                <label class="form-check-label" for="tk-res-{resource.uid}">{resource.title}</label>
+                            </div>
+                        </f:for>
+                    </div>
+                    <p class="tk-help">Sind alle angehakt, gilt die Leistung auch für später neu angelegte Einträge.</p>
+                </f:then>
+                <f:else><p class="tk-help">Noch kein Team eingetragen.</p></f:else>
+            </f:if>
+        </fieldset>
+
+        <div class="tk-form-row">
+            <div class="form-group">
+                <label class="form-label" for="tk-buffer">Pufferzeit danach (Minuten)</label>
+                <input class="form-control" type="number" min="0" max="240" step="5" id="tk-buffer" name="service[buffer]" value="{values.buffer}" placeholder="Standard: {defaultBuffer}">
+                <p class="tk-help">Leer lassen für den Standard ({defaultBuffer} Minuten).</p>
+            </div>
+            <div class="form-group tk-align-end">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" name="service[active]" value="1" id="tk-active"{f:if(condition: values.active, then: ' checked')}>
+                    <label class="form-check-label" for="tk-active">Online buchbar</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="tk-form-actions">
+            <button type="submit" class="btn btn-primary">Speichern</button>
+            <a href="{backUrl}" class="btn btn-default">Abbrechen</a>
+        </div>
+    </form>
+
+    <f:if condition="{values.uid}">
+        <form method="post" action="{deleteUrl}" class="tk-delete">
+            <input type="hidden" name="uid" value="{values.uid}">
+            <button class="btn btn-danger btn-sm" data-tk-confirm="Leistung „{values.title}“ löschen? Bestehende Termine bleiben erhalten.">Leistung löschen</button>
+        </form>
+    </f:if>
+</div>
+<f:asset.module identifier="@andrelindner/slotwise/calendar.js" />
+</f:section>
+</html>

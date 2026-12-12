@@ -1,0 +1,7 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:asset.css identifier="slotwise" href="EXT:slotwise/Resources/Public/Css/slotwise.css" />
+<div class="tx-slotwise">
+  <f:if condition="{step}"><f:render partial="Steps" arguments="{_all}" /></f:if>
+  <f:render section="main" />
+</div>
+</html>

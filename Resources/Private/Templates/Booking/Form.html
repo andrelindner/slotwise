@@ -1,0 +1,60 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="main">
+  <div class="tx-slotwise__chosen">
+    <div><strong>{service.title}</strong> · {variant.displayLabel}<f:if condition="{variant.price}"> · {variant.price}</f:if><br>{date}, {time}<f:if condition="{resourceTitle}"> · {resourceTitle}</f:if></div>
+    <f:link.action action="slots" arguments="{variant: variant.uid, from: dayParam, date: dayParam, resource: resource}" class="tx-slotwise__change">ändern</f:link.action>
+  </div>
+
+  <f:if condition="{errors.slot}">
+    <p class="tx-slotwise__error" role="alert">{errors.slot} <f:link.action action="slots" arguments="{variant: variant.uid, from: dayParam, date: dayParam, resource: resource}">Andere Zeit wählen</f:link.action></p>
+  </f:if>
+
+  <f:form action="create" method="post" class="tx-slotwise__form" additionalAttributes="{novalidate: 'novalidate'}">
+    <f:form.hidden name="variant" value="{variant.uid}" />
+    <f:form.hidden name="start" value="{start}" />
+    <f:form.hidden name="resource" value="{resource}" />
+    <f:form.hidden name="ts" value="{formToken}" />
+
+    <f:if condition="{errors.form}"><p class="tx-slotwise__error" role="alert">{errors.form}<f:render partial="Phone" arguments="{config: config}" /></p></f:if>
+
+    <div class="tx-slotwise__field {f:if(condition: errors.name, then: 'has-error')}">
+      <label for="slotwise-name">Name <span aria-hidden="true">*</span></label>
+      <f:form.textfield id="slotwise-name" name="name" value="{values.name}" required="true" autocomplete="name" additionalAttributes="{aria-describedby: '{f:if(condition: errors.name, then: \'slotwise-name-error\')}'}" />
+      <f:if condition="{errors.name}"><p class="tx-slotwise__field-error" id="slotwise-name-error">{errors.name}</p></f:if>
+    </div>
+    <div class="tx-slotwise__field {f:if(condition: errors.email, then: 'has-error')}">
+      <label for="slotwise-email">E-Mail <span aria-hidden="true">*</span></label>
+      <f:form.textfield type="email" id="slotwise-email" name="email" value="{values.email}" required="true" autocomplete="email" additionalAttributes="{inputmode: 'email'}" />
+      <f:if condition="{errors.email}"><p class="tx-slotwise__field-error">{errors.email}</p></f:if>
+    </div>
+    <div class="tx-slotwise__field {f:if(condition: errors.phone, then: 'has-error')}">
+      <label for="slotwise-phone">Telefon <f:if condition="{config.phoneRequired}"><span aria-hidden="true">*</span></f:if></label>
+      <f:form.textfield type="tel" id="slotwise-phone" name="phone" value="{values.phone}" required="{config.phoneRequired}" autocomplete="tel" />
+      <f:if condition="{errors.phone}"><p class="tx-slotwise__field-error">{errors.phone}</p></f:if>
+    </div>
+    <div class="tx-slotwise__field {f:if(condition: errors.note, then: 'has-error')}">
+      <label for="slotwise-note">Nachricht (optional)</label>
+      <f:form.textarea id="slotwise-note" name="note" value="{values.note}" rows="3" placeholder="z. B. Beschwerden, Wünsche, Druckstärke" />
+      <f:if condition="{errors.note}"><p class="tx-slotwise__field-error">{errors.note}</p></f:if>
+    </div>
+    <div class="tx-slotwise__hp" aria-hidden="true">
+      <label for="slotwise-website">Website</label>
+      <f:form.textfield id="slotwise-website" name="website" value="" additionalAttributes="{tabindex: '-1', autocomplete: 'off'}" />
+    </div>
+    <div class="tx-slotwise__check {f:if(condition: errors.privacy, then: 'has-error')}">
+      <f:form.checkbox id="slotwise-privacy" name="privacy" value="1" />
+      <label for="slotwise-privacy">Ich bin einverstanden, dass meine Angaben zur Terminvereinbarung gespeichert und verarbeitet werden.<f:if condition="{config.privacyPage}"> Mehr in der <f:link.page pageUid="{config.privacyPage}" target="_blank">Datenschutzerklärung<svg class="tx-slotwise__newwin" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span class="tx-slotwise__sr"> (öffnet neues Fenster)</span></f:link.page>.</f:if> <span aria-hidden="true">*</span></label>
+      <f:if condition="{errors.privacy}"><p class="tx-slotwise__field-error">{errors.privacy}</p></f:if>
+    </div>
+    <button type="submit" class="tx-slotwise__submit">{f:if(condition: config.instant, then: 'Termin verbindlich buchen', else: 'Termin anfragen')}</button>
+    <p class="tx-slotwise__small">
+      <f:if condition="{config.instant}">
+        <f:then>Sie bekommen sofort eine Bestätigung per E-Mail.</f:then>
+        <f:else>Wir bestätigen Ihre Anfrage so schnell wie möglich per E-Mail.</f:else>
+      </f:if>
+      <f:if condition="{config.cancelHours}">Absagen können Sie online bis {config.cancelHours} Stunden vorher.</f:if>
+    </p>
+  </f:form>
+</f:section>
+</html>

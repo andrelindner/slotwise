@@ -1,0 +1,38 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+<f:section name="Content">
+<f:render partial="Backend/Tabs" arguments="{tabs: tabs}" />
+<div class="tk tk-edit">
+    <h1>Einstellungen</h1>
+    <p class="tk-intro">Diese Werte lassen sich hier kurzfristig ändern. Sie gelten sofort für die Online-Buchung und die E-Mails.</p>
+
+    <form method="post" action="{saveUrl}" class="tk-form">
+        <fieldset class="tk-fieldset">
+            <legend>Absagefrist</legend>
+            <div class="form-group">
+                <label class="form-label" for="tk-cancel">Kunden können online absagen bis … Stunden vor dem Termin</label>
+                <div class="tk-inline">
+                    <input class="form-control tk-input-short" type="number" id="tk-cancel" name="cancelHours" value="{cancelHours}" min="{min}" max="{max}" step="1" required inputmode="numeric">
+                    <span>Stunden</span>
+                </div>
+                <p class="tk-help">0 = bis kurz vor Beginn. Später ist die Absage nur noch telefonisch möglich. Erscheint im Buchungsformular, in den Bestätigungs-E-Mails und beim Absage-Link.</p>
+                <p class="tk-help">
+                    <f:if condition="{cancelHoursOverridden}">
+                        <f:then>Hier geändert. Wert aus der Site-Konfiguration: {cancelHoursSite} Stunden.</f:then>
+                        <f:else>Wert aus der Site-Konfiguration.</f:else>
+                    </f:if>
+                    Die Frist steht auch im Text der Seiten „Häufige Fragen“ und „Preise“; dort bitte von Hand anpassen.
+                </p>
+            </div>
+        </fieldset>
+        <div class="tk-form-actions">
+            <button class="btn btn-primary" name="do" value="save">Speichern</button>
+            <f:if condition="{cancelHoursOverridden}">
+                <button class="btn btn-default" name="do" value="reset" formnovalidate data-tk-confirm="Absagefrist wieder aus der Site-Konfiguration übernehmen ({cancelHoursSite} Stunden)?">Auf {cancelHoursSite} Stunden zurücksetzen</button>
+            </f:if>
+        </div>
+    </form>
+</div>
+<f:asset.module identifier="@andrelindner/slotwise/calendar.js" />
+</f:section>
+</html>

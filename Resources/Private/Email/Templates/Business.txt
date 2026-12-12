@@ -1,0 +1,16 @@
+<f:format.raw><f:switch expression="{kind}"><f:case value="request">Neue Terminanfrage. Bitte bestätigen oder absagen – der Kunde bekommt dann automatisch eine E-Mail.</f:case><f:case value="new">Neue Buchung. Der Termin ist bereits bestätigt.</f:case><f:case value="cancelled">Der Kunde hat storniert. Die Zeit ist online wieder frei.</f:case></f:switch>
+
+Behandlung: {booking.service}
+Datum:      {booking.date}
+Uhrzeit:    {booking.time}<f:if condition="{booking.resource}">
+{config.resourceLabel}: {booking.resource}</f:if>
+
+Name:       {booking.name}
+E-Mail:     {booking.email}
+Telefon:    {booking.phone}<f:if condition="{booking.note}">
+Nachricht:  {booking.note}</f:if>
+<f:if condition="{kind} != 'cancelled'">
+Bestätigen oder absagen:
+{links.manage}
+</f:if>
+</f:format.raw>

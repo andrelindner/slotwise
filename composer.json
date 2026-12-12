@@ -1,0 +1,23 @@
+{
+    "name": "andrelindner/slotwise",
+    "description": "Online-Terminbuchung: Leistungen mit Dauer und Preis, Ressourcen mit Wochenzeiten, freie Zeiten, E-Mail-Benachrichtigung",
+    "type": "typo3-cms-extension",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": "^8.2",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-extbase": "^14.3",
+        "typo3/cms-fluid": "^14.3",
+        "typo3/cms-frontend": "^14.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "AndreLindner\\Slotwise\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "slotwise"
+        }
+    }
+}

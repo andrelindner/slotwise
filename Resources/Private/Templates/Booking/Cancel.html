@@ -1,0 +1,36 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="main">
+  <div class="tx-slotwise__result">
+    <f:if condition="{booking}">
+      <f:then>
+        <f:if condition="{done}">
+          <f:then>
+            <h2 class="tx-slotwise__result-title">Ihr Termin ist storniert.</h2>
+            <p>Sie bekommen eine Bestätigung per E-Mail.</p>
+          </f:then>
+          <f:else>
+            <h2 class="tx-slotwise__result-title">Termin absagen</h2>
+          </f:else>
+        </f:if>
+        <f:render partial="Summary" arguments="{booking: booking, config: config, showStatus: 1}" />
+        <f:if condition="{canCancel}">
+          <f:then>
+            <f:form action="cancel" method="post">
+              <f:form.hidden name="token" value="{token}" />
+              <f:form.hidden name="confirm" value="1" />
+              <button type="submit" class="tx-slotwise__submit">Termin jetzt absagen</button>
+            </f:form>
+          </f:then>
+          <f:else>
+            <f:if condition="!{done}"><p class="tx-slotwise__notice">Online lässt sich dieser Termin nicht mehr absagen.<f:if condition="{config.phone}"> Bitte rufen Sie uns an.<f:render partial="Phone" arguments="{config: config}" /></f:if></p></f:if>
+          </f:else>
+        </f:if>
+      </f:then>
+      <f:else>
+        <p class="tx-slotwise__notice">Dieser Link ist ungültig.<f:render partial="Phone" arguments="{config: config}" /></p>
+      </f:else>
+    </f:if>
+  </div>
+</f:section>
+</html>

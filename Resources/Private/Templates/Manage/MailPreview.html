@@ -1,0 +1,22 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+<f:section name="Content">
+<f:render partial="Backend/Tabs" arguments="{tabs: tabs}" />
+<div class="tk tk-manage">
+    <div class="tk-manage-head">
+        <div>
+            <h1>Vorschau: {title}</h1>
+            <p class="tk-intro">Mit Beispieldaten. <strong>Betreff:</strong> {subject}</p>
+        </div>
+        <div class="tk-form-actions">
+            <a href="{backUrl}" class="btn btn-default">Zurück</a>
+            <form method="post" action="{editUrl}">
+                <input type="hidden" name="kind" value="{kind}">
+                <button class="btn btn-primary">Bearbeiten</button>
+            </form>
+        </div>
+    </div>
+    <iframe class="tk-mail-preview" title="Vorschau der E-Mail" sandbox="" srcdoc="{html}"></iframe>
+</div>
+</f:section>
+</html>

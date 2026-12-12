@@ -1,0 +1,60 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="main">
+  <div class="tx-slotwise__chosen">
+    <div><strong>{service.title}</strong> · {variant.displayLabel}<f:if condition="{variant.price}"> · {variant.price}</f:if></div>
+    <f:link.action action="list" arguments="{service: service.uid}" class="tx-slotwise__change">ändern</f:link.action>
+  </div>
+
+  <f:if condition="{resources -> f:count()} > 1">
+    <div class="tx-slotwise__resources" role="group" aria-label="{config.resourceLabel}">
+      <span class="tx-slotwise__label">{config.resourceLabel}</span>
+      <f:link.action action="slots" arguments="{variant: variant.uid, from: from}" class="tx-slotwise__chip {f:if(condition: '{resource} == 0', then: 'is-active')}">egal</f:link.action>
+      <f:for each="{resources}" as="r">
+        <f:link.action action="slots" arguments="{variant: variant.uid, from: from, resource: r.uid}" class="tx-slotwise__chip {f:if(condition: '{resource} == {r.uid}', then: 'is-active')}">{r.title}</f:link.action>
+      </f:for>
+    </div>
+  </f:if>
+
+  <div class="tx-slotwise__week">
+    <f:if condition="{prev}">
+      <f:then><f:link.action action="slots" arguments="{variant: variant.uid, from: prev, resource: resource}" class="tx-slotwise__nav" additionalAttributes="{aria-label: 'Vorherige Woche'}">‹</f:link.action></f:then>
+      <f:else><span class="tx-slotwise__nav is-disabled" aria-hidden="true">‹</span></f:else>
+    </f:if>
+    <ul class="tx-slotwise__days">
+      <f:for each="{days}" as="day">
+        <li>
+          <f:if condition="{day.count}">
+            <f:then>
+              <f:link.action action="slots" arguments="{variant: variant.uid, from: from, date: day.date, resource: resource}" class="tx-slotwise__day {f:if(condition: day.selected, then: 'is-active')}" additionalAttributes="{aria-label: '{day.long}, {day.count} freie Zeiten', aria-current: '{f:if(condition: day.selected, then: \'date\', else: \'false\')}'}">
+                <span class="tx-slotwise__day-wd">{day.weekday}</span><span class="tx-slotwise__day-d">{day.day}</span>
+              </f:link.action>
+            </f:then>
+            <f:else>
+              <span class="tx-slotwise__day is-full" aria-label="{day.long}, nichts frei"><span class="tx-slotwise__day-wd">{day.weekday}</span><span class="tx-slotwise__day-d">{day.day}</span></span>
+            </f:else>
+          </f:if>
+        </li>
+      </f:for>
+    </ul>
+    <f:if condition="{next}">
+      <f:then><f:link.action action="slots" arguments="{variant: variant.uid, from: next, resource: resource}" class="tx-slotwise__nav" additionalAttributes="{aria-label: 'Nächste Woche'}">›</f:link.action></f:then>
+      <f:else><span class="tx-slotwise__nav is-disabled" aria-hidden="true">›</span></f:else>
+    </f:if>
+  </div>
+
+  <f:if condition="{times}">
+    <f:then>
+      <h2 class="tx-slotwise__day-title">{selectedLong}</h2>
+      <ul class="tx-slotwise__times">
+        <f:for each="{times}" as="t">
+          <li><f:link.action action="form" arguments="{variant: variant.uid, start: t.ts, resource: resource}" class="tx-slotwise__time" rel="nofollow">{t.label}</f:link.action></li>
+        </f:for>
+      </ul>
+    </f:then>
+    <f:else>
+      <p class="tx-slotwise__notice">In dieser Woche ist online leider nichts mehr frei. Bitte blättern Sie weiter<f:if condition="{config.phone}"> oder rufen Sie uns an.<f:render partial="Phone" arguments="{config: config}" /></f:if></p>
+    </f:else>
+  </f:if>
+</f:section>
+</html>
