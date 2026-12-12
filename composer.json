@@ -1,8 +1,26 @@
 {
     "name": "andrelindner/slotwise",
-    "description": "Online-Terminbuchung: Leistungen mit Dauer und Preis, Ressourcen mit Wochenzeiten, freie Zeiten, E-Mail-Benachrichtigung",
+    "description": "Online appointment booking for TYPO3: services with duration and price, staff or rooms with weekly hours, free time slots, e-mail notifications",
     "type": "typo3-cms-extension",
     "license": "GPL-2.0-or-later",
+    "keywords": [
+        "TYPO3",
+        "extension",
+        "booking",
+        "appointments",
+        "calendar"
+    ],
+    "homepage": "https://github.com/andrelindner/slotwise",
+    "authors": [
+        {
+            "name": "André Lindner",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/andrelindner/slotwise/issues",
+        "docs": "https://docs.typo3.org/p/andrelindner/slotwise/main/en-us/"
+    },
     "require": {
         "php": "^8.2",
         "typo3/cms-core": "^14.3",

@@ -1,19 +1,19 @@
 <f:format.raw>{texts.introText}
 
-Behandlung: {booking.service}
-Datum:      {booking.date}
-Uhrzeit:    {booking.time}<f:if condition="{config.chooseResource} && {booking.resource}">
+{f:translate(key: 'mail.service', extensionName: 'slotwise', languageKey: lang)}: {booking.service}
+{f:translate(key: 'mail.date', extensionName: 'slotwise', languageKey: lang)}: {booking.date}
+{f:translate(key: 'mail.time', extensionName: 'slotwise', languageKey: lang)}: {booking.time}<f:if condition="{config.chooseResource} && {booking.resource}">
 {config.resourceLabel}: {booking.resource}</f:if><f:if condition="{config.location}">
-Ort:        {config.location}</f:if>
+{f:translate(key: 'mail.location', extensionName: 'slotwise', languageKey: lang)}: {config.location}</f:if>
 <f:if condition="{kind} == 'requested' || {kind} == 'confirmed' || {kind} == 'moved'">
-Termin ansehen oder absagen<f:if condition="{config.cancelHours}"> (bis {config.cancelHours} Stunden vorher)</f:if>:
+{f:translate(key: 'mail.viewOrCancel', extensionName: 'slotwise', languageKey: lang)}<f:if condition="{config.cancelHours}"> {f:translate(key: 'mail.customer.cancelUntilShort', extensionName: 'slotwise', arguments: {0: config.cancelHours}, languageKey: lang)}</f:if>:
 {links.cancel}
 </f:if><f:if condition="{config.phone}">
-Fragen? Rufen Sie uns an:
+{f:translate(key: 'mail.customer.questions', extensionName: 'slotwise', languageKey: lang)}
 {config.phone}</f:if>
 
 {texts.outroText}
 <f:if condition="{links.imprint}">
-Impressum: {links.imprint}</f:if><f:if condition="{links.privacy}">
-Datenschutz: {links.privacy}</f:if>
+{f:translate(key: 'mail.imprint', extensionName: 'slotwise', languageKey: lang)}: {links.imprint}</f:if><f:if condition="{links.privacy}">
+{f:translate(key: 'mail.privacy', extensionName: 'slotwise', languageKey: lang)}: {links.privacy}</f:if>
 </f:format.raw>

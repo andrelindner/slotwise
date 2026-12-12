@@ -6,28 +6,28 @@
 <f:section name="Content">
 <f:if condition="{notConfigured}">
     <f:then>
-        <h1>Termine</h1>
-        <f:be.infobox state="1" title="Terminbuchung nicht eingerichtet">
-            In den Site-Einstellungen ist kein Ordner für die Terminbuchung (slotwise.storagePid) eingetragen.
+        <h1>{f:translate(key: 'be.cal.title', extensionName: 'slotwise')}</h1>
+        <f:be.infobox state="1" title="{f:translate(key: 'be.cal.notConfigured', extensionName: 'slotwise')}">
+            {f:translate(key: 'be.cal.notConfiguredText', extensionName: 'slotwise')}
         </f:be.infobox>
     </f:then>
     <f:else>
         <f:asset.module identifier="@andrelindner/slotwise/calendar.js" />
         <f:render partial="Backend/Tabs" arguments="{tabs: tabs}" />
         <div class="tk" data-explicit-view="{f:if(condition: explicitView, then: '1', else: '0')}" data-day-url="{urls.day}"
-             data-new-url="{newUrl}" data-min-minute="{minMinute}" data-ppm="{ppm}" data-interval="{interval}">
+             data-new-url="{newUrl}" data-new-title="{f:translate(key: 'be.cal.newAt', extensionName: 'slotwise', arguments: {0: '%s'})}" data-min-minute="{minMinute}" data-ppm="{ppm}" data-interval="{interval}">
 
             <div class="tk-toolbar">
                 <h1 class="tk-title">{title}</h1>
                 <div class="tk-nav">
-                    <div class="btn-group" role="group" aria-label="Zeitraum">
-                        <a class="btn btn-default" href="{urls.prev}" title="Zurück" aria-label="Zurück"><core:icon identifier="actions-chevron-left" /></a>
-                        <a class="btn btn-default" href="{urls.today}">Heute</a>
-                        <a class="btn btn-default" href="{urls.next}" title="Weiter" aria-label="Weiter"><core:icon identifier="actions-chevron-right" /></a>
+                    <div class="btn-group" role="group" aria-label="{f:translate(key: 'be.cal.period', extensionName: 'slotwise')}">
+                        <a class="btn btn-default" href="{urls.prev}" title="{f:translate(key: 'be.cal.prev', extensionName: 'slotwise')}" aria-label="{f:translate(key: 'be.cal.prev', extensionName: 'slotwise')}"><core:icon identifier="actions-chevron-left" /></a>
+                        <a class="btn btn-default" href="{urls.today}">{f:translate(key: 'be.cal.today', extensionName: 'slotwise')}</a>
+                        <a class="btn btn-default" href="{urls.next}" title="{f:translate(key: 'be.cal.next', extensionName: 'slotwise')}" aria-label="{f:translate(key: 'be.cal.next', extensionName: 'slotwise')}"><core:icon identifier="actions-chevron-right" /></a>
                     </div>
-                    <div class="btn-group" role="group" aria-label="Ansicht">
-                        <a class="btn btn-default{f:if(condition: '{mode} == \'day\'', then: ' active')}" href="{urls.day}">Tag</a>
-                        <a class="btn btn-default{f:if(condition: '{mode} == \'week\'', then: ' active')}" href="{urls.week}">Woche</a>
+                    <div class="btn-group" role="group" aria-label="{f:translate(key: 'be.cal.view', extensionName: 'slotwise')}">
+                        <a class="btn btn-default{f:if(condition: '{mode} == \'day\'', then: ' active')}" href="{urls.day}">{f:translate(key: 'be.cal.day', extensionName: 'slotwise')}</a>
+                        <a class="btn btn-default{f:if(condition: '{mode} == \'week\'', then: ' active')}" href="{urls.week}">{f:translate(key: 'be.cal.week', extensionName: 'slotwise')}</a>
                     </div>
                     <f:if condition="{resourceOptions}">
                         <div class="btn-group tk-filter" role="group" aria-label="{resourceLabel}">
@@ -41,12 +41,12 @@
 
             <f:if condition="{requests}">
                 <div class="tk-requests">
-                    <h2>Offene Anfragen <span class="badge badge-warning">{requests -> f:count()}</span></h2>
+                    <h2>{f:translate(key: 'be.cal.requests', extensionName: 'slotwise')} <span class="badge badge-warning">{requests -> f:count()}</span></h2>
                     <ul>
                         <f:for each="{requests}" as="request">
                             <li>
                                 <a href="{request.editUrl}">
-                                    <strong>{request.date}, {request.start} Uhr</strong>
+                                    <strong>{request.date}, {f:translate(key: 'be.cal.at', extensionName: 'slotwise', arguments: {0: request.start})}</strong>
                                     <span>{request.name} · {request.service}<f:if condition="{request.resource}"> · {request.resource}</f:if></span>
                                 </a>
                             </li>
@@ -55,7 +55,7 @@
                 </div>
             </f:if>
 
-            <p class="tk-hint">Auf eine freie Stelle im Kalender klicken, um dort einen Termin einzutragen. Ein Klick auf einen Termin öffnet ihn.</p>
+            <p class="tk-hint">{f:translate(key: 'be.cal.hint', extensionName: 'slotwise')}</p>
 
             <div class="tk-scroll">
                 <div class="tk-grid tk-grid--{mode}" style="--tk-days: {days -> f:count()}; --tk-lanes: {laneCount};">
@@ -66,7 +66,7 @@
                                 <span class="tk-weekday">{day.weekday}</span> <span class="tk-date">{day.label}</span>
                             </a>
                             <f:for each="{day.closures}" as="closure">
-                                <span class="tk-closure-label" title="Urlaub / Schließtag">{f:if(condition: closure.title, then: closure.title, else: 'geschlossen')}</span>
+                                <span class="tk-closure-label" title="{f:translate(key: 'be.cal.closure', extensionName: 'slotwise')}"><f:if condition="{closure.title}"><f:then>{closure.title}</f:then><f:else>{f:translate(key: 'be.cal.closed', extensionName: 'slotwise')}</f:else></f:if></span>
                             </f:for>
                             <f:if condition="{laneCount} > 1">
                                 <div class="tk-lane-heads">
@@ -89,11 +89,11 @@
                                     <f:for each="{lane.bookings}" as="b">
                                         <a href="{b.editUrl}" class="tk-booking tk-booking--{b.statusKey}{f:if(condition: b.past, then: ' is-past')}"
                                            style="top: {b.top}px; height: {b.height}px; --tk-buffer: {b.buffer}px"
-                                           title="{b.time} Uhr · {b.name} · {b.service} · {b.statusLabel}{f:if(condition: b.backend, then: ' · im Backend eingetragen')}">
+                                           title="{f:translate(key: 'be.cal.at', extensionName: 'slotwise', arguments: {0: b.time})} · {b.name} · {b.service} · {b.statusLabel}<f:if condition="{b.backend}"> · {f:translate(key: 'be.cal.addedBackendShort', extensionName: 'slotwise')}</f:if>">
                                             <span class="tk-booking-time">{b.time}</span>
                                             <span class="tk-booking-name">{b.name}</span>
                                             <span class="tk-booking-service">{b.service}</span>
-                                            <f:if condition="{b.status} == 0"><span class="tk-booking-badge">Anfrage</span></f:if>
+                                            <f:if condition="{b.status} == 0"><span class="tk-booking-badge">{f:translate(key: 'be.cal.request', extensionName: 'slotwise')}</span></f:if>
                                         </a>
                                     </f:for>
                                 </div>
@@ -105,11 +105,11 @@
             </div>
 
             <ul class="tk-legend">
-                <li><i class="tk-booking--requested"></i> Anfrage (noch bestätigen)</li>
-                <li><i class="tk-booking--confirmed"></i> bestätigt</li>
-                <li><i class="tk-booking--declined"></i> abgesagt / storniert</li>
-                <li><i class="tk-legend-open"></i> Arbeitszeit</li>
-                <li><i class="tk-legend-buffer"></i> Pufferzeit</li>
+                <li><i class="tk-booking--requested"></i> {f:translate(key: 'be.cal.legend.requested', extensionName: 'slotwise')}</li>
+                <li><i class="tk-booking--confirmed"></i> {f:translate(key: 'be.cal.legend.confirmed', extensionName: 'slotwise')}</li>
+                <li><i class="tk-booking--declined"></i> {f:translate(key: 'be.cal.legend.declined', extensionName: 'slotwise')}</li>
+                <li><i class="tk-legend-open"></i> {f:translate(key: 'be.cal.legend.open', extensionName: 'slotwise')}</li>
+                <li><i class="tk-legend-buffer"></i> {f:translate(key: 'be.cal.legend.buffer', extensionName: 'slotwise')}</li>
             </ul>
         </div>
     </f:else>

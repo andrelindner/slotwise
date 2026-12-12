@@ -1,0 +1,1480 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="de" datatype="plaintext" original="EXT:slotwise/Resources/Private/Language/locallang.xlf" date="2026-12-12T12:00:00Z" product-name="slotwise">
+    <header/>
+    <body>
+      <trans-unit id="fe.callUs" approved="yes">
+        <source>Please call us.</source>
+        <target>Bitte rufen Sie uns an.</target>
+      </trans-unit>
+      <trans-unit id="fe.cancel.doneText" approved="yes">
+        <source>You will receive a confirmation by e-mail.</source>
+        <target>Sie bekommen eine Bestätigung per E-Mail.</target>
+      </trans-unit>
+      <trans-unit id="fe.cancel.doneTitle" approved="yes">
+        <source>Your appointment has been cancelled.</source>
+        <target>Ihr Termin ist storniert.</target>
+      </trans-unit>
+      <trans-unit id="fe.cancel.submit" approved="yes">
+        <source>Cancel appointment now</source>
+        <target>Termin jetzt absagen</target>
+      </trans-unit>
+      <trans-unit id="fe.cancel.title" approved="yes">
+        <source>Cancel appointment</source>
+        <target>Termin absagen</target>
+      </trans-unit>
+      <trans-unit id="fe.cancel.tooLate" approved="yes">
+        <source>This appointment can no longer be cancelled online.</source>
+        <target>Online lässt sich dieser Termin nicht mehr absagen.</target>
+      </trans-unit>
+      <trans-unit id="fe.change" approved="yes">
+        <source>change</source>
+        <target>ändern</target>
+      </trans-unit>
+      <trans-unit id="fe.done.instantText" approved="yes">
+        <source>The confirmation with a calendar entry is on its way to</source>
+        <target>Die Bestätigung mit Kalendereintrag ist unterwegs an</target>
+      </trans-unit>
+      <trans-unit id="fe.done.instantTitle" approved="yes">
+        <source>Your appointment is booked.</source>
+        <target>Ihr Termin ist gebucht.</target>
+      </trans-unit>
+      <trans-unit id="fe.done.noMail" approved="yes">
+        <source>No e-mail received? Please also check your spam folder.</source>
+        <target>Keine Mail bekommen? Bitte auch im Spam-Ordner nachsehen.</target>
+      </trans-unit>
+      <trans-unit id="fe.done.requestText" approved="yes">
+        <source>We are holding the time for you and will confirm by e-mail as soon as possible</source>
+        <target>Wir halten die Zeit für Sie frei und bestätigen so schnell wie möglich per E-Mail</target>
+      </trans-unit>
+      <trans-unit id="fe.done.requestTitle" approved="yes">
+        <source>Thank you, we have received your request.</source>
+        <target>Danke, Ihre Anfrage ist eingegangen.</target>
+      </trans-unit>
+      <trans-unit id="fe.done.requestTo" approved="yes">
+        <source>to</source>
+        <target>an</target>
+      </trans-unit>
+      <trans-unit id="fe.error.email" approved="yes">
+        <source>Please enter a valid e-mail address.</source>
+        <target>Bitte geben Sie eine gültige E-Mail-Adresse an.</target>
+      </trans-unit>
+      <trans-unit id="fe.error.name" approved="yes">
+        <source>Please enter your name.</source>
+        <target>Bitte geben Sie Ihren Namen an.</target>
+      </trans-unit>
+      <trans-unit id="fe.error.phone" approved="yes">
+        <source>Please enter a phone number where we can reach you.</source>
+        <target>Bitte geben Sie eine Telefonnummer an, unter der wir Sie erreichen.</target>
+      </trans-unit>
+      <trans-unit id="fe.error.privacy" approved="yes">
+        <source>Please agree to the processing of your details.</source>
+        <target>Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.</target>
+      </trans-unit>
+      <trans-unit id="fe.error.slotTaken" approved="yes">
+        <source>Sorry, this time has just been taken. Please choose another one.</source>
+        <target>Diese Zeit ist leider gerade vergeben worden. Bitte wählen Sie eine andere.</target>
+      </trans-unit>
+      <trans-unit id="fe.form.cancelHint" approved="yes">
+        <source>You can cancel online up to %s hours before.</source>
+        <target>Absagen können Sie online bis %s Stunden vorher.</target>
+      </trans-unit>
+      <trans-unit id="fe.form.email" approved="yes">
+        <source>E-mail</source>
+        <target>E-Mail</target>
+      </trans-unit>
+      <trans-unit id="fe.form.hintInstant" approved="yes">
+        <source>You will receive a confirmation by e-mail right away.</source>
+        <target>Sie bekommen sofort eine Bestätigung per E-Mail.</target>
+      </trans-unit>
+      <trans-unit id="fe.form.hintRequest" approved="yes">
+        <source>We will confirm your request by e-mail as soon as possible.</source>
+        <target>Wir bestätigen Ihre Anfrage so schnell wie möglich per E-Mail.</target>
+      </trans-unit>
+      <trans-unit id="fe.form.name" approved="yes">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="fe.form.note" approved="yes">
+        <source>Message (optional)</source>
+        <target>Nachricht (optional)</target>
+      </trans-unit>
+      <trans-unit id="fe.form.notePlaceholder" approved="yes">
+        <source>e.g. complaints, wishes, preferred pressure</source>
+        <target>z. B. Beschwerden, Wünsche, Druckstärke</target>
+      </trans-unit>
+      <trans-unit id="fe.form.otherTime" approved="yes">
+        <source>Choose another time</source>
+        <target>Andere Zeit wählen</target>
+      </trans-unit>
+      <trans-unit id="fe.form.phone" approved="yes">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </trans-unit>
+      <trans-unit id="fe.form.privacy" approved="yes">
+        <source>I agree that my details will be stored and processed to arrange the appointment.</source>
+        <target>Ich bin einverstanden, dass meine Angaben zur Terminvereinbarung gespeichert und verarbeitet werden.</target>
+      </trans-unit>
+      <trans-unit id="fe.form.privacyLink" approved="yes">
+        <source>privacy policy</source>
+        <target>Datenschutzerklärung</target>
+      </trans-unit>
+      <trans-unit id="fe.form.privacyMore" approved="yes">
+        <source>More in the</source>
+        <target>Mehr in der</target>
+      </trans-unit>
+      <trans-unit id="fe.form.submitInstant" approved="yes">
+        <source>Book appointment</source>
+        <target>Termin verbindlich buchen</target>
+      </trans-unit>
+      <trans-unit id="fe.form.submitRequest" approved="yes">
+        <source>Request appointment</source>
+        <target>Termin anfragen</target>
+      </trans-unit>
+      <trans-unit id="fe.invalidLink" approved="yes">
+        <source>This link is invalid.</source>
+        <target>Dieser Link ist ungültig.</target>
+      </trans-unit>
+      <trans-unit id="fe.list.durationFor" approved="yes">
+        <source>Duration for %s</source>
+        <target>Dauer für %s</target>
+      </trans-unit>
+      <trans-unit id="fe.list.lead" approved="yes">
+        <source>Choose a treatment, then the duration.</source>
+        <target>Wählen Sie eine Behandlung, dann die Dauer.</target>
+      </trans-unit>
+      <trans-unit id="fe.list.unavailable" approved="yes">
+        <source>Online booking is currently not available.</source>
+        <target>Die Online-Buchung ist gerade nicht verfügbar.</target>
+      </trans-unit>
+      <trans-unit id="fe.manage.confirm" approved="yes">
+        <source>Confirm</source>
+        <target>Bestätigen</target>
+      </trans-unit>
+      <trans-unit id="fe.manage.confirmed" approved="yes">
+        <source>The appointment is confirmed. The customer has received an e-mail.</source>
+        <target>Der Termin ist bestätigt. Der Kunde hat eine E-Mail bekommen.</target>
+      </trans-unit>
+      <trans-unit id="fe.manage.decline" approved="yes">
+        <source>Decline</source>
+        <target>Absagen</target>
+      </trans-unit>
+      <trans-unit id="fe.manage.declined" approved="yes">
+        <source>The appointment is declined. The customer has received an e-mail.</source>
+        <target>Der Termin ist abgesagt. Der Kunde hat eine E-Mail bekommen.</target>
+      </trans-unit>
+      <trans-unit id="fe.manage.email" approved="yes">
+        <source>E-mail</source>
+        <target>E-Mail</target>
+      </trans-unit>
+      <trans-unit id="fe.manage.name" approved="yes">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="fe.manage.note" approved="yes">
+        <source>Message</source>
+        <target>Nachricht</target>
+      </trans-unit>
+      <trans-unit id="fe.manage.phone" approved="yes">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </trans-unit>
+      <trans-unit id="fe.manage.title" approved="yes">
+        <source>Appointment request</source>
+        <target>Terminanfrage</target>
+      </trans-unit>
+      <trans-unit id="fe.newWindow" approved="yes">
+        <source>(opens in a new window)</source>
+        <target>(öffnet neues Fenster)</target>
+      </trans-unit>
+      <trans-unit id="fe.phone" approved="yes">
+        <source>Phone:</source>
+        <target>Telefon:</target>
+      </trans-unit>
+      <trans-unit id="fe.priceFrom" approved="yes">
+        <source>from %s</source>
+        <target>ab %s</target>
+      </trans-unit>
+      <trans-unit id="fe.slots.any" approved="yes">
+        <source>any</source>
+        <target>egal</target>
+      </trans-unit>
+      <trans-unit id="fe.slots.dayFree" approved="yes">
+        <source>%1$s, %2$s free times</source>
+        <target>%1$s, %2$s freie Zeiten</target>
+      </trans-unit>
+      <trans-unit id="fe.slots.dayFull" approved="yes">
+        <source>%s, fully booked</source>
+        <target>%s, nichts frei</target>
+      </trans-unit>
+      <trans-unit id="fe.slots.nextWeek" approved="yes">
+        <source>Next week</source>
+        <target>Nächste Woche</target>
+      </trans-unit>
+      <trans-unit id="fe.slots.none" approved="yes">
+        <source>Unfortunately there is nothing free online this week. Please go to the next week</source>
+        <target>In dieser Woche ist online leider nichts mehr frei. Bitte blättern Sie weiter</target>
+      </trans-unit>
+      <trans-unit id="fe.slots.orCall" approved="yes">
+        <source>or call us.</source>
+        <target>oder rufen Sie uns an.</target>
+      </trans-unit>
+      <trans-unit id="fe.slots.prevWeek" approved="yes">
+        <source>Previous week</source>
+        <target>Vorherige Woche</target>
+      </trans-unit>
+      <trans-unit id="fe.spam.nameOnly" approved="yes">
+        <source>Please enter only your name.</source>
+        <target>Bitte geben Sie nur Ihren Namen an.</target>
+      </trans-unit>
+      <trans-unit id="fe.spam.noLinks" approved="yes">
+        <source>Please do not include links in the message.</source>
+        <target>Bitte keine Links in der Nachricht.</target>
+      </trans-unit>
+      <trans-unit id="fe.spam.openLimit" approved="yes">
+        <source>There are already several open appointments for this e-mail address. Please call us for further appointments.</source>
+        <target>Für diese E-Mail-Adresse sind bereits mehrere Termine offen. Für weitere Termine rufen Sie uns bitte an.</target>
+      </trans-unit>
+      <trans-unit id="fe.spam.rateLimit" approved="yes">
+        <source>We have already received several requests from you in a short time. Please call us and we will find an appointment together.</source>
+        <target>Von Ihnen sind in kurzer Zeit schon mehrere Anfragen eingegangen. Bitte rufen Sie uns an, wir finden gemeinsam einen Termin.</target>
+      </trans-unit>
+      <trans-unit id="fe.spam.tooFast" approved="yes">
+        <source>Please check your details briefly and then submit the form again.</source>
+        <target>Bitte prüfen Sie Ihre Angaben kurz und senden Sie das Formular dann noch einmal ab.</target>
+      </trans-unit>
+      <trans-unit id="fe.spam.tooOld" approved="yes">
+        <source>The form was open for too long. Please check your details and submit it again.</source>
+        <target>Das Formular war zu lange geöffnet. Bitte prüfen Sie Ihre Angaben und senden Sie es noch einmal ab.</target>
+      </trans-unit>
+      <trans-unit id="fe.step.details" approved="yes">
+        <source>Details</source>
+        <target>Angaben</target>
+      </trans-unit>
+      <trans-unit id="fe.step.service" approved="yes">
+        <source>Treatment</source>
+        <target>Behandlung</target>
+      </trans-unit>
+      <trans-unit id="fe.step.serviceChange" approved="yes">
+        <source>Change treatment or duration</source>
+        <target>Behandlung oder Dauer ändern</target>
+      </trans-unit>
+      <trans-unit id="fe.step.slot" approved="yes">
+        <source>Time</source>
+        <target>Termin</target>
+      </trans-unit>
+      <trans-unit id="fe.step.slotChange" approved="yes">
+        <source>Change day or time</source>
+        <target>Tag oder Uhrzeit ändern</target>
+      </trans-unit>
+      <trans-unit id="fe.steps.label" approved="yes">
+        <source>Booking steps</source>
+        <target>Schritte der Buchung</target>
+      </trans-unit>
+      <trans-unit id="fe.summary.date" approved="yes">
+        <source>Date</source>
+        <target>Datum</target>
+      </trans-unit>
+      <trans-unit id="fe.summary.service" approved="yes">
+        <source>Treatment</source>
+        <target>Behandlung</target>
+      </trans-unit>
+      <trans-unit id="fe.summary.status" approved="yes">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="fe.summary.time" approved="yes">
+        <source>Time</source>
+        <target>Uhrzeit</target>
+      </trans-unit>
+      <trans-unit id="mail.business.backendHint" approved="yes">
+        <source>Alternatively, change the status in the TYPO3 backend in the “Appointments” module.</source>
+        <target>Alternativ im TYPO3-Backend im Modul „Termine“ den Status ändern.</target>
+      </trans-unit>
+      <trans-unit id="mail.business.cancelled" approved="yes">
+        <source>The customer has cancelled.</source>
+        <target>Der Kunde hat storniert.</target>
+      </trans-unit>
+      <trans-unit id="mail.business.cancelledText" approved="yes">
+        <source>The time is available online again.</source>
+        <target>Die Zeit ist online wieder frei.</target>
+      </trans-unit>
+      <trans-unit id="mail.business.confirmOrDecline" approved="yes">
+        <source>Confirm or decline</source>
+        <target>Bestätigen oder absagen</target>
+      </trans-unit>
+      <trans-unit id="mail.business.new" approved="yes">
+        <source>New booking.</source>
+        <target>Neue Buchung.</target>
+      </trans-unit>
+      <trans-unit id="mail.business.newText" approved="yes">
+        <source>The appointment is already confirmed.</source>
+        <target>Der Termin ist bereits bestätigt.</target>
+      </trans-unit>
+      <trans-unit id="mail.business.request" approved="yes">
+        <source>New appointment request.</source>
+        <target>Neue Terminanfrage.</target>
+      </trans-unit>
+      <trans-unit id="mail.business.requestText" approved="yes">
+        <source>Please confirm or decline – the customer then automatically receives an e-mail.</source>
+        <target>Bitte bestätigen oder absagen – der Kunde bekommt dann automatisch eine E-Mail.</target>
+      </trans-unit>
+      <trans-unit id="mail.customer.attachment" approved="yes">
+        <source>You will find the calendar entry attached.</source>
+        <target>Den Kalendereintrag finden Sie im Anhang.</target>
+      </trans-unit>
+      <trans-unit id="mail.customer.cancelUntil" approved="yes">
+        <source>You can cancel online up to %s hours before:</source>
+        <target>Absagen können Sie bis %s Stunden vorher online:</target>
+      </trans-unit>
+      <trans-unit id="mail.customer.cancelUntilShort" approved="yes">
+        <source>(up to %s hours before)</source>
+        <target>(bis %s Stunden vorher)</target>
+      </trans-unit>
+      <trans-unit id="mail.customer.questions" approved="yes">
+        <source>Questions? Call us:</source>
+        <target>Fragen? Rufen Sie uns an:</target>
+      </trans-unit>
+      <trans-unit id="mail.date" approved="yes">
+        <source>Date</source>
+        <target>Datum</target>
+      </trans-unit>
+      <trans-unit id="mail.default.cancelled.intro" approved="yes">
+        <source>&lt;p&gt;Hello {name},&lt;/p&gt;&lt;p&gt;your appointment has been cancelled as requested.&lt;/p&gt;</source>
+        <target>&lt;p&gt;Hallo {name},&lt;/p&gt;&lt;p&gt;Ihr Termin ist wie gewünscht storniert.&lt;/p&gt;</target>
+      </trans-unit>
+      <trans-unit id="mail.default.cancelled.subject" approved="yes">
+        <source>Your appointment has been cancelled – {company}</source>
+        <target>Ihr Termin ist storniert – {firma}</target>
+      </trans-unit>
+      <trans-unit id="mail.default.confirmed.intro" approved="yes">
+        <source>&lt;p&gt;Hello {name},&lt;/p&gt;&lt;p&gt;your appointment is confirmed. We look forward to seeing you!&lt;/p&gt;</source>
+        <target>&lt;p&gt;Hallo {name},&lt;/p&gt;&lt;p&gt;Ihr Termin ist fest. Wir freuen uns auf Sie!&lt;/p&gt;</target>
+      </trans-unit>
+      <trans-unit id="mail.default.confirmed.subject" approved="yes">
+        <source>Your appointment is confirmed – {company}</source>
+        <target>Ihr Termin ist bestätigt – {firma}</target>
+      </trans-unit>
+      <trans-unit id="mail.default.declined.intro" approved="yes">
+        <source>&lt;p&gt;Hello {name},&lt;/p&gt;&lt;p&gt;unfortunately we cannot offer the following appointment. Please choose another time online or give us a call.&lt;/p&gt;</source>
+        <target>&lt;p&gt;Hallo {name},&lt;/p&gt;&lt;p&gt;leider können wir den folgenden Termin nicht anbieten. Bitte wählen Sie online eine andere Zeit oder rufen Sie uns an.&lt;/p&gt;</target>
+      </trans-unit>
+      <trans-unit id="mail.default.declined.subject" approved="yes">
+        <source>Unfortunately your appointment cannot take place – {company}</source>
+        <target>Ihr Termin kann leider nicht stattfinden – {firma}</target>
+      </trans-unit>
+      <trans-unit id="mail.default.moved.intro" approved="yes">
+        <source>&lt;p&gt;Hello {name},&lt;/p&gt;&lt;p&gt;we have changed your appointment. Here are the new details:&lt;/p&gt;</source>
+        <target>&lt;p&gt;Hallo {name},&lt;/p&gt;&lt;p&gt;wir haben Ihren Termin geändert. Hier sind die neuen Angaben:&lt;/p&gt;</target>
+      </trans-unit>
+      <trans-unit id="mail.default.moved.subject" approved="yes">
+        <source>Your appointment has been changed – {company}</source>
+        <target>Ihr Termin wurde geändert – {firma}</target>
+      </trans-unit>
+      <trans-unit id="mail.default.outro" approved="yes">
+        <source>&lt;p&gt;Kind regards&lt;br&gt;{company}&lt;/p&gt;</source>
+        <target>&lt;p&gt;Viele Grüße&lt;br&gt;{firma}&lt;/p&gt;</target>
+      </trans-unit>
+      <trans-unit id="mail.default.requested.intro" approved="yes">
+        <source>&lt;p&gt;Hello {name},&lt;/p&gt;&lt;p&gt;thank you for your appointment request. We are holding the time for you and will get back to you with a confirmation.&lt;/p&gt;</source>
+        <target>&lt;p&gt;Hallo {name},&lt;/p&gt;&lt;p&gt;danke für Ihre Terminanfrage. Wir halten die Zeit für Sie frei und melden uns mit einer Bestätigung.&lt;/p&gt;</target>
+      </trans-unit>
+      <trans-unit id="mail.default.requested.subject" approved="yes">
+        <source>Your appointment request has been received – {company}</source>
+        <target>Ihre Terminanfrage ist eingegangen – {firma}</target>
+      </trans-unit>
+      <trans-unit id="mail.email" approved="yes">
+        <source>E-mail</source>
+        <target>E-Mail</target>
+      </trans-unit>
+      <trans-unit id="mail.ics.filename" approved="yes">
+        <source>appointment.ics</source>
+        <target>termin.ics</target>
+      </trans-unit>
+      <trans-unit id="mail.ics.tentative" approved="yes">
+        <source>Requested – %s</source>
+        <target>Angefragt – %s</target>
+      </trans-unit>
+      <trans-unit id="mail.imprint" approved="yes">
+        <source>Legal notice</source>
+        <target>Impressum</target>
+      </trans-unit>
+      <trans-unit id="mail.kind.cancelled" approved="yes">
+        <source>Cancelled (by customer)</source>
+        <target>Storniert (durch Kunden)</target>
+      </trans-unit>
+      <trans-unit id="mail.kind.confirmed" approved="yes">
+        <source>Appointment confirmed</source>
+        <target>Termin bestätigt</target>
+      </trans-unit>
+      <trans-unit id="mail.kind.declined" approved="yes">
+        <source>Appointment declined (by us)</source>
+        <target>Termin abgesagt (durch uns)</target>
+      </trans-unit>
+      <trans-unit id="mail.kind.moved" approved="yes">
+        <source>Appointment changed</source>
+        <target>Termin geändert</target>
+      </trans-unit>
+      <trans-unit id="mail.kind.requested" approved="yes">
+        <source>Request received</source>
+        <target>Anfrage eingegangen</target>
+      </trans-unit>
+      <trans-unit id="mail.location" approved="yes">
+        <source>Location</source>
+        <target>Ort</target>
+      </trans-unit>
+      <trans-unit id="mail.name" approved="yes">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="mail.note" approved="yes">
+        <source>Message</source>
+        <target>Nachricht</target>
+      </trans-unit>
+      <trans-unit id="mail.phone" approved="yes">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </trans-unit>
+      <trans-unit id="mail.placeholder.company" approved="yes">
+        <source>company</source>
+        <target>firma</target>
+      </trans-unit>
+      <trans-unit id="mail.placeholder.date" approved="yes">
+        <source>date</source>
+        <target>datum</target>
+      </trans-unit>
+      <trans-unit id="mail.placeholder.name" approved="yes">
+        <source>name</source>
+        <target>name</target>
+      </trans-unit>
+      <trans-unit id="mail.placeholder.service" approved="yes">
+        <source>service</source>
+        <target>behandlung</target>
+      </trans-unit>
+      <trans-unit id="mail.placeholder.time" approved="yes">
+        <source>time</source>
+        <target>uhrzeit</target>
+      </trans-unit>
+      <trans-unit id="mail.privacy" approved="yes">
+        <source>Privacy</source>
+        <target>Datenschutz</target>
+      </trans-unit>
+      <trans-unit id="mail.sample.name" approved="yes">
+        <source>Jane Doe</source>
+        <target>Maria Muster</target>
+      </trans-unit>
+      <trans-unit id="mail.sample.service" approved="yes">
+        <source>Back massage, 60 min</source>
+        <target>Rückenmassage, 60 Min.</target>
+      </trans-unit>
+      <trans-unit id="mail.service" approved="yes">
+        <source>Treatment</source>
+        <target>Behandlung</target>
+      </trans-unit>
+      <trans-unit id="mail.subject.cancelled" approved="yes">
+        <source>Cancelled: %1$s, %2$s – %3$s</source>
+        <target>Storniert: %1$s, %2$s – %3$s</target>
+      </trans-unit>
+      <trans-unit id="mail.subject.new" approved="yes">
+        <source>New booking: %1$s, %2$s – %3$s</source>
+        <target>Neue Buchung: %1$s, %2$s – %3$s</target>
+      </trans-unit>
+      <trans-unit id="mail.subject.request" approved="yes">
+        <source>New appointment request: %1$s, %2$s – %3$s</source>
+        <target>Neue Terminanfrage: %1$s, %2$s – %3$s</target>
+      </trans-unit>
+      <trans-unit id="mail.time" approved="yes">
+        <source>Time</source>
+        <target>Uhrzeit</target>
+      </trans-unit>
+      <trans-unit id="mail.viewOrCancel" approved="yes">
+        <source>View or cancel appointment</source>
+        <target>Termin ansehen oder absagen</target>
+      </trans-unit>
+      <trans-unit id="be.absences.all" approved="yes">
+        <source>All entries</source>
+        <target>Alle Einträge</target>
+      </trans-unit>
+      <trans-unit id="be.absences.deleteConfirm" approved="yes">
+        <source>Delete entry “%1$s” (%2$s)?</source>
+        <target>Eintrag „%1$s“ (%2$s) löschen?</target>
+      </trans-unit>
+      <trans-unit id="be.absences.edit" approved="yes">
+        <source>Edit entry</source>
+        <target>Eintrag ändern</target>
+      </trans-unit>
+      <trans-unit id="be.absences.from" approved="yes">
+        <source>From</source>
+        <target>Von</target>
+      </trans-unit>
+      <trans-unit id="be.absences.intro" approved="yes">
+        <source>No appointments are offered online on these days. In the calendar the day is hatched.</source>
+        <target>An diesen Tagen werden online keine Termine angeboten. Im Kalender ist der Tag schraffiert.</target>
+      </trans-unit>
+      <trans-unit id="be.absences.new" approved="yes">
+        <source>New entry</source>
+        <target>Neu eintragen</target>
+      </trans-unit>
+      <trans-unit id="be.absences.none" approved="yes">
+        <source>No entries.</source>
+        <target>Keine Einträge.</target>
+      </trans-unit>
+      <trans-unit id="be.absences.occasion" approved="yes">
+        <source>Occasion</source>
+        <target>Anlass</target>
+      </trans-unit>
+      <trans-unit id="be.absences.occasionPlaceholder" approved="yes">
+        <source>Holiday</source>
+        <target>Urlaub</target>
+      </trans-unit>
+      <trans-unit id="be.absences.onlyUpcoming" approved="yes">
+        <source>Show upcoming only</source>
+        <target>Nur kommende zeigen</target>
+      </trans-unit>
+      <trans-unit id="be.absences.showPast" approved="yes">
+        <source>Show past entries too</source>
+        <target>Auch vergangene zeigen</target>
+      </trans-unit>
+      <trans-unit id="be.absences.title" approved="yes">
+        <source>Holidays &amp; closures</source>
+        <target>Urlaub &amp; Schließtage</target>
+      </trans-unit>
+      <trans-unit id="be.absences.to" approved="yes">
+        <source>To (inclusive)</source>
+        <target>Bis einschließlich</target>
+      </trans-unit>
+      <trans-unit id="be.absences.toHint" approved="yes">
+        <source>(empty = 1 day)</source>
+        <target>(leer = 1 Tag)</target>
+      </trans-unit>
+      <trans-unit id="be.absences.upcoming" approved="yes">
+        <source>Upcoming</source>
+        <target>Kommende</target>
+      </trans-unit>
+      <trans-unit id="be.absences.who" approved="yes">
+        <source>Who</source>
+        <target>Wer</target>
+      </trans-unit>
+      <trans-unit id="be.absences.wholeBusiness" approved="yes">
+        <source>Whole business closed</source>
+        <target>Ganzer Betrieb geschlossen</target>
+      </trans-unit>
+      <trans-unit id="be.absences.wholeBusinessShort" approved="yes">
+        <source>whole business</source>
+        <target>ganzer Betrieb</target>
+      </trans-unit>
+      <trans-unit id="be.add" approved="yes">
+        <source>Add</source>
+        <target>Eintragen</target>
+      </trans-unit>
+      <trans-unit id="be.and" approved="yes">
+        <source> and </source>
+        <target> und </target>
+      </trans-unit>
+      <trans-unit id="be.back" approved="yes">
+        <source>Back</source>
+        <target>Zurück</target>
+      </trans-unit>
+      <trans-unit id="be.cal.add" approved="yes">
+        <source>Add appointment</source>
+        <target>Termin eintragen</target>
+      </trans-unit>
+      <trans-unit id="be.cal.addedBackend" approved="yes">
+        <source>Added in the backend</source>
+        <target>Im Backend eingetragen</target>
+      </trans-unit>
+      <trans-unit id="be.cal.addedBackendShort" approved="yes">
+        <source>added in the backend</source>
+        <target>im Backend eingetragen</target>
+      </trans-unit>
+      <trans-unit id="be.cal.all" approved="yes">
+        <source>All</source>
+        <target>Alle</target>
+      </trans-unit>
+      <trans-unit id="be.cal.allFields" approved="yes">
+        <source>All fields</source>
+        <target>Alle Felder</target>
+      </trans-unit>
+      <trans-unit id="be.cal.allowOutside" approved="yes">
+        <source>Add anyway (outside working hours or on a closing day)</source>
+        <target>Trotzdem eintragen (außerhalb der Arbeitszeit oder an einem Schließtag)</target>
+      </trans-unit>
+      <trans-unit id="be.cal.at" approved="yes">
+        <source>%s</source>
+        <target>%s Uhr</target>
+      </trans-unit>
+      <trans-unit id="be.cal.bookingOf" approved="yes">
+        <source>Appointment of %s</source>
+        <target>Termin von %s</target>
+      </trans-unit>
+      <trans-unit id="be.cal.change" approved="yes">
+        <source>Change</source>
+        <target>Ändern</target>
+      </trans-unit>
+      <trans-unit id="be.cal.choose" approved="yes">
+        <source>Please choose</source>
+        <target>Bitte wählen</target>
+      </trans-unit>
+      <trans-unit id="be.cal.closed" approved="yes">
+        <source>closed</source>
+        <target>geschlossen</target>
+      </trans-unit>
+      <trans-unit id="be.cal.closure" approved="yes">
+        <source>Holiday / closing day</source>
+        <target>Urlaub / Schließtag</target>
+      </trans-unit>
+      <trans-unit id="be.cal.confirm" approved="yes">
+        <source>Confirm</source>
+        <target>Bestätigen</target>
+      </trans-unit>
+      <trans-unit id="be.cal.createdAt" approved="yes">
+        <source>%1$s, %2$s</source>
+        <target>%1$s, %2$s Uhr</target>
+      </trans-unit>
+      <trans-unit id="be.cal.createdOn" approved="yes">
+        <source>on %s</source>
+        <target>am %s</target>
+      </trans-unit>
+      <trans-unit id="be.cal.customerCancelled" approved="yes">
+        <source>Customer cancelled</source>
+        <target>Kundin hat abgesagt</target>
+      </trans-unit>
+      <trans-unit id="be.cal.customerCancelledConfirm" approved="yes">
+        <source>Mark as “cancelled by the customer”? The time becomes available again.</source>
+        <target>Als „von der Kundin abgesagt“ markieren? Die Zeit wird wieder frei.</target>
+      </trans-unit>
+      <trans-unit id="be.cal.date" approved="yes">
+        <source>Date</source>
+        <target>Datum</target>
+      </trans-unit>
+      <trans-unit id="be.cal.day" approved="yes">
+        <source>Day</source>
+        <target>Tag</target>
+      </trans-unit>
+      <trans-unit id="be.cal.decline" approved="yes">
+        <source>Decline (by us)</source>
+        <target>Absagen (durch uns)</target>
+      </trans-unit>
+      <trans-unit id="be.cal.declineConfirm" approved="yes">
+        <source>Decline appointment? The time becomes available again.</source>
+        <target>Termin absagen? Die Zeit wird wieder frei.</target>
+      </trans-unit>
+      <trans-unit id="be.cal.edit" approved="yes">
+        <source>Edit appointment</source>
+        <target>Termin bearbeiten</target>
+      </trans-unit>
+      <trans-unit id="be.cal.email" approved="yes">
+        <source>E-mail</source>
+        <target>E-Mail</target>
+      </trans-unit>
+      <trans-unit id="be.cal.hint" approved="yes">
+        <source>Click on a free spot in the calendar to add an appointment there. Clicking an appointment opens it.</source>
+        <target>Auf eine freie Stelle im Kalender klicken, um dort einen Termin einzutragen. Ein Klick auf einen Termin öffnet ihn.</target>
+      </trans-unit>
+      <trans-unit id="be.cal.legend.buffer" approved="yes">
+        <source>Buffer time</source>
+        <target>Pufferzeit</target>
+      </trans-unit>
+      <trans-unit id="be.cal.legend.confirmed" approved="yes">
+        <source>confirmed</source>
+        <target>bestätigt</target>
+      </trans-unit>
+      <trans-unit id="be.cal.legend.declined" approved="yes">
+        <source>declined / cancelled</source>
+        <target>abgesagt / storniert</target>
+      </trans-unit>
+      <trans-unit id="be.cal.legend.open" approved="yes">
+        <source>Working hours</source>
+        <target>Arbeitszeit</target>
+      </trans-unit>
+      <trans-unit id="be.cal.legend.requested" approved="yes">
+        <source>Request (to be confirmed)</source>
+        <target>Anfrage (noch bestätigen)</target>
+      </trans-unit>
+      <trans-unit id="be.cal.name" approved="yes">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="be.cal.new" approved="yes">
+        <source>New appointment</source>
+        <target>Neuer Termin</target>
+      </trans-unit>
+      <trans-unit id="be.cal.newAt" approved="yes">
+        <source>New appointment at %s</source>
+        <target>Neuer Termin um %s Uhr</target>
+      </trans-unit>
+      <trans-unit id="be.cal.next" approved="yes">
+        <source>Next</source>
+        <target>Weiter</target>
+      </trans-unit>
+      <trans-unit id="be.cal.notConfigured" approved="yes">
+        <source>Online booking not set up</source>
+        <target>Terminbuchung nicht eingerichtet</target>
+      </trans-unit>
+      <trans-unit id="be.cal.notConfiguredText" approved="yes">
+        <source>No folder for online booking (slotwise.storagePid) is set in the site settings.</source>
+        <target>In den Site-Einstellungen ist kein Ordner für die Terminbuchung (slotwise.storagePid) eingetragen.</target>
+      </trans-unit>
+      <trans-unit id="be.cal.note" approved="yes">
+        <source>Note</source>
+        <target>Notiz</target>
+      </trans-unit>
+      <trans-unit id="be.cal.notifyMove" approved="yes">
+        <source>Inform the customer by e-mail if the time or %s changes</source>
+        <target>Kundin per E-Mail informieren, wenn sich Zeit oder %s ändern</target>
+      </trans-unit>
+      <trans-unit id="be.cal.notifyNew" approved="yes">
+        <source>Send a confirmation e-mail to the customer (if an e-mail address is given)</source>
+        <target>Bestätigung per E-Mail an die Kundin senden (wenn eine E-Mail-Adresse angegeben ist)</target>
+      </trans-unit>
+      <trans-unit id="be.cal.notifyStatus" approved="yes">
+        <source>Inform the customer by e-mail (on confirm and decline)</source>
+        <target>Kundin per E-Mail informieren (bei Bestätigen und Absagen)</target>
+      </trans-unit>
+      <trans-unit id="be.cal.period" approved="yes">
+        <source>Period</source>
+        <target>Zeitraum</target>
+      </trans-unit>
+      <trans-unit id="be.cal.phone" approved="yes">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </trans-unit>
+      <trans-unit id="be.cal.prev" approved="yes">
+        <source>Back</source>
+        <target>Zurück</target>
+      </trans-unit>
+      <trans-unit id="be.cal.request" approved="yes">
+        <source>Request</source>
+        <target>Anfrage</target>
+      </trans-unit>
+      <trans-unit id="be.cal.requestedOnline" approved="yes">
+        <source>Requested online</source>
+        <target>Online angefragt</target>
+      </trans-unit>
+      <trans-unit id="be.cal.requests" approved="yes">
+        <source>Open requests</source>
+        <target>Offene Anfragen</target>
+      </trans-unit>
+      <trans-unit id="be.cal.restore" approved="yes">
+        <source>Restore (confirmed)</source>
+        <target>Wieder eintragen (bestätigt)</target>
+      </trans-unit>
+      <trans-unit id="be.cal.time" approved="yes">
+        <source>Time</source>
+        <target>Uhrzeit</target>
+      </trans-unit>
+      <trans-unit id="be.cal.title" approved="yes">
+        <source>Appointments</source>
+        <target>Termine</target>
+      </trans-unit>
+      <trans-unit id="be.cal.today" approved="yes">
+        <source>Today</source>
+        <target>Heute</target>
+      </trans-unit>
+      <trans-unit id="be.cal.variant" approved="yes">
+        <source>Treatment and duration</source>
+        <target>Behandlung und Dauer</target>
+      </trans-unit>
+      <trans-unit id="be.cal.view" approved="yes">
+        <source>View</source>
+        <target>Ansicht</target>
+      </trans-unit>
+      <trans-unit id="be.cal.week" approved="yes">
+        <source>Week</source>
+        <target>Woche</target>
+      </trans-unit>
+      <trans-unit id="be.cancel" approved="yes">
+        <source>Cancel</source>
+        <target>Abbrechen</target>
+      </trans-unit>
+      <trans-unit id="be.delete" approved="yes">
+        <source>Delete</source>
+        <target>Löschen</target>
+      </trans-unit>
+      <trans-unit id="be.deleteConfirm" approved="yes">
+        <source>Delete “%s”?</source>
+        <target>„%s“ löschen?</target>
+      </trans-unit>
+      <trans-unit id="be.deleteLabel" approved="yes">
+        <source>Delete %s</source>
+        <target>%s löschen</target>
+      </trans-unit>
+      <trans-unit id="be.edit" approved="yes">
+        <source>Edit</source>
+        <target>Bearbeiten</target>
+      </trans-unit>
+      <trans-unit id="be.error.closed" approved="yes">
+        <source>A closing day or holiday is entered for this day.</source>
+        <target>An diesem Tag ist ein Schließtag oder Urlaub eingetragen.</target>
+      </trans-unit>
+      <trans-unit id="be.error.outsideHours" approved="yes">
+        <source>The time is outside working hours.</source>
+        <target>Die Zeit liegt außerhalb der Arbeitszeit.</target>
+      </trans-unit>
+      <trans-unit id="be.error.overlap" approved="yes">
+        <source>The time overlaps with another appointment (including buffer time).</source>
+        <target>Die Zeit überschneidet sich mit einem anderen Termin (inklusive Pufferzeit).</target>
+      </trans-unit>
+      <trans-unit id="be.mails.custom" approved="yes">
+        <source>customised</source>
+        <target>angepasst</target>
+      </trans-unit>
+      <trans-unit id="be.mails.default" approved="yes">
+        <source>Default text</source>
+        <target>Standardtext</target>
+      </trans-unit>
+      <trans-unit id="be.mails.imprint" approved="yes">
+        <source>legal notice</source>
+        <target>Impressum</target>
+      </trans-unit>
+      <trans-unit id="be.mails.intro" approved="yes">
+        <source>Subject, greeting and closing of each e-mail can be adjusted here. The appointment details, the cancellation link, the phone number as well as legal notice and privacy links are added automatically.</source>
+        <target>Betreff, Anrede und Gruß jeder E-Mail lassen sich hier anpassen. Termindaten, der Link zum Absagen, die Telefonnummer sowie Impressum und Datenschutz fügt das System automatisch ein.</target>
+      </trans-unit>
+      <trans-unit id="be.mails.missingPages" approved="yes">
+        <source>No page is set for %s, so the link is missing in the e-mails. Set it under &lt;em&gt;Site Management → Settings → Online booking → Process&lt;/em&gt;.</source>
+        <target>Für %s ist keine Seite eingestellt, der Link fehlt deshalb in den E-Mails. Einstellen unter &lt;em&gt;Site Management → Settings → Online-Terminbuchung → Ablauf&lt;/em&gt;.</target>
+      </trans-unit>
+      <trans-unit id="be.mails.placeholders" approved="yes">
+        <source>Placeholders:</source>
+        <target>Platzhalter:</target>
+      </trans-unit>
+      <trans-unit id="be.mails.preview" approved="yes">
+        <source>Preview</source>
+        <target>Vorschau</target>
+      </trans-unit>
+      <trans-unit id="be.mails.previewFrame" approved="yes">
+        <source>E-mail preview</source>
+        <target>Vorschau der E-Mail</target>
+      </trans-unit>
+      <trans-unit id="be.mails.previewTitle" approved="yes">
+        <source>Preview: %s</source>
+        <target>Vorschau: %s</target>
+      </trans-unit>
+      <trans-unit id="be.mails.privacy" approved="yes">
+        <source>privacy policy</source>
+        <target>Datenschutz</target>
+      </trans-unit>
+      <trans-unit id="be.mails.reset" approved="yes">
+        <source>Default</source>
+        <target>Standard</target>
+      </trans-unit>
+      <trans-unit id="be.mails.resetConfirm" approved="yes">
+        <source>Discard the custom text for “%s” and use the default text?</source>
+        <target>Eigenen Text für „%s“ verwerfen und den Standardtext verwenden?</target>
+      </trans-unit>
+      <trans-unit id="be.mails.sampleData" approved="yes">
+        <source>With sample data.</source>
+        <target>Mit Beispieldaten.</target>
+      </trans-unit>
+      <trans-unit id="be.mails.subject" approved="yes">
+        <source>Subject:</source>
+        <target>Betreff:</target>
+      </trans-unit>
+      <trans-unit id="be.mails.subjectValue" approved="yes">
+        <source>Subject: %s</source>
+        <target>Betreff: %s</target>
+      </trans-unit>
+      <trans-unit id="be.mails.title" approved="yes">
+        <source>E-mails to customers</source>
+        <target>E-Mails an Kunden</target>
+      </trans-unit>
+      <trans-unit id="be.moveDown" approved="yes">
+        <source>Move down</source>
+        <target>Nach unten</target>
+      </trans-unit>
+      <trans-unit id="be.moveDownLabel" approved="yes">
+        <source>Move %s down</source>
+        <target>%s nach unten</target>
+      </trans-unit>
+      <trans-unit id="be.moveUp" approved="yes">
+        <source>Move up</source>
+        <target>Nach oben</target>
+      </trans-unit>
+      <trans-unit id="be.moveUpLabel" approved="yes">
+        <source>Move %s up</source>
+        <target>%s nach oben</target>
+      </trans-unit>
+      <trans-unit id="be.msg.absenceAdded" approved="yes">
+        <source>“%s” added. No appointments are offered online during this time.</source>
+        <target>„%s“ eingetragen. In dieser Zeit werden online keine Termine angeboten.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.absenceConflicts" approved="yes">
+        <source>Attention: there are already %s appointment(s) in this period. Please move or decline them in the calendar.</source>
+        <target>Achtung: Es gibt bereits %s Termin(e) in diesem Zeitraum. Bitte im Kalender verschieben oder absagen.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.bookingAdded" approved="yes">
+        <source>Appointment for %s added.</source>
+        <target>Termin für %s eingetragen.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.bookingNotFound" approved="yes">
+        <source>The appointment was not found.</source>
+        <target>Der Termin wurde nicht gefunden.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.bookingSaved" approved="yes">
+        <source>Appointment for %s saved.</source>
+        <target>Termin für %s gespeichert.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.bufferRange" approved="yes">
+        <source>The buffer time must be a number between 0 and 240 (or empty).</source>
+        <target>Die Pufferzeit muss eine Zahl zwischen 0 und 240 sein (oder leer).</target>
+      </trans-unit>
+      <trans-unit id="be.msg.cancelRange" approved="yes">
+        <source>Please enter a whole number from %1$s to %2$s hours.</source>
+        <target>Bitte eine ganze Zahl von %1$s bis %2$s Stunden eingeben.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.cancelReset" approved="yes">
+        <source>Cancellation period taken from the site configuration again: %s hours.</source>
+        <target>Absagefrist wieder aus der Site-Konfiguration: %s Stunden.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.cancelSaved" approved="yes">
+        <source>Cancellation period saved: %s hours.</source>
+        <target>Absagefrist gespeichert: %s Stunden.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.chooseResource" approved="yes">
+        <source>Please choose %s.</source>
+        <target>Bitte %s wählen.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.customerConfirmed" approved="yes">
+        <source>The customer has received a confirmation by e-mail.</source>
+        <target>Die Kundin hat eine Bestätigung per E-Mail bekommen.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.customerInformed" approved="yes">
+        <source>The customer has been informed by e-mail.</source>
+        <target>Die Kundin wurde per E-Mail informiert.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.dateInvalid" approved="yes">
+        <source>Please enter a valid date (the end must not be before the start).</source>
+        <target>Bitte ein gültiges Datum angeben (das Ende darf nicht vor dem Beginn liegen).</target>
+      </trans-unit>
+      <trans-unit id="be.msg.dateTimeRequired" approved="yes">
+        <source>Please enter date and time.</source>
+        <target>Bitte Datum und Uhrzeit angeben.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.deleted" approved="yes">
+        <source>“%s” deleted.</source>
+        <target>„%s“ gelöscht.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.durationRange" approved="yes">
+        <source>The duration must be between 5 and 600 minutes.</source>
+        <target>Die Dauer muss zwischen 5 und 600 Minuten liegen.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.durationRequired" approved="yes">
+        <source>Please enter at least one duration.</source>
+        <target>Bitte mindestens eine Dauer angeben.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.emailInvalid" approved="yes">
+        <source>The e-mail address is invalid.</source>
+        <target>Die E-Mail-Adresse ist ungültig.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.entryDeleted" approved="yes">
+        <source>Entry deleted.</source>
+        <target>Eintrag gelöscht.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.hoursInvalid" approved="yes">
+        <source>%s: Please enter start and end, the end must be after the start.</source>
+        <target>%s: Bitte Beginn und Ende angeben, das Ende muss nach dem Beginn liegen.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.mailReset" approved="yes">
+        <source>Default text for “%s” restored.</source>
+        <target>Standardtext für „%s“ wiederhergestellt.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.nameRequired" approved="yes">
+        <source>Please enter a name.</source>
+        <target>Bitte einen Namen angeben.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.noAccess" approved="yes">
+        <source>No permission for this section.</source>
+        <target>Keine Berechtigung für diesen Bereich.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.noEditAccess" approved="yes">
+        <source>No permission to change appointments.</source>
+        <target>Keine Berechtigung, Termine zu ändern.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.notFound" approved="yes">
+        <source>Not found.</source>
+        <target>Nicht gefunden.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.resourceHasBookings" approved="yes">
+        <source>“%1$s” still has %2$s upcoming appointments. Please move or decline them first, or just set the entry to “not bookable”.</source>
+        <target>„%1$s“ hat noch %2$s kommende Termine. Bitte diese erst verschieben oder absagen, oder den Eintrag nur auf „nicht buchbar“ stellen.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.resourceRequired" approved="yes">
+        <source>Please select at least one entry under “%s”. To switch off the service, untick “active”.</source>
+        <target>Bitte mindestens eine Auswahl bei „%s“ treffen. Zum Abschalten der Leistung den Haken „aktiv“ entfernen.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.serviceDeleted" approved="yes">
+        <source>“%s” deleted. Existing appointments are kept.</source>
+        <target>„%s“ gelöscht. Bestehende Termine bleiben erhalten.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.serviceName" approved="yes">
+        <source>Please enter a name for the service.</source>
+        <target>Bitte einen Namen für die Leistung angeben.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.serviceNotFound" approved="yes">
+        <source>The service was not found.</source>
+        <target>Die Leistung wurde nicht gefunden.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.serviceRequired" approved="yes">
+        <source>Please choose a treatment.</source>
+        <target>Bitte eine Behandlung wählen.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.slotTaken" approved="yes">
+        <source>The time has meanwhile been taken. Please move the appointment.</source>
+        <target>Die Zeit ist inzwischen anderweitig belegt. Bitte den Termin verschieben.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.statusChanged" approved="yes">
+        <source>Appointment of %1$s: %2$s.</source>
+        <target>Termin von %1$s: %2$s.</target>
+      </trans-unit>
+      <trans-unit id="be.msg.unknownMail" approved="yes">
+        <source>Unknown e-mail.</source>
+        <target>Unbekannte E-Mail.</target>
+      </trans-unit>
+      <trans-unit id="be.notSaved" approved="yes">
+        <source>Not saved</source>
+        <target>Nicht gespeichert</target>
+      </trans-unit>
+      <trans-unit id="be.optional" approved="yes">
+        <source>(optional)</source>
+        <target>(optional)</target>
+      </trans-unit>
+      <trans-unit id="be.save" approved="yes">
+        <source>Save</source>
+        <target>Speichern</target>
+      </trans-unit>
+      <trans-unit id="be.services.active" approved="yes">
+        <source>Bookable online</source>
+        <target>Online buchbar</target>
+      </trans-unit>
+      <trans-unit id="be.services.addDuration" approved="yes">
+        <source>+ Another duration</source>
+        <target>+ Weitere Dauer</target>
+      </trans-unit>
+      <trans-unit id="be.services.allHint" approved="yes">
+        <source>If all are ticked, the service also applies to entries added later.</source>
+        <target>Sind alle angehakt, gilt die Leistung auch für später neu angelegte Einträge.</target>
+      </trans-unit>
+      <trans-unit id="be.services.back" approved="yes">
+        <source>← All services</source>
+        <target>← Alle Leistungen</target>
+      </trans-unit>
+      <trans-unit id="be.services.buffer" approved="yes">
+        <source>Buffer time afterwards (minutes)</source>
+        <target>Pufferzeit danach (Minuten)</target>
+      </trans-unit>
+      <trans-unit id="be.services.bufferHelp" approved="yes">
+        <source>Leave empty for the default (%s minutes).</source>
+        <target>Leer lassen für den Standard (%s Minuten).</target>
+      </trans-unit>
+      <trans-unit id="be.services.bufferIntro" approved="yes">
+        <source>After each treatment %s minutes are kept free by default (buffer time). This can be changed per service.</source>
+        <target>Nach jeder Behandlung bleiben standardmäßig %s Minuten frei (Pufferzeit). Pro Leistung lässt sich das ändern.</target>
+      </trans-unit>
+      <trans-unit id="be.services.bufferPlaceholder" approved="yes">
+        <source>Default: %s</source>
+        <target>Standard: %s</target>
+      </trans-unit>
+      <trans-unit id="be.services.delete" approved="yes">
+        <source>Delete service</source>
+        <target>Leistung löschen</target>
+      </trans-unit>
+      <trans-unit id="be.services.deleteConfirm" approved="yes">
+        <source>Delete service “%s”? Existing appointments are kept.</source>
+        <target>Leistung „%s“ löschen? Bestehende Termine bleiben erhalten.</target>
+      </trans-unit>
+      <trans-unit id="be.services.description" approved="yes">
+        <source>Short description</source>
+        <target>Kurzbeschreibung</target>
+      </trans-unit>
+      <trans-unit id="be.services.descriptionHint" approved="yes">
+        <source>(optional, shown during booking)</source>
+        <target>(optional, wird bei der Buchung angezeigt)</target>
+      </trans-unit>
+      <trans-unit id="be.services.durationLabel" approved="yes">
+        <source>Duration in minutes</source>
+        <target>Dauer in Minuten</target>
+      </trans-unit>
+      <trans-unit id="be.services.durationPrice" approved="yes">
+        <source>Duration and price</source>
+        <target>Dauer und Preis</target>
+      </trans-unit>
+      <trans-unit id="be.services.inactive" approved="yes">
+        <source>inactive</source>
+        <target>inaktiv</target>
+      </trans-unit>
+      <trans-unit id="be.services.intro" approved="yes">
+        <source>What can be booked online, with duration and price. Inactive services are not visible online.</source>
+        <target>Was online gebucht werden kann, mit Dauer und Preis. Inaktive Leistungen sind online nicht sichtbar.</target>
+      </trans-unit>
+      <trans-unit id="be.services.label" approved="yes">
+        <source>Label (optional)</source>
+        <target>Bezeichnung (optional)</target>
+      </trans-unit>
+      <trans-unit id="be.services.labelPlaceholder" approved="yes">
+        <source>e.g. couples massage</source>
+        <target>z. B. Paar-Massage</target>
+      </trans-unit>
+      <trans-unit id="be.services.labelShort" approved="yes">
+        <source>Label</source>
+        <target>Bezeichnung</target>
+      </trans-unit>
+      <trans-unit id="be.services.minutes" approved="yes">
+        <source>Minutes</source>
+        <target>Minuten</target>
+      </trans-unit>
+      <trans-unit id="be.services.name" approved="yes">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="be.services.new" approved="yes">
+        <source>New service</source>
+        <target>Neue Leistung</target>
+      </trans-unit>
+      <trans-unit id="be.services.noTeam" approved="yes">
+        <source>No team entered yet.</source>
+        <target>Noch kein Team eingetragen.</target>
+      </trans-unit>
+      <trans-unit id="be.services.none" approved="yes">
+        <source>No services yet.</source>
+        <target>Noch keine Leistungen angelegt.</target>
+      </trans-unit>
+      <trans-unit id="be.services.price" approved="yes">
+        <source>Price</source>
+        <target>Preis</target>
+      </trans-unit>
+      <trans-unit id="be.services.priceHelp" approved="yes">
+        <source>Enter the price as a number (e.g. 53), the € sign is added automatically.</source>
+        <target>Preis als Zahl eingeben (z. B. 53), das €-Zeichen kommt automatisch dazu.</target>
+      </trans-unit>
+      <trans-unit id="be.services.pricePlaceholder" approved="yes">
+        <source>53</source>
+        <target>53 €</target>
+      </trans-unit>
+      <trans-unit id="be.services.remove" approved="yes">
+        <source>Remove</source>
+        <target>Entfernen</target>
+      </trans-unit>
+      <trans-unit id="be.services.removeLabel" approved="yes">
+        <source>Remove this duration</source>
+        <target>Diese Dauer entfernen</target>
+      </trans-unit>
+      <trans-unit id="be.services.title" approved="yes">
+        <source>Services</source>
+        <target>Leistungen</target>
+      </trans-unit>
+      <trans-unit id="be.services.who" approved="yes">
+        <source>Who can offer this?</source>
+        <target>Wer kann das anbieten?</target>
+      </trans-unit>
+      <trans-unit id="be.settings.cancelHelp" approved="yes">
+        <source>0 = until shortly before the start. After that, cancelling is only possible by phone. Shown in the booking form, in the confirmation e-mails and on the cancellation page.</source>
+        <target>0 = bis kurz vor Beginn. Später ist die Absage nur noch telefonisch möglich. Erscheint im Buchungsformular, in den Bestätigungs-E-Mails und beim Absage-Link.</target>
+      </trans-unit>
+      <trans-unit id="be.settings.cancelLabel" approved="yes">
+        <source>Customers can cancel online up to … hours before the appointment</source>
+        <target>Kunden können online absagen bis … Stunden vor dem Termin</target>
+      </trans-unit>
+      <trans-unit id="be.settings.cancelPeriod" approved="yes">
+        <source>Cancellation period</source>
+        <target>Absagefrist</target>
+      </trans-unit>
+      <trans-unit id="be.settings.fromSite" approved="yes">
+        <source>Value from the site configuration.</source>
+        <target>Wert aus der Site-Konfiguration.</target>
+      </trans-unit>
+      <trans-unit id="be.settings.hours" approved="yes">
+        <source>hours</source>
+        <target>Stunden</target>
+      </trans-unit>
+      <trans-unit id="be.settings.intro" approved="yes">
+        <source>These values can be changed here at short notice. They apply immediately to online booking and e-mails.</source>
+        <target>Diese Werte lassen sich hier kurzfristig ändern. Sie gelten sofort für die Online-Buchung und die E-Mails.</target>
+      </trans-unit>
+      <trans-unit id="be.settings.overridden" approved="yes">
+        <source>Changed here. Value from the site configuration: %s hours.</source>
+        <target>Hier geändert. Wert aus der Site-Konfiguration: %s Stunden.</target>
+      </trans-unit>
+      <trans-unit id="be.settings.pagesHint" approved="yes">
+        <source>If the period is mentioned in page texts (e.g. FAQ or prices), adjust those texts manually.</source>
+        <target>Wird die Frist in Seitentexten genannt (z. B. Häufige Fragen oder Preise), diese bitte von Hand anpassen.</target>
+      </trans-unit>
+      <trans-unit id="be.settings.reset" approved="yes">
+        <source>Reset to %s hours</source>
+        <target>Auf %s Stunden zurücksetzen</target>
+      </trans-unit>
+      <trans-unit id="be.settings.resetConfirm" approved="yes">
+        <source>Take the cancellation period from the site configuration again (%s hours)?</source>
+        <target>Absagefrist wieder aus der Site-Konfiguration übernehmen (%s Stunden)?</target>
+      </trans-unit>
+      <trans-unit id="be.settings.title" approved="yes">
+        <source>Settings</source>
+        <target>Einstellungen</target>
+      </trans-unit>
+      <trans-unit id="be.tab.absences" approved="yes">
+        <source>Holidays &amp; closures</source>
+        <target>Urlaub &amp; Schließtage</target>
+      </trans-unit>
+      <trans-unit id="be.tab.calendar" approved="yes">
+        <source>Calendar</source>
+        <target>Kalender</target>
+      </trans-unit>
+      <trans-unit id="be.tab.mails" approved="yes">
+        <source>E-mails</source>
+        <target>E-Mails</target>
+      </trans-unit>
+      <trans-unit id="be.tab.services" approved="yes">
+        <source>Services</source>
+        <target>Leistungen</target>
+      </trans-unit>
+      <trans-unit id="be.tab.settings" approved="yes">
+        <source>Settings</source>
+        <target>Einstellungen</target>
+      </trans-unit>
+      <trans-unit id="be.tab.team" approved="yes">
+        <source>Team &amp; rooms</source>
+        <target>Team &amp; Räume</target>
+      </trans-unit>
+      <trans-unit id="be.tabs.label" approved="yes">
+        <source>Sections</source>
+        <target>Bereiche</target>
+      </trans-unit>
+      <trans-unit id="be.team.absenceHint" approved="yes">
+        <source>For holidays or sick leave please use the “Holidays &amp; closures” tab.</source>
+        <target>Für Urlaub oder Krankheit bitte den Reiter „Urlaub &amp; Schließtage“ nutzen.</target>
+      </trans-unit>
+      <trans-unit id="be.team.active" approved="yes">
+        <source>Bookable (off = appears neither online nor in the calendar)</source>
+        <target>Buchbar (aus = erscheint weder online noch im Kalender)</target>
+      </trans-unit>
+      <trans-unit id="be.team.back" approved="yes">
+        <source>← Team &amp; rooms</source>
+        <target>← Team &amp; Räume</target>
+      </trans-unit>
+      <trans-unit id="be.team.copyMonday" approved="yes">
+        <source>Copy Monday to all weekdays</source>
+        <target>Montag auf alle Werktage übertragen</target>
+      </trans-unit>
+      <trans-unit id="be.team.dayFrom" approved="yes">
+        <source>%s from</source>
+        <target>%s von</target>
+      </trans-unit>
+      <trans-unit id="be.team.dayOff" approved="yes">
+        <source>Off</source>
+        <target>Frei</target>
+      </trans-unit>
+      <trans-unit id="be.team.dayOffButton" approved="yes">
+        <source>off</source>
+        <target>frei</target>
+      </trans-unit>
+      <trans-unit id="be.team.dayOffLabel" approved="yes">
+        <source>%s off</source>
+        <target>%s frei</target>
+      </trans-unit>
+      <trans-unit id="be.team.dayTo" approved="yes">
+        <source>%s to</source>
+        <target>%s bis</target>
+      </trans-unit>
+      <trans-unit id="be.team.delete" approved="yes">
+        <source>Delete entry</source>
+        <target>Eintrag löschen</target>
+      </trans-unit>
+      <trans-unit id="be.team.email" approved="yes">
+        <source>E-mail for notifications</source>
+        <target>E-Mail für Benachrichtigungen</target>
+      </trans-unit>
+      <trans-unit id="be.team.hours" approved="yes">
+        <source>Working hours</source>
+        <target>Arbeitszeiten</target>
+      </trans-unit>
+      <trans-unit id="be.team.hoursHelp" approved="yes">
+        <source>Leave days off empty. For a break during the day use the second time range (e.g. 10–14 and 15–20).</source>
+        <target>Freie Tage leer lassen. Für eine Pause am Tag das zweite Zeitfenster nutzen (z. B. 10–14 und 15–20 Uhr).</target>
+      </trans-unit>
+      <trans-unit id="be.team.inactive" approved="yes">
+        <source>not bookable</source>
+        <target>nicht buchbar</target>
+      </trans-unit>
+      <trans-unit id="be.team.intro" approved="yes">
+        <source>Each entry can take one appointment at a time, for example a therapist or a treatment room. The working hours determine when online booking is possible.</source>
+        <target>Jeder Eintrag kann zur selben Zeit einen Termin übernehmen, zum Beispiel eine Therapeutin oder ein Behandlungsraum. Die Arbeitszeiten bestimmen, wann online gebucht werden kann.</target>
+      </trans-unit>
+      <trans-unit id="be.team.name" approved="yes">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="be.team.namePlaceholder" approved="yes">
+        <source>e.g. Therapist 1 or Room 2</source>
+        <target>z. B. Therapeutin 1 oder Raum 2</target>
+      </trans-unit>
+      <trans-unit id="be.team.newEntry" approved="yes">
+        <source>New entry</source>
+        <target>Neuer Eintrag</target>
+      </trans-unit>
+      <trans-unit id="be.team.noHours" approved="yes">
+        <source>no working hours</source>
+        <target>keine Arbeitszeiten</target>
+      </trans-unit>
+      <trans-unit id="be.team.none" approved="yes">
+        <source>Nobody entered yet.</source>
+        <target>Noch niemand eingetragen.</target>
+      </trans-unit>
+      <trans-unit id="be.team.notifyTo" approved="yes">
+        <source>Notifications to %s</source>
+        <target>Benachrichtigung an %s</target>
+      </trans-unit>
+      <trans-unit id="be.team.title" approved="yes">
+        <source>Team &amp; rooms</source>
+        <target>Team &amp; Räume</target>
+      </trans-unit>
+      <trans-unit id="be.title.editEntry" approved="yes">
+        <source>Edit entry</source>
+        <target>Eintrag bearbeiten</target>
+      </trans-unit>
+      <trans-unit id="be.title.editService" approved="yes">
+        <source>Edit service</source>
+        <target>Leistung bearbeiten</target>
+      </trans-unit>
+      <trans-unit id="format.longDate" approved="yes">
+        <source>%1$s, %3$s %2$s, %4$s</source>
+        <target>%1$s, %2$s. %3$s %4$s</target>
+      </trans-unit>
+      <trans-unit id="format.minutes" approved="yes">
+        <source>%s min</source>
+        <target>%s Min.</target>
+      </trans-unit>
+      <trans-unit id="format.numericDate" approved="yes">
+        <source>Y-m-d</source>
+        <target>d.m.Y</target>
+      </trans-unit>
+      <trans-unit id="format.time" approved="yes">
+        <source>%s</source>
+        <target>%s Uhr</target>
+      </trans-unit>
+      <trans-unit id="month.1" approved="yes">
+        <source>January</source>
+        <target>Januar</target>
+      </trans-unit>
+      <trans-unit id="month.10" approved="yes">
+        <source>October</source>
+        <target>Oktober</target>
+      </trans-unit>
+      <trans-unit id="month.11" approved="yes">
+        <source>November</source>
+        <target>November</target>
+      </trans-unit>
+      <trans-unit id="month.12" approved="yes">
+        <source>December</source>
+        <target>Dezember</target>
+      </trans-unit>
+      <trans-unit id="month.2" approved="yes">
+        <source>February</source>
+        <target>Februar</target>
+      </trans-unit>
+      <trans-unit id="month.3" approved="yes">
+        <source>March</source>
+        <target>März</target>
+      </trans-unit>
+      <trans-unit id="month.4" approved="yes">
+        <source>April</source>
+        <target>April</target>
+      </trans-unit>
+      <trans-unit id="month.5" approved="yes">
+        <source>May</source>
+        <target>Mai</target>
+      </trans-unit>
+      <trans-unit id="month.6" approved="yes">
+        <source>June</source>
+        <target>Juni</target>
+      </trans-unit>
+      <trans-unit id="month.7" approved="yes">
+        <source>July</source>
+        <target>Juli</target>
+      </trans-unit>
+      <trans-unit id="month.8" approved="yes">
+        <source>August</source>
+        <target>August</target>
+      </trans-unit>
+      <trans-unit id="month.9" approved="yes">
+        <source>September</source>
+        <target>September</target>
+      </trans-unit>
+      <trans-unit id="resourceLabel.default" approved="yes">
+        <source>Staff member</source>
+        <target>Mitarbeiter/in</target>
+      </trans-unit>
+      <trans-unit id="status.0" approved="yes">
+        <source>requested</source>
+        <target>angefragt</target>
+      </trans-unit>
+      <trans-unit id="status.1" approved="yes">
+        <source>confirmed</source>
+        <target>bestätigt</target>
+      </trans-unit>
+      <trans-unit id="status.2" approved="yes">
+        <source>declined</source>
+        <target>abgesagt</target>
+      </trans-unit>
+      <trans-unit id="status.3" approved="yes">
+        <source>cancelled</source>
+        <target>storniert</target>
+      </trans-unit>
+      <trans-unit id="weekday.1" approved="yes">
+        <source>Monday</source>
+        <target>Montag</target>
+      </trans-unit>
+      <trans-unit id="weekday.2" approved="yes">
+        <source>Tuesday</source>
+        <target>Dienstag</target>
+      </trans-unit>
+      <trans-unit id="weekday.3" approved="yes">
+        <source>Wednesday</source>
+        <target>Mittwoch</target>
+      </trans-unit>
+      <trans-unit id="weekday.4" approved="yes">
+        <source>Thursday</source>
+        <target>Donnerstag</target>
+      </trans-unit>
+      <trans-unit id="weekday.5" approved="yes">
+        <source>Friday</source>
+        <target>Freitag</target>
+      </trans-unit>
+      <trans-unit id="weekday.6" approved="yes">
+        <source>Saturday</source>
+        <target>Samstag</target>
+      </trans-unit>
+      <trans-unit id="weekday.7" approved="yes">
+        <source>Sunday</source>
+        <target>Sonntag</target>
+      </trans-unit>
+      <trans-unit id="weekday.short.1" approved="yes">
+        <source>Mo</source>
+        <target>Mo</target>
+      </trans-unit>
+      <trans-unit id="weekday.short.2" approved="yes">
+        <source>Tu</source>
+        <target>Di</target>
+      </trans-unit>
+      <trans-unit id="weekday.short.3" approved="yes">
+        <source>We</source>
+        <target>Mi</target>
+      </trans-unit>
+      <trans-unit id="weekday.short.4" approved="yes">
+        <source>Th</source>
+        <target>Do</target>
+      </trans-unit>
+      <trans-unit id="weekday.short.5" approved="yes">
+        <source>Fr</source>
+        <target>Fr</target>
+      </trans-unit>
+      <trans-unit id="weekday.short.6" approved="yes">
+        <source>Sa</source>
+        <target>Sa</target>
+      </trans-unit>
+      <trans-unit id="weekday.short.7" approved="yes">
+        <source>Su</source>
+        <target>So</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -11,16 +11,11 @@ final class Status
     public const DECLINED = 2;
     public const CANCELLED = 3;
 
-    /** Status, die eine Zeit belegen */
+    /** Statuses that occupy a time slot */
     public const ACTIVE = [self::REQUESTED, self::CONFIRMED];
 
     public static function label(int $status): string
     {
-        return match ($status) {
-            self::CONFIRMED => 'bestätigt',
-            self::DECLINED => 'abgesagt',
-            self::CANCELLED => 'storniert',
-            default => 'angefragt',
-        };
+        return L10n::t('status.' . (in_array($status, [self::CONFIRMED, self::DECLINED, self::CANCELLED], true) ? $status : self::REQUESTED));
     }
 }

@@ -4,7 +4,7 @@ use AndreLindner\Slotwise\Controller\CalendarController;
 use AndreLindner\Slotwise\Controller\ManageController;
 
 /**
- * Backend-Modul „Termine“: Kalender mit allen Buchungen, Termine eintragen und bearbeiten.
+ * Backend module "Appointments": calendar with all bookings, add and edit appointments, manage services, team, closures, e-mails and settings.
  */
 return [
     'slotwise' => [
@@ -15,9 +15,9 @@ return [
         'path' => '/module/slotwise',
         'iconIdentifier' => 'slotwise-module',
         'labels' => [
-            'title' => 'Termine',
-            'description' => 'Terminkalender sowie Leistungen, Team und Räume, Urlaub und Schließtage.',
-            'shortDescription' => 'Terminkalender',
+            'title' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_mod.xlf:title',
+            'description' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_mod.xlf:description',
+            'shortDescription' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_mod.xlf:shortDescription',
         ],
         'routes' => [
             '_default' => ['target' => CalendarController::class . '::indexAction'],

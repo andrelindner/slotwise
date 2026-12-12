@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AndreLindner\Slotwise\Service;
 
+use AndreLindner\Slotwise\Domain\L10n;
 use AndreLindner\Slotwise\Domain\Config;
 use AndreLindner\Slotwise\Domain\Status;
 use AndreLindner\Slotwise\Domain\Store;
@@ -28,7 +29,7 @@ final class BookingService
         try {
             $free = $this->availability->freeResourcesAt($config, $pid, $variant, $start, $resource);
             if ($free === []) {
-                throw new SlotTakenException('Zeit nicht mehr frei', 1733500001);
+                throw new SlotTakenException('Slot no longer available', 1733500001);
             }
             $service = $variant['serviceRecord'];
             $title = $service['title'] . ', ' . $variant['displayLabel'];
@@ -166,12 +167,12 @@ final class BookingService
     {
         $check = $this->availability->check($config, $pid, $resource, $start, $end, $buffer, $exclude);
         if ($check['conflict']) {
-            throw new SlotTakenException('Die Zeit überschneidet sich mit einem anderen Termin (inklusive Pufferzeit).', 1733600001);
+            throw new SlotTakenException(L10n::t('be.error.overlap'), 1733600001);
         }
         if (!$allowOutside && ($check['closed'] || $check['outsideHours'])) {
             throw new SlotTakenException($check['closed']
-                ? 'An diesem Tag ist ein Schließtag oder Urlaub eingetragen.'
-                : 'Die Zeit liegt außerhalb der Arbeitszeit.', 1733600002);
+                ? L10n::t('be.error.closed')
+                : L10n::t('be.error.outsideHours'), 1733600002);
         }
     }
 

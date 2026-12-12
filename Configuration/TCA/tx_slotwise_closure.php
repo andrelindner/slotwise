@@ -2,7 +2,7 @@
 
 return [
     'ctrl' => [
-        'title' => 'Schließtag / Abwesenheit',
+        'title' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_closure',
         'label' => 'title',
         'label_alt' => 'date_from,date_to',
         'label_alt_force' => true,
@@ -16,24 +16,24 @@ return [
     ],
     'columns' => [
         'title' => [
-            'label' => 'Anlass',
-            'description' => 'Z. B. „Weihnachten“ oder „Urlaub“. Nur intern.',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_closure.title',
+            'description' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_closure.title.description',
             'config' => ['type' => 'input', 'size' => 30, 'max' => 255, 'required' => true],
         ],
         'date_from' => [
-            'label' => 'von (Tag)',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_closure.date_from',
             'config' => ['type' => 'datetime', 'format' => 'date', 'dbType' => 'date', 'required' => true],
         ],
         'date_to' => [
-            'label' => 'bis einschließlich (Tag, leer = nur ein Tag)',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_closure.date_to',
             'config' => ['type' => 'datetime', 'format' => 'date', 'dbType' => 'date', 'nullable' => true],
         ],
         'resource' => [
-            'label' => 'Betrifft',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_closure.resource',
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
-                'items' => [['label' => 'alle (ganzer Betrieb geschlossen)', 'value' => 0]],
+                'items' => [['label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_closure.resource.all', 'value' => 0]],
                 'foreign_table' => 'tx_slotwise_resource',
                 'foreign_table_where' => 'AND {#tx_slotwise_resource}.{#pid} = ###CURRENT_PID### ORDER BY tx_slotwise_resource.sorting',
                 'default' => 0,

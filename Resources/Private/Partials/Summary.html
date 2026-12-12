@@ -1,9 +1,9 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <dl class="tx-slotwise__summary">
-  <div><dt>Behandlung</dt><dd>{booking.service}</dd></div>
-  <div><dt>Datum</dt><dd>{booking.date}</dd></div>
-  <div><dt>Uhrzeit</dt><dd>{booking.time}</dd></div>
+  <div><dt>{f:translate(key: 'fe.summary.service', extensionName: 'slotwise')}</dt><dd>{booking.service}</dd></div>
+  <div><dt>{f:translate(key: 'fe.summary.date', extensionName: 'slotwise')}</dt><dd>{booking.date}</dd></div>
+  <div><dt>{f:translate(key: 'fe.summary.time', extensionName: 'slotwise')}</dt><dd>{booking.time}</dd></div>
   <f:if condition="{config.chooseResource} && {booking.resource}"><div><dt>{config.resourceLabel}</dt><dd>{booking.resource}</dd></div></f:if>
-  <f:if condition="{showStatus}"><div><dt>Status</dt><dd>{booking.statusLabel}</dd></div></f:if>
+  <f:if condition="{showStatus}"><div><dt>{f:translate(key: 'fe.summary.status', extensionName: 'slotwise')}</dt><dd>{booking.statusLabel}</dd></div></f:if>
 </dl>
 </html>

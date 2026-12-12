@@ -1,9 +1,9 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:16px 0;border-collapse:collapse;width:100%;">
-<tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;vertical-align:top;width:110px;">Behandlung</td><td style="padding:6px 0;">{booking.service}</td></tr>
-<tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;vertical-align:top;">Datum</td><td style="padding:6px 0;">{booking.date}</td></tr>
-<tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;vertical-align:top;">Uhrzeit</td><td style="padding:6px 0;">{booking.time}</td></tr>
+<tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;vertical-align:top;width:110px;">{f:translate(key: 'mail.service', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;">{booking.service}</td></tr>
+<tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;vertical-align:top;">{f:translate(key: 'mail.date', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;">{booking.date}</td></tr>
+<tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;vertical-align:top;">{f:translate(key: 'mail.time', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;">{booking.time}</td></tr>
 <f:if condition="{showResource} && {booking.resource}"><tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;vertical-align:top;">{config.resourceLabel}</td><td style="padding:6px 0;">{booking.resource}</td></tr></f:if>
-<f:if condition="{config.location}"><tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;vertical-align:top;">Ort</td><td style="padding:6px 0;">{config.location}</td></tr></f:if>
+<f:if condition="{config.location}"><tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;vertical-align:top;">{f:translate(key: 'mail.location', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;">{config.location}</td></tr></f:if>
 </table>
 </html>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<guides
+    xmlns="https://www.phpdoc.org/guides"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://www.phpdoc.org/guides vendor/phpdocumentor/guides-cli/resources/schema/guides.xsd"
+    links-are-relative="true"
+>
+    <extension
+        class="\T3Docs\Typo3DocsTheme\DependencyInjection\Typo3DocsThemeExtension"
+        project-home="https://github.com/andrelindner/slotwise"
+        project-contact="https://github.com/andrelindner/slotwise/issues"
+        project-repository="https://github.com/andrelindner/slotwise"
+        project-issues="https://github.com/andrelindner/slotwise/issues"
+        edit-on-github-branch="main"
+        edit-on-github="andrelindner/slotwise"
+        typo3-core-preferred="main"
+        interlink-shortcode="andrelindner/slotwise"
+    />
+    <project
+        title="Slotwise"
+        release="main"
+        version="main"
+        copyright="since 2026 by André Lindner"
+    />
+    <inventory id="t3coreapi" url="https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/"/>
+    <inventory id="t3tsconfig" url="https://docs.typo3.org/m/typo3/reference-tsconfig/main/en-us/"/>
+</guides>

@@ -2,20 +2,20 @@
 <f:layout name="SlotwiseEmail" />
 <f:section name="main">
 <f:switch expression="{kind}">
-  <f:case value="request"><p><strong>Neue Terminanfrage.</strong> Bitte bestätigen oder absagen – der Kunde bekommt dann automatisch eine E-Mail.</p></f:case>
-  <f:case value="new"><p><strong>Neue Buchung.</strong> Der Termin ist bereits bestätigt.</p></f:case>
-  <f:case value="cancelled"><p><strong>Der Kunde hat storniert.</strong> Die Zeit ist online wieder frei.</p></f:case>
+  <f:case value="request"><p><strong>{f:translate(key: 'mail.business.request', extensionName: 'slotwise', languageKey: lang)}</strong> {f:translate(key: 'mail.business.requestText', extensionName: 'slotwise', languageKey: lang)}</p></f:case>
+  <f:case value="new"><p><strong>{f:translate(key: 'mail.business.new', extensionName: 'slotwise', languageKey: lang)}</strong> {f:translate(key: 'mail.business.newText', extensionName: 'slotwise', languageKey: lang)}</p></f:case>
+  <f:case value="cancelled"><p><strong>{f:translate(key: 'mail.business.cancelled', extensionName: 'slotwise', languageKey: lang)}</strong> {f:translate(key: 'mail.business.cancelledText', extensionName: 'slotwise', languageKey: lang)}</p></f:case>
 </f:switch>
-<f:render partial="Details" arguments="{booking: booking, config: config, showResource: 1}" />
+<f:render partial="Details" arguments="{booking: booking, config: config, showResource: 1, lang: lang}" />
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px;border-collapse:collapse;width:100%;">
-<tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;width:110px;">Name</td><td style="padding:6px 0;">{booking.name}</td></tr>
-<tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;">E-Mail</td><td style="padding:6px 0;"><a href="mailto:{booking.email}" class="tm-link" style="color:#7d2a5c;">{booking.email}</a></td></tr>
-<f:if condition="{booking.phone}"><tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;">Telefon</td><td style="padding:6px 0;"><a href="tel:{booking.phone}" class="tm-link" style="color:#7d2a5c;">{booking.phone}</a></td></tr></f:if>
-<f:if condition="{booking.note}"><tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;vertical-align:top;">Nachricht</td><td style="padding:6px 0;">{booking.note -> f:format.nl2br()}</td></tr></f:if>
+<tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;width:110px;">{f:translate(key: 'mail.name', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;">{booking.name}</td></tr>
+<tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;">{f:translate(key: 'mail.email', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;"><a href="mailto:{booking.email}" class="tm-link" style="color:#7d2a5c;">{booking.email}</a></td></tr>
+<f:if condition="{booking.phone}"><tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;">{f:translate(key: 'mail.phone', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;"><a href="tel:{booking.phone}" class="tm-link" style="color:#7d2a5c;">{booking.phone}</a></td></tr></f:if>
+<f:if condition="{booking.note}"><tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;vertical-align:top;">{f:translate(key: 'mail.note', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;">{booking.note -> f:format.nl2br()}</td></tr></f:if>
 </table>
 <f:if condition="{kind} != 'cancelled'">
-<p><a href="{links.manage}" class="tm-btn" style="display:inline-block;background:#dab876;color:#2e0a2b;padding:12px 22px;text-decoration:none;font-weight:bold;"><f:if condition="{kind} == 'request'"><f:then>Bestätigen oder absagen</f:then><f:else>Termin ansehen oder absagen</f:else></f:if></a></p>
-<p class="tm-muted" style="font-size:13px;color:#7a6a70;">Alternativ im TYPO3-Backend unter Inhalt → Datensätze, Ordner „Terminbuchung“, den Status ändern.</p>
+<p><a href="{links.manage}" class="tm-btn" style="display:inline-block;background:#dab876;color:#2e0a2b;padding:12px 22px;text-decoration:none;font-weight:bold;"><f:if condition="{kind} == 'request'"><f:then>{f:translate(key: 'mail.business.confirmOrDecline', extensionName: 'slotwise', languageKey: lang)}</f:then><f:else>{f:translate(key: 'mail.viewOrCancel', extensionName: 'slotwise', languageKey: lang)}</f:else></f:if></a></p>
+<p class="tm-muted" style="font-size:13px;color:#7a6a70;">{f:translate(key: 'mail.business.backendHint', extensionName: 'slotwise', languageKey: lang)}</p>
 </f:if>
 </f:section>
 </html>

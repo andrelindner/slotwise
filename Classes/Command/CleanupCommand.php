@@ -24,7 +24,7 @@ final class CleanupCommand extends Command
 
     protected function configure(): void
     {
-        $this->addOption('days', null, InputOption::VALUE_REQUIRED, 'Aufbewahrung in Tagen (Standard: Einstellung slotwise.retentionDays)');
+        $this->addOption('days', null, InputOption::VALUE_REQUIRED, 'Retention in days (default: setting slotwise.retentionDays)');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -35,7 +35,7 @@ final class CleanupCommand extends Command
             $days = $sites ? Config::fromSite(reset($sites))->retentionDays() : 180;
         }
         $count = $this->store->deleteBookingsBefore(time() - $days * 86400);
-        $output->writeln(sprintf('%d Buchung(en) gelöscht, die vor mehr als %d Tagen endeten.', $count, $days));
+        $output->writeln(sprintf('%d booking(s) deleted that ended more than %d days ago.', $count, $days));
         return Command::SUCCESS;
     }
 }

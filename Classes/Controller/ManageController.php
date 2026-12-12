@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AndreLindner\Slotwise\Controller;
 
+use AndreLindner\Slotwise\Domain\L10n;
 use AndreLindner\Slotwise\Domain\Catalog;
 use AndreLindner\Slotwise\Domain\Config;
 use AndreLindner\Slotwise\Domain\Format;
@@ -31,7 +32,7 @@ use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 #[AsController]
 final class ManageController
 {
-    private const WEEKDAYS = [1 => 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+    private const DAYS = [1, 2, 3, 4, 5, 6, 7];
     private const DEFAULT_HOURS = [1 => ['10:00', '20:00'], 2 => ['10:00', '20:00'], 3 => ['10:00', '20:00'], 4 => ['10:00', '20:00'],
         5 => ['10:00', '20:00'], 6 => ['10:00', '20:00'], 7 => ['', '']];
 
@@ -90,7 +91,7 @@ final class ManageController
         $uid = (int)($request->getQueryParams()['uid'] ?? 0);
         $service = $uid > 0 ? $this->catalog->service($config->storagePid(), $uid) : null;
         if ($uid > 0 && $service === null) {
-            return $this->redirect('slotwise.services', 'Die Leistung wurde nicht gefunden.', ContextualFeedbackSeverity::ERROR);
+            return $this->redirect('slotwise.services', L10n::t('be.msg.serviceNotFound'), ContextualFeedbackSeverity::ERROR);
         }
         $values = $service === null
             ? ['uid' => 0, 'title' => '', 'description' => '', 'buffer' => '', 'active' => 1, 'resourceIds' => [],
@@ -135,16 +136,16 @@ final class ManageController
             'variants' => $variants,
         ];
         $error = match (true) {
-            $values['title'] === '' => 'Bitte einen Namen für die Leistung angeben.',
-            $variants === [] => 'Bitte mindestens eine Dauer angeben.',
+            $values['title'] === '' => L10n::t('be.msg.serviceName'),
+            $variants === [] => L10n::t('be.msg.durationRequired'),
             // Leere Auswahl würde als „alle“ gespeichert – zum Abschalten gibt es „aktiv“
-            $resourceIds !== [] && $chosen === [] => 'Bitte mindestens eine Auswahl bei „' . $config->resourceLabel() . '“ treffen. Zum Abschalten der Leistung den Haken „aktiv“ entfernen.',
-            array_filter($variants, fn($v) => $v['duration'] < 5 || $v['duration'] > 600) !== [] => 'Die Dauer muss zwischen 5 und 600 Minuten liegen.',
-            $values['buffer'] !== '' && (!ctype_digit($values['buffer']) || (int)$values['buffer'] > 240) => 'Die Pufferzeit muss eine Zahl zwischen 0 und 240 sein (oder leer).',
+            $resourceIds !== [] && $chosen === [] => L10n::t('be.msg.resourceRequired', $config->resourceLabel()),
+            array_filter($variants, fn($v) => $v['duration'] < 5 || $v['duration'] > 600) !== [] => L10n::t('be.msg.durationRange'),
+            $values['buffer'] !== '' && (!ctype_digit($values['buffer']) || (int)$values['buffer'] > 240) => L10n::t('be.msg.bufferRange'),
             default => '',
         };
         if ($values['uid'] > 0 && $this->catalog->service($pid, $values['uid']) === null) {
-            return $this->redirect('slotwise.services', 'Die Leistung wurde nicht gefunden.', ContextualFeedbackSeverity::ERROR);
+            return $this->redirect('slotwise.services', L10n::t('be.msg.serviceNotFound'), ContextualFeedbackSeverity::ERROR);
         }
         if ($error !== '') {
             if ($values['variants'] === []) {
@@ -175,7 +176,7 @@ final class ManageController
         if ($service !== null) {
             $this->catalog->deleteService($config->storagePid(), $uid);
         }
-        return $this->redirect('slotwise.services', $service ? '„' . $service['title'] . '“ gelöscht. Bestehende Termine bleiben erhalten.' : 'Nicht gefunden.');
+        return $this->redirect('slotwise.services', $service ? L10n::t('be.msg.serviceDeleted', $service['title']) : L10n::t('be.msg.notFound'));
     }
 
     // --- Team und Räume -----------------------------------------------------------------------
@@ -214,7 +215,7 @@ final class ManageController
         $uid = (int)($request->getQueryParams()['uid'] ?? 0);
         $resource = $uid > 0 ? $this->catalog->resource($pid, $uid) : null;
         if ($uid > 0 && $resource === null) {
-            return $this->redirect('slotwise.team', 'Nicht gefunden.', ContextualFeedbackSeverity::ERROR);
+            return $this->redirect('slotwise.team', L10n::t('be.msg.notFound'), ContextualFeedbackSeverity::ERROR);
         }
         if ($resource !== null) {
             $hours = $this->hoursForForm($resource['hours']);
@@ -248,7 +249,8 @@ final class ManageController
         $hours = [];
         $formHours = [];
         $error = '';
-        foreach (self::WEEKDAYS as $day => $name) {
+        foreach (self::DAYS as $day) {
+            $name = Format::weekday($day);
             $hours[$day] = [];
             $formHours[$day] = ['name' => $name, 'ranges' => []];
             foreach ([0, 1] as $i) {
@@ -259,7 +261,7 @@ final class ManageController
                     continue;
                 }
                 if (!preg_match('/^\d{2}:\d{2}$/', $from) || !preg_match('/^\d{2}:\d{2}$/', $to) || $from >= $to) {
-                    $error = $name . ': Bitte Beginn und Ende angeben, das Ende muss nach dem Beginn liegen.';
+                    $error = L10n::t('be.msg.hoursInvalid', $name);
                     continue;
                 }
                 $hours[$day][] = [$from, $to];
@@ -273,11 +275,11 @@ final class ManageController
             'hours' => $formHours,
         ];
         if ($values['uid'] > 0 && $this->catalog->resource($pid, $values['uid']) === null) {
-            return $this->redirect('slotwise.team', 'Nicht gefunden.', ContextualFeedbackSeverity::ERROR);
+            return $this->redirect('slotwise.team', L10n::t('be.msg.notFound'), ContextualFeedbackSeverity::ERROR);
         }
         $error = match (true) {
-            $values['title'] === '' => 'Bitte einen Namen angeben.',
-            $values['email'] !== '' && !filter_var($values['email'], FILTER_VALIDATE_EMAIL) => 'Die E-Mail-Adresse ist ungültig.',
+            $values['title'] === '' => L10n::t('be.msg.nameRequired'),
+            $values['email'] !== '' && !filter_var($values['email'], FILTER_VALIDATE_EMAIL) => L10n::t('be.msg.emailInvalid'),
             default => $error,
         };
         if ($error !== '') {
@@ -300,15 +302,14 @@ final class ManageController
         $uid = (int)(($request->getParsedBody() ?? [])['uid'] ?? 0);
         $resource = $this->catalog->resource($config->storagePid(), $uid);
         if ($resource === null) {
-            return $this->redirect('slotwise.team', 'Nicht gefunden.', ContextualFeedbackSeverity::ERROR);
+            return $this->redirect('slotwise.team', L10n::t('be.msg.notFound'), ContextualFeedbackSeverity::ERROR);
         }
         $future = $this->catalog->futureBookings($uid);
         if ($future > 0) {
-            return $this->redirect('slotwise.team', '„' . $resource['title'] . '“ hat noch ' . $future . ' kommende Termine. Bitte diese erst verschieben oder absagen, '
-                . 'oder den Eintrag nur auf „nicht buchbar“ stellen.', ContextualFeedbackSeverity::WARNING);
+            return $this->redirect('slotwise.team', L10n::t('be.msg.resourceHasBookings', $resource['title'], $future), ContextualFeedbackSeverity::WARNING);
         }
         $this->catalog->deleteResource($config->storagePid(), $uid);
-        return $this->redirect('slotwise.team', '„' . $resource['title'] . '“ gelöscht.');
+        return $this->redirect('slotwise.team', L10n::t('be.msg.deleted', $resource['title']));
     }
 
     // --- Urlaub und Schließtage ---------------------------------------------------------------
@@ -337,7 +338,7 @@ final class ManageController
                 'uid' => (int)$closure['uid'],
                 'title' => $closure['title'],
                 'period' => $this->period((string)$closure['date_from'], (string)($closure['date_to'] ?? ''), $tz),
-                'who' => (int)$closure['resource'] === 0 ? 'ganzer Betrieb' : ($names[(int)$closure['resource']] ?? '–'),
+                'who' => (int)$closure['resource'] === 0 ? L10n::t('be.absences.wholeBusinessShort') : ($names[(int)$closure['resource']] ?? '–'),
                 'past' => ($closure['date_to'] ?: $closure['date_from']) < $today,
                 'active' => !(int)$closure['hidden'],
                 'editUrl' => $this->url('slotwise.absences', ['edit' => (int)$closure['uid']] + ($showPast ? ['past' => 1] : [])),
@@ -368,11 +369,11 @@ final class ManageController
         $in = (array)(($request->getParsedBody() ?? [])['absence'] ?? []);
         $from = trim((string)($in['from'] ?? ''));
         $to = trim((string)($in['to'] ?? ''));
-        $title = trim((string)($in['title'] ?? '')) ?: 'Urlaub';
+        $title = trim((string)($in['title'] ?? '')) ?: L10n::t('be.absences.occasionPlaceholder');
         $resource = (int)($in['resource'] ?? 0);
         $valid = fn(string $d) => (bool)preg_match('/^\d{4}-\d{2}-\d{2}$/', $d);
         if (!$valid($from) || ($to !== '' && (!$valid($to) || $to < $from))) {
-            return $this->redirect('slotwise.absences', 'Bitte ein gültiges Datum angeben (das Ende darf nicht vor dem Beginn liegen).', ContextualFeedbackSeverity::ERROR);
+            return $this->redirect('slotwise.absences', L10n::t('be.msg.dateInvalid'), ContextualFeedbackSeverity::ERROR);
         }
         if ($resource > 0 && $this->catalog->resource($pid, $resource) === null) {
             $resource = 0;
@@ -390,10 +391,9 @@ final class ManageController
         $end = \DateTimeImmutable::createFromFormat('!Y-m-d', $to ?: $from, $tz)->modify('+1 day');
         $affected = array_filter($this->store->bookingsBetween($pid, $start->getTimestamp(), $end->getTimestamp()),
             fn($b) => in_array((int)$b['status'], Status::ACTIVE, true) && ($resource === 0 || (int)$b['resource'] === $resource));
-        $message = '„' . $title . '“ eingetragen. In dieser Zeit werden online keine Termine angeboten.';
+        $message = L10n::t('be.msg.absenceAdded', $title);
         if ($affected !== []) {
-            return $this->redirect('slotwise.absences', $message . ' Achtung: Es gibt bereits ' . count($affected)
-                . ' Termin(e) in diesem Zeitraum. Bitte im Kalender verschieben oder absagen.', ContextualFeedbackSeverity::WARNING);
+            return $this->redirect('slotwise.absences', $message . ' ' . L10n::t('be.msg.absenceConflicts', count($affected)), ContextualFeedbackSeverity::WARNING);
         }
         return $this->redirect('slotwise.absences', $message);
     }
@@ -405,7 +405,7 @@ final class ManageController
             return $view;
         }
         $this->catalog->deleteClosure($config->storagePid(), (int)(($request->getParsedBody() ?? [])['uid'] ?? 0));
-        return $this->redirect('slotwise.absences', 'Eintrag gelöscht.');
+        return $this->redirect('slotwise.absences', L10n::t('be.msg.entryDeleted'));
     }
 
     // --- E-Mail-Texte ------------------------------------------------------------------------
@@ -417,11 +417,11 @@ final class ManageController
             return $view;
         }
         $items = [];
-        foreach (MailTexts::KINDS as $kind => $title) {
+        foreach (array_keys(MailTexts::KINDS) as $kind) {
             $record = $this->mailTexts->record($config->storagePid(), $kind);
             $items[] = [
                 'kind' => $kind,
-                'title' => $title,
+                'title' => MailTexts::kindLabel($kind),
                 'subject' => $record['subject'] ?? MailTexts::defaults($kind)['subject'],
                 'custom' => $record !== null,
                 'previewUrl' => $this->url('slotwise.mailPreview', ['kind' => $kind]),
@@ -429,15 +429,15 @@ final class ManageController
         }
         $missing = [];
         if ($config->imprintPage() <= 0) {
-            $missing[] = 'Impressum';
+            $missing[] = L10n::t('be.mails.imprint');
         }
         if ($config->privacyPage() <= 0) {
-            $missing[] = 'Datenschutz';
+            $missing[] = L10n::t('be.mails.privacy');
         }
         return $view->assignMultiple([
             'items' => $items,
-            'placeholders' => implode(' ', MailTexts::PLACEHOLDERS),
-            'missingPages' => implode(' und ', $missing),
+            'placeholders' => implode(' ', MailTexts::placeholders()),
+            'missingPages' => implode(L10n::t('be.and'), $missing),
             'editUrl' => $this->url('slotwise.mailEdit'),
             'resetUrl' => $this->url('slotwise.mailReset'),
         ])->renderResponse('Manage/Mails');
@@ -452,9 +452,9 @@ final class ManageController
         }
         $kind = (string)(($request->getParsedBody() ?? [])['kind'] ?? '');
         if (!isset(MailTexts::KINDS[$kind])) {
-            return $this->redirect('slotwise.mails', 'Unbekannte E-Mail.', ContextualFeedbackSeverity::ERROR);
+            return $this->redirect('slotwise.mails', L10n::t('be.msg.unknownMail'), ContextualFeedbackSeverity::ERROR);
         }
-        $uid = $this->mailTexts->ensure($config->storagePid(), $kind);
+        $uid = $this->mailTexts->ensure($config->storagePid(), $kind, $config->site);
         return new RedirectResponse($this->url('record_edit', [
             'edit' => ['tx_slotwise_mailtext' => [$uid => 'edit']],
             'returnUrl' => $this->url('slotwise.mails'),
@@ -471,7 +471,7 @@ final class ManageController
         if (isset(MailTexts::KINDS[$kind])) {
             $this->mailTexts->reset($config->storagePid(), $kind);
         }
-        return $this->redirect('slotwise.mails', 'Standardtext für „' . (MailTexts::KINDS[$kind] ?? $kind) . '“ wiederhergestellt.');
+        return $this->redirect('slotwise.mails', L10n::t('be.msg.mailReset', MailTexts::kindLabel($kind)));
     }
 
     /** Vorschau einer Kunden-Mail mit Beispieldaten */
@@ -483,12 +483,12 @@ final class ManageController
         }
         $kind = (string)($request->getQueryParams()['kind'] ?? '');
         if (!isset(MailTexts::KINDS[$kind])) {
-            return $this->redirect('slotwise.mails', 'Unbekannte E-Mail.', ContextualFeedbackSeverity::ERROR);
+            return $this->redirect('slotwise.mails', L10n::t('be.msg.unknownMail'), ContextualFeedbackSeverity::ERROR);
         }
         $preview = $this->notifier->preview($config, $kind);
-        $view->setTitle('Termine', 'Vorschau: ' . MailTexts::KINDS[$kind]);
+        $view->setTitle(L10n::t('be.cal.title'), L10n::t('be.mails.previewTitle', MailTexts::kindLabel($kind)));
         return $view->assignMultiple([
-            'title' => MailTexts::KINDS[$kind],
+            'title' => MailTexts::kindLabel($kind),
             'kind' => $kind,
             'subject' => $preview['subject'],
             'html' => $preview['html'],
@@ -527,15 +527,15 @@ final class ManageController
         $body = $request->getParsedBody() ?? [];
         if (($body['do'] ?? '') === 'reset') {
             Config::setOverride($config->site, 'cancelHours', null);
-            return $this->redirect('slotwise.settings', 'Absagefrist wieder aus der Site-Konfiguration: ' . (int)$config->siteValue('cancelHours') . ' Stunden.');
+            return $this->redirect('slotwise.settings', L10n::t('be.msg.cancelReset', (int)$config->siteValue('cancelHours')));
         }
         $raw = trim((string)($body['cancelHours'] ?? ''));
         [$min, $max] = Config::OVERRIDABLE['cancelHours'];
         if (!preg_match('/^\d+$/', $raw) || (int)$raw < $min || (int)$raw > $max) {
-            return $this->redirect('slotwise.settings', 'Bitte eine ganze Zahl von ' . $min . ' bis ' . $max . ' Stunden eingeben.', ContextualFeedbackSeverity::ERROR);
+            return $this->redirect('slotwise.settings', L10n::t('be.msg.cancelRange', $min, $max), ContextualFeedbackSeverity::ERROR);
         }
         Config::setOverride($config->site, 'cancelHours', (int)$raw);
-        return $this->redirect('slotwise.settings', 'Absagefrist gespeichert: ' . (int)$raw . ' Stunden.');
+        return $this->redirect('slotwise.settings', L10n::t('be.msg.cancelSaved', (int)$raw));
     }
 
     // --- Reihenfolge --------------------------------------------------------------------------
@@ -559,7 +559,7 @@ final class ManageController
     {
         $resources = $this->catalog->resources($config->storagePid());
         $all = $values['resourceIds'] === [];
-        $view->setTitle('Termine', $values['uid'] ? 'Leistung bearbeiten' : 'Neue Leistung');
+        $view->setTitle(L10n::t('be.cal.title'), $values['uid'] ? L10n::t('be.title.editService') : L10n::t('be.services.new'));
         return $view->assignMultiple([
             'values' => $values,
             'error' => $error,
@@ -574,7 +574,7 @@ final class ManageController
 
     private function renderResourceForm(ModuleTemplate $view, Config $config, array $values, string $error): ResponseInterface
     {
-        $view->setTitle('Termine', $values['uid'] ? 'Eintrag bearbeiten' : 'Neuer Eintrag');
+        $view->setTitle(L10n::t('be.cal.title'), $values['uid'] ? L10n::t('be.title.editEntry') : L10n::t('be.team.newEntry'));
         return $view->assignMultiple([
             'values' => $values,
             'error' => $error,
@@ -593,7 +593,7 @@ final class ManageController
     private function prepare(ServerRequestInterface $request, string $tab, string $table): array
     {
         $view = $this->moduleTemplateFactory->create($request);
-        $view->setTitle('Termine');
+        $view->setTitle(L10n::t('be.cal.title'));
         $this->pageRenderer->addCssFile('EXT:slotwise/Resources/Public/Css/backend.css');
         $view->assign('tabs', $this->menu->tabs($tab));
         $config = null;
@@ -608,7 +608,7 @@ final class ManageController
             return [$view->assign('notConfigured', true)->renderResponse('Calendar/Index'), null];
         }
         if (!$GLOBALS['BE_USER']->check('tables_modify', $table)) {
-            return [$this->redirect('slotwise', 'Keine Berechtigung für diesen Bereich.', ContextualFeedbackSeverity::ERROR), null];
+            return [$this->redirect('slotwise', L10n::t('be.msg.noAccess'), ContextualFeedbackSeverity::ERROR), null];
         }
         $view->assign('resourceLabel', $config->resourceLabel());
         return [$view, $config];
@@ -651,7 +651,8 @@ final class ManageController
     private function hoursForForm(array $hours): array
     {
         $form = [];
-        foreach (self::WEEKDAYS as $day => $name) {
+        foreach (self::DAYS as $day) {
+            $name = Format::weekday($day);
             $ranges = array_values(array_filter($hours, fn($h) => (int)$h['weekday'] === $day && $h['start_time'] && $h['end_time']));
             $form[$day] = ['name' => $name, 'ranges' => []];
             foreach ([0, 1] as $i) {
@@ -667,7 +668,7 @@ final class ManageController
     /** „Mo–Sa 10–20 · So 12–19“ */
     private function hoursSummary(array $hours): string
     {
-        $short = [1 => 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+        $short = array_combine(self::DAYS, array_map(Format::shortDay(...), self::DAYS));
         $byDay = [];
         foreach (array_keys($short) as $day) {
             $ranges = array_map(fn($h) => $this->shortTime((string)$h['start_time']) . '–' . $this->shortTime((string)$h['end_time']),
@@ -686,7 +687,7 @@ final class ManageController
             }
             $day = $end + 1;
         }
-        return $parts === [] ? 'keine Arbeitszeiten' : implode(' · ', $parts);
+        return $parts === [] ? L10n::t('be.team.noHours') : implode(' · ', $parts);
     }
 
     private function shortTime(string $time): string

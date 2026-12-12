@@ -4,7 +4,7 @@
 
 <f:section name="Content">
 <div class="tk tk-edit">
-    <h1><f:if condition="{booking}"><f:then>Termin von {booking.name}</f:then><f:else>Neuer Termin</f:else></f:if></h1>
+    <h1><f:if condition="{booking}"><f:then>{f:translate(key: 'be.cal.bookingOf', extensionName: 'slotwise', arguments: {0: booking.name})}</f:then><f:else>{f:translate(key: 'be.cal.new', extensionName: 'slotwise')}</f:else></f:if></h1>
 
     <f:if condition="{booking}">
         <div class="tk-status-card tk-status-card--{booking.statusKey}">
@@ -18,48 +18,48 @@
                 <f:if condition="{booking.email}"><f:if condition="{booking.phone}"> · </f:if><a href="mailto:{booking.email}">{booking.email}</a></f:if>
             </p>
             <p class="text-body-secondary">
-                <f:if condition="{booking.backend}"><f:then>Im Backend eingetragen</f:then><f:else>Online angefragt</f:else></f:if><f:if condition="{booking.created}"> am {booking.created}</f:if>
+                <f:if condition="{booking.backend}"><f:then>{f:translate(key: 'be.cal.addedBackend', extensionName: 'slotwise')}</f:then><f:else>{f:translate(key: 'be.cal.requestedOnline', extensionName: 'slotwise')}</f:else></f:if><f:if condition="{booking.created}"> {f:translate(key: 'be.cal.createdOn', extensionName: 'slotwise', arguments: {0: booking.created})}</f:if>
             </p>
             <form method="post" action="{statusUrl}" class="tk-status-form">
                 <input type="hidden" name="uid" value="{uid}">
                 <div class="tk-status-buttons">
                     <f:if condition="{booking.requested}">
-                        <button class="btn btn-success" name="status" value="1">Bestätigen</button>
+                        <button class="btn btn-success" name="status" value="1">{f:translate(key: 'be.cal.confirm', extensionName: 'slotwise')}</button>
                     </f:if>
                     <f:if condition="{booking.active}">
                         <f:then>
-                            <button class="btn btn-default" name="status" value="2" data-tk-confirm="Termin absagen? Die Zeit wird wieder frei.">Absagen (durch uns)</button>
-                            <button class="btn btn-default" name="status" value="3" data-tk-confirm="Als „von der Kundin abgesagt“ markieren? Die Zeit wird wieder frei.">Kundin hat abgesagt</button>
+                            <button class="btn btn-default" name="status" value="2" data-tk-confirm="{f:translate(key: 'be.cal.declineConfirm', extensionName: 'slotwise')}">{f:translate(key: 'be.cal.decline', extensionName: 'slotwise')}</button>
+                            <button class="btn btn-default" name="status" value="3" data-tk-confirm="{f:translate(key: 'be.cal.customerCancelledConfirm', extensionName: 'slotwise')}">{f:translate(key: 'be.cal.customerCancelled', extensionName: 'slotwise')}</button>
                         </f:then>
                         <f:else>
-                            <button class="btn btn-default" name="status" value="1">Wieder eintragen (bestätigt)</button>
+                            <button class="btn btn-default" name="status" value="1">{f:translate(key: 'be.cal.restore', extensionName: 'slotwise')}</button>
                         </f:else>
                     </f:if>
                 </div>
                 <f:if condition="{booking.hasEmail}">
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" name="notify" value="1" id="tk-status-notify" checked>
-                        <label class="form-check-label" for="tk-status-notify">Kundin per E-Mail informieren (bei Bestätigen und Absagen)</label>
+                        <label class="form-check-label" for="tk-status-notify">{f:translate(key: 'be.cal.notifyStatus', extensionName: 'slotwise')}</label>
                     </div>
                 </f:if>
             </form>
         </div>
-        <h2>Ändern</h2>
+        <h2>{f:translate(key: 'be.cal.change', extensionName: 'slotwise')}</h2>
     </f:if>
 
     <f:if condition="{error}">
-        <f:be.infobox state="2" title="Nicht gespeichert">{error}</f:be.infobox>
+        <f:be.infobox state="2" title="{f:translate(key: 'be.notSaved', extensionName: 'slotwise')}">{error}</f:be.infobox>
     </f:if>
 
     <form method="post" action="{saveUrl}" class="tk-form">
         <input type="hidden" name="termin[uid]" value="{uid}">
         <div class="tk-form-row">
             <div class="form-group">
-                <label class="form-label" for="tk-date">Datum</label>
+                <label class="form-label" for="tk-date">{f:translate(key: 'be.cal.date', extensionName: 'slotwise')}</label>
                 <input class="form-control" type="date" id="tk-date" name="termin[date]" value="{values.date}" required>
             </div>
             <div class="form-group">
-                <label class="form-label" for="tk-time">Uhrzeit</label>
+                <label class="form-label" for="tk-time">{f:translate(key: 'be.cal.time', extensionName: 'slotwise')}</label>
                 <input class="form-control" type="time" id="tk-time" name="termin[time]" value="{values.time}" step="{interval}" required>
             </div>
             <div class="form-group">
@@ -72,9 +72,9 @@
             </div>
         </div>
         <div class="form-group">
-            <label class="form-label" for="tk-variant">Behandlung und Dauer</label>
+            <label class="form-label" for="tk-variant">{f:translate(key: 'be.cal.variant', extensionName: 'slotwise')}</label>
             <select class="form-select" id="tk-variant" name="termin[variant]" required>
-                <option value="">Bitte wählen</option>
+                <option value="">{f:translate(key: 'be.cal.choose', extensionName: 'slotwise')}</option>
                 <f:for each="{services}" as="service">
                     <optgroup label="{service.title}">
                         <f:for each="{service.variants}" as="variant">
@@ -86,40 +86,40 @@
         </div>
         <div class="tk-form-row">
             <div class="form-group">
-                <label class="form-label" for="tk-name">Name</label>
+                <label class="form-label" for="tk-name">{f:translate(key: 'be.cal.name', extensionName: 'slotwise')}</label>
                 <input class="form-control" type="text" id="tk-name" name="termin[name]" value="{values.name}" required maxlength="255" autocomplete="off">
             </div>
             <div class="form-group">
-                <label class="form-label" for="tk-phone">Telefon</label>
+                <label class="form-label" for="tk-phone">{f:translate(key: 'be.cal.phone', extensionName: 'slotwise')}</label>
                 <input class="form-control" type="tel" id="tk-phone" name="termin[phone]" value="{values.phone}" maxlength="64" autocomplete="off">
             </div>
             <div class="form-group">
-                <label class="form-label" for="tk-email">E-Mail <span class="text-body-secondary">(optional)</span></label>
+                <label class="form-label" for="tk-email">{f:translate(key: 'be.cal.email', extensionName: 'slotwise')} <span class="text-body-secondary">{f:translate(key: 'be.optional', extensionName: 'slotwise')}</span></label>
                 <input class="form-control" type="email" id="tk-email" name="termin[email]" value="{values.email}" maxlength="255" autocomplete="off">
             </div>
         </div>
         <div class="form-group">
-            <label class="form-label" for="tk-note">Notiz</label>
+            <label class="form-label" for="tk-note">{f:translate(key: 'be.cal.note', extensionName: 'slotwise')}</label>
             <textarea class="form-control" id="tk-note" name="termin[note]" rows="3">{values.note}</textarea>
         </div>
         <div class="form-check">
             <input class="form-check-input" type="checkbox" name="termin[notify]" value="1" id="tk-notify"{f:if(condition: values.notify, then: ' checked')}>
             <label class="form-check-label" for="tk-notify">
                 <f:if condition="{booking}">
-                    <f:then>Kundin per E-Mail informieren, wenn sich Zeit oder {resourceLabel} ändern</f:then>
-                    <f:else>Bestätigung per E-Mail an die Kundin senden (wenn eine E-Mail-Adresse angegeben ist)</f:else>
+                    <f:then>{f:translate(key: 'be.cal.notifyMove', extensionName: 'slotwise', arguments: {0: resourceLabel})}</f:then>
+                    <f:else>{f:translate(key: 'be.cal.notifyNew', extensionName: 'slotwise')}</f:else>
                 </f:if>
             </label>
         </div>
         <f:if condition="{offerOutside}">
             <div class="form-check">
                 <input class="form-check-input" type="checkbox" name="termin[allowOutside]" value="1" id="tk-outside"{f:if(condition: values.allowOutside, then: ' checked')}>
-                <label class="form-check-label" for="tk-outside">Trotzdem eintragen (außerhalb der Arbeitszeit oder an einem Schließtag)</label>
+                <label class="form-check-label" for="tk-outside">{f:translate(key: 'be.cal.allowOutside', extensionName: 'slotwise')}</label>
             </div>
         </f:if>
         <div class="tk-form-actions">
-            <button type="submit" class="btn btn-primary"><f:if condition="{booking}"><f:then>Speichern</f:then><f:else>Termin eintragen</f:else></f:if></button>
-            <a href="{returnUrl}" class="btn btn-default">Abbrechen</a>
+            <button type="submit" class="btn btn-primary"><f:if condition="{booking}"><f:then>{f:translate(key: 'be.save', extensionName: 'slotwise')}</f:then><f:else>{f:translate(key: 'be.cal.add', extensionName: 'slotwise')}</f:else></f:if></button>
+            <a href="{returnUrl}" class="btn btn-default">{f:translate(key: 'be.cancel', extensionName: 'slotwise')}</a>
         </div>
     </form>
 </div>

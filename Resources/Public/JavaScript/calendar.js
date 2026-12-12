@@ -38,7 +38,7 @@ if (root) {
     }
     const y = event.clientY - lane.getBoundingClientRect().top;
     const minute = Math.floor((minMinute + y / ppm) / interval) * interval;
-    lane.title = 'Neuer Termin um ' + Math.floor(minute / 60) + ':' + String(minute % 60).padStart(2, '0') + ' Uhr';
+    lane.title = (root.dataset.newTitle || '%s').replace('%s', Math.floor(minute / 60) + ':' + String(minute % 60).padStart(2, '0'));
   });
 }
 

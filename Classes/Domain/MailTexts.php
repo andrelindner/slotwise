@@ -9,47 +9,49 @@ use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Site\Entity\Site;
 
 /**
- * Texte der E-Mails an Kunden: Betreff, Text vor und nach den Termindaten.
- * Im Backend je Mailart als Datensatz (tx_slotwise_mailtext) mit HTML-Editor pflegbar; ohne Datensatz gelten die Standardtexte.
- * Platzhalter: {name}, {behandlung}, {datum}, {uhrzeit}, {firma}
+ * Texts of the e-mails to customers: subject, text before and after the appointment details.
+ * Editable in the backend per kind as a record (tx_slotwise_mailtext) with the rich text editor; without a record the default texts apply.
+ * Placeholders: {name}, {service}, {date}, {time}, {company} – or their translated names, e.g. {behandlung}, {datum}, {uhrzeit}, {firma} in German.
  */
 final class MailTexts
 {
+    /** Kinds of customer e-mails with their label references */
     public const KINDS = [
-        'requested' => 'Anfrage eingegangen',
-        'confirmed' => 'Termin bestätigt',
-        'declined' => 'Termin abgesagt (durch uns)',
-        'moved' => 'Termin geändert',
-        'cancelled' => 'Storniert (durch Kunden)',
+        'requested' => L10n::FILE . 'mail.kind.requested',
+        'confirmed' => L10n::FILE . 'mail.kind.confirmed',
+        'declined' => L10n::FILE . 'mail.kind.declined',
+        'moved' => L10n::FILE . 'mail.kind.moved',
+        'cancelled' => L10n::FILE . 'mail.kind.cancelled',
     ];
 
-    public const PLACEHOLDERS = ['{name}', '{behandlung}', '{datum}', '{uhrzeit}', '{firma}'];
+    /** Placeholder keys; the e-mail texts may use the English key or its translation */
+    public const PLACEHOLDER_KEYS = ['name', 'service', 'date', 'time', 'company'];
 
-    private const OUTRO = '<p>Viele Grüße<br>{firma}</p>';
+    public static function kindLabel(string $kind): string
+    {
+        return isset(self::KINDS[$kind]) ? L10n::t('mail.kind.' . $kind) : $kind;
+    }
 
-    private const DEFAULTS = [
-        'requested' => ['Ihre Terminanfrage ist eingegangen – {firma}',
-            '<p>Hallo {name},</p><p>danke für Ihre Terminanfrage. Wir halten die Zeit für Sie frei und melden uns mit einer Bestätigung.</p>'],
-        'confirmed' => ['Ihr Termin ist bestätigt – {firma}',
-            '<p>Hallo {name},</p><p>Ihr Termin ist fest. Wir freuen uns auf Sie!</p>'],
-        'declined' => ['Ihr Termin kann leider nicht stattfinden – {firma}',
-            '<p>Hallo {name},</p><p>leider können wir den folgenden Termin nicht anbieten. Bitte wählen Sie online eine andere Zeit oder rufen Sie uns an.</p>'],
-        'moved' => ['Ihr Termin wurde geändert – {firma}',
-            '<p>Hallo {name},</p><p>wir haben Ihren Termin geändert. Hier sind die neuen Angaben:</p>'],
-        'cancelled' => ['Ihr Termin ist storniert – {firma}',
-            '<p>Hallo {name},</p><p>Ihr Termin ist wie gewünscht storniert.</p>'],
-    ];
+    /** Placeholders in the current language, e.g. "{name} {behandlung} {datum} {uhrzeit} {firma}" */
+    public static function placeholders(): array
+    {
+        return array_map(fn(string $key) => '{' . L10n::t('mail.placeholder.' . $key) . '}', self::PLACEHOLDER_KEYS);
+    }
 
     public function __construct(private readonly ConnectionPool $pool) {}
 
-    /** Standardtexte einer Mailart */
+    /** Default texts of a kind, in the current language */
     public static function defaults(string $kind): array
     {
-        [$subject, $intro] = self::DEFAULTS[$kind] ?? self::DEFAULTS['confirmed'];
-        return ['subject' => $subject, 'intro' => $intro, 'outro' => self::OUTRO];
+        $kind = isset(self::KINDS[$kind]) ? $kind : 'confirmed';
+        return [
+            'subject' => L10n::t('mail.default.' . $kind . '.subject'),
+            'intro' => L10n::t('mail.default.' . $kind . '.intro'),
+            'outro' => L10n::t('mail.default.outro'),
+        ];
     }
 
-    /** Gepflegter Datensatz einer Mailart oder null */
+    /** Maintained record of a kind or null */
     public function record(int $pid, string $kind): ?array
     {
         $qb = $this->pool->getQueryBuilderForTable('tx_slotwise_mailtext');
@@ -61,8 +63,8 @@ final class MailTexts
         return $row ?: null;
     }
 
-    /** Datensatz anlegen (mit den Standardtexten), falls er fehlt; liefert die uid */
-    public function ensure(int $pid, string $kind): int
+    /** Creates the record (with the default texts of the site language) if it is missing; returns the uid */
+    public function ensure(int $pid, string $kind, Site $site): int
     {
         $existing = $this->record($pid, $kind);
         if ($existing !== null) {
@@ -70,11 +72,11 @@ final class MailTexts
         }
         $now = time();
         $db = $this->pool->getConnectionForTable('tx_slotwise_mailtext');
-        $db->insert('tx_slotwise_mailtext', ['pid' => $pid, 'kind' => $kind, 'tstamp' => $now, 'crdate' => $now] + self::defaults($kind));
+        $db->insert('tx_slotwise_mailtext', ['pid' => $pid, 'kind' => $kind, 'tstamp' => $now, 'crdate' => $now] + L10n::forSite($site, fn() => self::defaults($kind)));
         return (int)$db->lastInsertId();
     }
 
-    /** Zurück auf Standard: Datensatz löschen */
+    /** Back to default: delete the record */
     public function reset(int $pid, string $kind): void
     {
         $this->pool->getConnectionForTable('tx_slotwise_mailtext')
@@ -82,8 +84,8 @@ final class MailTexts
     }
 
     /**
-     * Fertige Texte für eine Mail.
-     * @param array $values Platzhalterwerte ohne Klammern: name, behandlung, datum, uhrzeit, firma
+     * Final texts of an e-mail, in the current language.
+     * @param array $values Placeholder values by key: name, service, date, time, company
      * @return array{subject: string, intro: string, outro: string, introText: string, outroText: string}
      */
     public function render(int $pid, string $kind, array $values, Site $site): array
@@ -91,7 +93,11 @@ final class MailTexts
         $defaults = self::defaults($kind);
         $record = $this->record($pid, $kind) ?? [];
         $pick = fn(string $field) => self::isEmpty((string)($record[$field] ?? '')) ? $defaults[$field] : (string)$record[$field];
-        $plain = array_combine(self::PLACEHOLDERS, array_map(fn($k) => (string)($values[$k] ?? ''), ['name', 'behandlung', 'datum', 'uhrzeit', 'firma']));
+        $plain = [];
+        foreach (self::PLACEHOLDER_KEYS as $key) {
+            $plain['{' . $key . '}'] = (string)($values[$key] ?? '');
+            $plain['{' . L10n::t('mail.placeholder.' . $key) . '}'] = (string)($values[$key] ?? '');
+        }
         $html = array_map(fn($v) => htmlspecialchars($v, ENT_QUOTES), $plain);
         $intro = $this->resolveLinks(strtr($pick('intro'), $html), $site);
         $outro = $this->resolveLinks(strtr($pick('outro'), $html), $site);
@@ -105,14 +111,14 @@ final class MailTexts
         ];
     }
 
-    /** Leer, auch wenn der Editor nur leere Absätze oder geschützte Leerzeichen hinterlassen hat */
+    /** Empty, even if the editor left only empty paragraphs or non-breaking spaces */
     private static function isEmpty(string $html): bool
     {
         $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         return trim(str_replace("\u{a0}", ' ', $text)) === '';
     }
 
-    /** Seitenlinks des Editors (t3://page?uid=…) in absolute Adressen umwandeln */
+    /** Converts page links of the editor (t3://page?uid=…) into absolute URLs */
     private function resolveLinks(string $html, Site $site): string
     {
         return preg_replace_callback('/href="t3:\/\/page\?uid=(\d+)[^"]*"/', function (array $m) use ($site): string {
@@ -124,7 +130,7 @@ final class MailTexts
         }, $html) ?? $html;
     }
 
-    /** HTML des Editors als Text für den Textteil der Mail */
+    /** Editor HTML as plain text for the text part of the e-mail */
     public static function toText(string $html): string
     {
         $text = preg_replace('/<a\s[^>]*href="(?:mailto:)?([^"]+)"[^>]*>(.*?)<\/a>/is', '$2 ($1)', $html);

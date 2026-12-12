@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AndreLindner\Slotwise\Service;
 
+use AndreLindner\Slotwise\Domain\L10n;
 use AndreLindner\Slotwise\Domain\Store;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerInterface;
@@ -64,25 +65,25 @@ final class SpamGuard
         // 2. Zeitstempel
         [$time, $mac] = array_pad(explode('-', $token, 2), 2, '');
         if (!ctype_digit($time) || !hash_equals($this->hashService->hmac($time, self::HMAC_SECRET), $mac)) {
-            $this->log('ohne gültigen Formular-Zeitstempel', $ip);
+            $this->log('no valid form timestamp', $ip);
             return ['_' => self::SILENT];
         }
         $age = time() - (int)$time;
         if ($age < self::MIN_SECONDS) {
-            $this->log('zu schnell abgeschickt (' . $age . ' s)', $ip);
-            return ['form' => 'Bitte prüfen Sie Ihre Angaben kurz und senden Sie das Formular dann noch einmal ab.'];
+            $this->log('submitted too fast (' . $age . ' s)', $ip);
+            return ['form' => L10n::t('fe.spam.tooFast')];
         }
         if ($age > self::MAX_SECONDS) {
-            return ['form' => 'Das Formular war zu lange geöffnet. Bitte prüfen Sie Ihre Angaben und senden Sie es noch einmal ab.'];
+            return ['form' => L10n::t('fe.spam.tooOld')];
         }
 
         // 3. Inhalte
         $errors = [];
         if ($this->hasLink($values['name']) || str_contains($values['name'], '@') || mb_strlen($values['name']) > 80) {
-            $errors['name'] = 'Bitte geben Sie nur Ihren Namen an.';
+            $errors['name'] = L10n::t('fe.spam.nameOnly');
         }
         if ($this->hasLink($values['note'])) {
-            $errors['note'] = 'Bitte keine Links in der Nachricht.';
+            $errors['note'] = L10n::t('fe.spam.noLinks');
         }
         if ($errors !== []) {
             return $errors;
@@ -101,14 +102,14 @@ final class SpamGuard
             $key = $limit['key'];
             unset($limit['key']);
             if (!$this->rateLimiterFactory->createLimiter($limit, $key)->consume()->isAccepted()) {
-                $this->log('Limit ' . $limit['id'] . ' erreicht', $ip);
-                return ['form' => 'Von Ihnen sind in kurzer Zeit schon mehrere Anfragen eingegangen. Bitte rufen Sie uns an, wir finden gemeinsam einen Termin.'];
+                $this->log('limit ' . $limit['id'] . ' reached', $ip);
+                return ['form' => L10n::t('fe.spam.rateLimit')];
             }
         }
 
         // 5. offene Termine je E-Mail-Adresse
         if ($this->store->openBookingsByEmail($pid, $email) >= self::MAX_OPEN_PER_EMAIL) {
-            return ['form' => 'Für diese E-Mail-Adresse sind bereits mehrere Termine offen. Für weitere Termine rufen Sie uns bitte an.'];
+            return ['form' => L10n::t('fe.spam.openLimit')];
         }
         return [];
     }
@@ -127,6 +128,6 @@ final class SpamGuard
     private function log(string $reason, string $ip): void
     {
         $short = str_contains($ip, ':') ? implode(':', array_slice(explode(':', $ip), 0, 3)) . '::' : preg_replace('/\.\d+$/', '.0', $ip);
-        $this->logger->warning('Terminbuchung abgewiesen: ' . $reason . ' (' . $short . ')');
+        $this->logger->warning('Slotwise booking rejected: ' . $reason . ' (' . $short . ')');
     }
 }

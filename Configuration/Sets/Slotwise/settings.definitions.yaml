@@ -1,123 +1,93 @@
 categories:
-  slotwise:
-    label: 'Online-Terminbuchung'
+  slotwise: ~
   slotwise.general:
-    label: 'Ablauf'
     parent: slotwise
   slotwise.mail:
-    label: 'E-Mail'
     parent: slotwise
   slotwise.contact:
-    label: 'Angaben für Kunden'
     parent: slotwise
 
 settings:
   slotwise.storagePid:
-    label: 'Ordner mit Leistungen, Ressourcen, Schließtagen und Buchungen'
-    description: 'Leer = die Seite, auf der das Plugin liegt.'
     category: slotwise.general
     type: page
     default: 0
   slotwise.mode:
-    label: 'Buchungsmodus'
     category: slotwise.general
     type: string
     default: request
     enum:
-      request: 'Anfrage – der Betrieb bestätigt per Link aus der E-Mail'
-      instant: 'Sofortbuchung – der Termin ist sofort fest'
+      - request
+      - instant
   slotwise.interval:
-    label: 'Raster der Startzeiten (Minuten)'
     category: slotwise.general
     type: int
     default: 30
   slotwise.leadTime:
-    label: 'Frühester Termin ab jetzt (Minuten)'
     category: slotwise.general
     type: int
     default: 120
   slotwise.horizonDays:
-    label: 'Buchbar bis zu … Tage im Voraus'
     category: slotwise.general
     type: int
     default: 60
   slotwise.buffer:
-    label: 'Pufferzeit nach jeder Behandlung (Minuten)'
-    description: 'Zeit zum Aufräumen, in der nichts gebucht werden kann. Pro Leistung abweichend einstellbar.'
     category: slotwise.general
     type: int
     default: 15
   slotwise.cancelHours:
-    label: 'Online-Storno bis … Stunden vorher'
-    description: 'Danach nur noch telefonisch.'
     category: slotwise.general
     type: int
     default: 24
   slotwise.chooseResource:
-    label: 'Kunden dürfen die Ressource (z. B. Therapeut/in) wählen'
     category: slotwise.general
     type: bool
     default: false
   slotwise.resourceLabel:
-    label: 'Bezeichnung der Ressource für Kunden'
     category: slotwise.general
     type: string
-    default: 'Mitarbeiter/in'
+    default: ''
   slotwise.phoneRequired:
-    label: 'Telefonnummer ist Pflicht'
     category: slotwise.general
     type: bool
     default: true
   slotwise.bookingPage:
-    label: 'Seite mit dem Buchungs-Plugin'
-    description: 'Ziel der Links „Termin ansehen oder absagen“ in E-Mails zu Terminen, die im Backend eingetragen wurden. Leer = automatisch die erste Seite mit dem Plugin.'
     category: slotwise.general
     type: page
     default: 0
   slotwise.privacyPage:
-    label: 'Seite Datenschutzerklärung'
     category: slotwise.general
     type: page
     default: 0
   slotwise.imprintPage:
-    label: 'Seite Impressum'
-    description: 'Wird zusammen mit dem Datenschutz unten in den E-Mails an Kunden verlinkt.'
     category: slotwise.general
     type: page
     default: 0
   slotwise.retentionDays:
-    label: 'Vergangene Buchungen löschen nach … Tagen (Befehl slotwise:cleanup)'
     category: slotwise.general
     type: int
     default: 180
   slotwise.timezone:
-    label: 'Zeitzone'
     category: slotwise.general
     type: string
     default: 'Europe/Berlin'
   slotwise.notifyEmail:
-    label: 'Benachrichtigungen an (mehrere mit Komma trennen)'
     category: slotwise.mail
     type: string
     default: ''
   slotwise.senderEmail:
-    label: 'Absenderadresse'
-    description: 'Muss zur Domain passen, sonst landen Mails im Spam.'
     category: slotwise.mail
     type: string
     default: ''
   slotwise.senderName:
-    label: 'Absendername'
     category: slotwise.mail
     type: string
     default: ''
   slotwise.phone:
-    label: 'Telefon für Rückfragen'
     category: slotwise.contact
     type: string
     default: ''
   slotwise.location:
-    label: 'Ort (für den Kalendereintrag)'
     category: slotwise.contact
     type: string
     default: ''

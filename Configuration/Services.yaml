@@ -14,4 +14,4 @@ services:
     tags:
       - name: console.command
         command: 'slotwise:cleanup'
-        description: 'Löscht vergangene Buchungen nach der eingestellten Aufbewahrungsfrist'
+        description: 'Deletes past bookings after the configured retention period'

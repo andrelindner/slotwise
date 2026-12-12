@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AndreLindner\Slotwise\Controller;
 
+use AndreLindner\Slotwise\Domain\L10n;
 use AndreLindner\Slotwise\Domain\Config;
 use AndreLindner\Slotwise\Domain\Format;
 use AndreLindner\Slotwise\Domain\Status;
@@ -196,14 +197,14 @@ final class CalendarController
             'editUrl' => (string)$this->uriBuilder->buildUriFromRoute(self::MODULE . '.edit', ['uid' => (int)$b['uid'], 'returnUrl' => $returnUrl]),
         ], $this->store->openRequests($pid));
 
-        $resourceOptions = [['uid' => 0, 'title' => 'Alle', 'url' => $calendarUrl(['resource' => 0]), 'active' => $filter === 0]];
+        $resourceOptions = [['uid' => 0, 'title' => L10n::t('be.cal.all'), 'url' => $calendarUrl(['resource' => 0]), 'active' => $filter === 0]];
         foreach ($allResources as $resource) {
             $resourceOptions[] = ['uid' => (int)$resource['uid'], 'title' => (string)$resource['title'],
                 'url' => $calendarUrl(['resource' => (int)$resource['uid']]), 'active' => $filter === (int)$resource['uid']];
         }
 
         $newUrl = (string)$this->uriBuilder->buildUriFromRoute(self::MODULE . '.edit', ['returnUrl' => $returnUrl]);
-        $this->addButton($view, $newUrl, 'Neuer Termin', 'actions-plus');
+        $this->addButton($view, $newUrl, L10n::t('be.cal.new'), 'actions-plus');
 
         $title = $mode === 'week'
             ? $first->format('d.m.') . ' – ' . $after->modify('-1 day')->format('d.m.Y')
@@ -249,7 +250,7 @@ final class CalendarController
         if ((int)($query['uid'] ?? 0) > 0) {
             $booking = $this->booking($config, (int)$query['uid']);
             if ($booking === null) {
-                $this->flash('Der Termin wurde nicht gefunden.', ContextualFeedbackSeverity::ERROR);
+                $this->flash(L10n::t('be.msg.bookingNotFound'), ContextualFeedbackSeverity::ERROR);
                 return new RedirectResponse($this->returnUrl($request));
             }
             $start = (new \DateTimeImmutable('@' . (int)$booking['start']))->setTimezone($tz);
@@ -287,7 +288,7 @@ final class CalendarController
         }
         $returnUrl = $this->returnUrl($request);
         if (!$this->backendUser()->check('tables_modify', 'tx_slotwise_booking')) {
-            $this->flash('Keine Berechtigung, Termine zu ändern.', ContextualFeedbackSeverity::ERROR);
+            $this->flash(L10n::t('be.msg.noEditAccess'), ContextualFeedbackSeverity::ERROR);
             return new RedirectResponse($returnUrl);
         }
         $pid = $config->storagePid();
@@ -309,7 +310,7 @@ final class CalendarController
         if ((int)($input['uid'] ?? 0) > 0) {
             $booking = $this->booking($config, (int)$input['uid']);
             if ($booking === null) {
-                $this->flash('Der Termin wurde nicht gefunden.', ContextualFeedbackSeverity::ERROR);
+                $this->flash(L10n::t('be.msg.bookingNotFound'), ContextualFeedbackSeverity::ERROR);
                 return new RedirectResponse($returnUrl);
             }
         }
@@ -318,11 +319,11 @@ final class CalendarController
         $variant = $values['variant'] > 0 ? $this->store->variant($values['variant']) : null;
         $resourceIds = array_map(fn($r) => (int)$r['uid'], $this->store->resources($pid));
         $error = match (true) {
-            $start === false => 'Bitte Datum und Uhrzeit angeben.',
-            $variant === null || (int)$variant['serviceRecord']['pid'] !== $pid => 'Bitte eine Behandlung wählen.',
-            !in_array($values['resource'], $resourceIds, true) => 'Bitte ' . $config->resourceLabel() . ' wählen.',
-            $values['name'] === '' => 'Bitte einen Namen angeben.',
-            $values['email'] !== '' && !filter_var($values['email'], FILTER_VALIDATE_EMAIL) => 'Die E-Mail-Adresse ist ungültig.',
+            $start === false => L10n::t('be.msg.dateTimeRequired'),
+            $variant === null || (int)$variant['serviceRecord']['pid'] !== $pid => L10n::t('be.msg.serviceRequired'),
+            !in_array($values['resource'], $resourceIds, true) => L10n::t('be.msg.chooseResource', $config->resourceLabel()),
+            $values['name'] === '' => L10n::t('be.msg.nameRequired'),
+            $values['email'] !== '' && !filter_var($values['email'], FILTER_VALIDATE_EMAIL) => L10n::t('be.msg.emailInvalid'),
             default => '',
         };
         if ($error !== '') {
@@ -338,12 +339,12 @@ final class CalendarController
             if ($booking === null) {
                 $saved = $this->bookingService->createByStaff($config, $pid, $variant, $start->getTimestamp(), $values['resource'], $customer,
                     $values['notify'] === 1 && $customer['email'] !== '', $values['allowOutside'] === 1);
-                $message = 'Termin für ' . $saved['name'] . ' eingetragen.'
-                    . ($values['notify'] === 1 && $customer['email'] !== '' ? ' Die Kundin hat eine Bestätigung per E-Mail bekommen.' : '');
+                $message = L10n::t('be.msg.bookingAdded', $saved['name'])
+                    . ($values['notify'] === 1 && $customer['email'] !== '' ? ' ' . L10n::t('be.msg.customerConfirmed') : '');
             } else {
                 $saved = $this->bookingService->updateByStaff($config, $booking, $variant, $start->getTimestamp(), $values['resource'], $customer,
                     $values['notify'] === 1, $values['allowOutside'] === 1);
-                $message = 'Termin für ' . $saved['name'] . ' gespeichert.';
+                $message = L10n::t('be.msg.bookingSaved', $saved['name']);
             }
         } catch (SlotTakenException $e) {
             return $this->renderForm($view, $request, $config, $values, $booking, $e->getMessage(), $e->getCode() === 1733600002);
@@ -357,27 +358,27 @@ final class CalendarController
         $config = $this->config();
         $returnUrl = $this->returnUrl($request);
         if ($config === null || !$this->backendUser()->check('tables_modify', 'tx_slotwise_booking')) {
-            $this->flash('Keine Berechtigung, Termine zu ändern.', ContextualFeedbackSeverity::ERROR);
+            $this->flash(L10n::t('be.msg.noEditAccess'), ContextualFeedbackSeverity::ERROR);
             return new RedirectResponse($returnUrl);
         }
         $body = (array)($request->getParsedBody() ?? []);
         $booking = $this->booking($config, (int)($body['uid'] ?? 0));
         $status = (int)($body['status'] ?? -1);
         if ($booking === null || !in_array($status, [Status::CONFIRMED, Status::DECLINED, Status::CANCELLED], true)) {
-            $this->flash('Der Termin wurde nicht gefunden.', ContextualFeedbackSeverity::ERROR);
+            $this->flash(L10n::t('be.msg.bookingNotFound'), ContextualFeedbackSeverity::ERROR);
             return new RedirectResponse($returnUrl);
         }
         if ($status === Status::CONFIRMED && !in_array((int)$booking['status'], Status::ACTIVE, true)) {
             // Wieder aktivieren: nur wenn die Zeit noch frei ist
             $check = $this->availability->check($config, (int)$booking['pid'], (int)$booking['resource'], (int)$booking['start'], (int)$booking['end'], (int)$booking['buffer'], (int)$booking['uid']);
             if ($check['conflict']) {
-                $this->flash('Die Zeit ist inzwischen anderweitig belegt. Bitte den Termin verschieben.', ContextualFeedbackSeverity::ERROR);
+                $this->flash(L10n::t('be.msg.slotTaken'), ContextualFeedbackSeverity::ERROR);
                 return new RedirectResponse($returnUrl);
             }
         }
         $notify = !empty($body['notify']) && filter_var($booking['email'], FILTER_VALIDATE_EMAIL) && $status !== Status::CANCELLED;
         $this->bookingService->setStatusByStaff($config, $booking, $status, $notify);
-        $this->flash('Termin von ' . $booking['name'] . ': ' . Status::label($status) . '.' . ($notify ? ' Die Kundin wurde per E-Mail informiert.' : ''));
+        $this->flash(L10n::t('be.msg.statusChanged', $booking['name'], Status::label($status)) . ($notify ? ' ' . L10n::t('be.msg.customerInformed') : ''));
         return new RedirectResponse($returnUrl);
     }
 
@@ -399,7 +400,7 @@ final class CalendarController
                 'active' => in_array((int)$booking['status'], Status::ACTIVE, true),
                 'requested' => (int)$booking['status'] === Status::REQUESTED,
                 'backend' => ($booking['source'] ?? '') === 'backend',
-                'created' => $booking['crdate'] ? (new \DateTimeImmutable('@' . (int)$booking['crdate']))->setTimezone($tz)->format('d.m.Y, H:i') . ' Uhr' : '',
+                'created' => $booking['crdate'] ? $this->createdLabel((int)$booking['crdate'], $tz) : '',
                 'hasEmail' => (bool)filter_var($booking['email'], FILTER_VALIDATE_EMAIL),
             ];
             // Gespeicherte Variante gibt es nicht mehr: Auswahl leer lassen
@@ -412,9 +413,9 @@ final class CalendarController
             $this->addButton($view, (string)$this->uriBuilder->buildUriFromRoute('record_edit', [
                 'edit' => ['tx_slotwise_booking' => [(int)$booking['uid'] => 'edit']],
                 'returnUrl' => $returnUrl,
-            ]), 'Alle Felder', 'actions-open');
+            ]), L10n::t('be.cal.allFields'), 'actions-open');
         }
-        $view->setTitle('Termine', $booking === null ? 'Neuer Termin' : 'Termin bearbeiten');
+        $view->setTitle(L10n::t('be.cal.title'), $booking === null ? L10n::t('be.cal.new') : L10n::t('be.cal.edit'));
         return $view->assignMultiple([
             'values' => $values,
             'booking' => $display,
@@ -434,7 +435,7 @@ final class CalendarController
     private function view(ServerRequestInterface $request): ModuleTemplate
     {
         $view = $this->moduleTemplateFactory->create($request);
-        $view->setTitle('Termine');
+        $view->setTitle(L10n::t('be.cal.title'));
         $this->pageRenderer->addCssFile('EXT:slotwise/Resources/Public/Css/backend.css');
         return $view;
     }
@@ -533,5 +534,12 @@ final class CalendarController
     private function backendUser(): BackendUserAuthentication
     {
         return $GLOBALS['BE_USER'];
+    }
+
+    /** "07.12.2026, 14:05 Uhr" */
+    private function createdLabel(int $timestamp, \DateTimeZone $tz): string
+    {
+        $created = (new \DateTimeImmutable('@' . $timestamp))->setTimezone($tz);
+        return L10n::t('be.cal.createdAt', $created->format(L10n::t('format.numericDate')), $created->format('H:i'));
     }
 }

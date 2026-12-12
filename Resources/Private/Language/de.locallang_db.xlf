@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="de" datatype="plaintext" original="EXT:slotwise/Resources/Private/Language/locallang_db.xlf" date="2026-12-12T12:00:00Z" product-name="slotwise">
+    <header/>
+    <body>
+      <trans-unit id="tx_slotwise_booking" approved="yes">
+        <source>Booking</source>
+        <target>Buchung</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.start" approved="yes">
+        <source>Start</source>
+        <target>Beginn</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.end" approved="yes">
+        <source>End</source>
+        <target>Ende</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.buffer" approved="yes">
+        <source>Buffer time afterwards (minutes)</source>
+        <target>Pufferzeit danach (Minuten)</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.status" approved="yes">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.status.description" approved="yes">
+        <source>Changing to “confirmed” or “declined” sends an e-mail to the customer.</source>
+        <target>Wechsel auf „bestätigt“ oder „abgesagt“ schickt dem Kunden eine E-Mail.</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.status.0" approved="yes">
+        <source>requested</source>
+        <target>angefragt</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.status.1" approved="yes">
+        <source>confirmed</source>
+        <target>bestätigt</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.status.2" approved="yes">
+        <source>declined (by us)</source>
+        <target>abgesagt (durch uns)</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.status.3" approved="yes">
+        <source>cancelled (by customer)</source>
+        <target>storniert (durch Kunde)</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.service" approved="yes">
+        <source>Service</source>
+        <target>Leistung</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.service_title" approved="yes">
+        <source>Service (as booked)</source>
+        <target>Leistung (wie gebucht)</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.resource" approved="yes">
+        <source>Resource</source>
+        <target>Ressource</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.name" approved="yes">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.email" approved="yes">
+        <source>E-mail</source>
+        <target>E-Mail</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.phone" approved="yes">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.note" approved="yes">
+        <source>Message</source>
+        <target>Nachricht</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.source" approved="yes">
+        <source>Added via</source>
+        <target>Eingetragen über</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.source.website" approved="yes">
+        <source>Website</source>
+        <target>Website</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.source.backend" approved="yes">
+        <source>Backend (calendar)</source>
+        <target>Backend (Kalender)</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.palette.time" approved="yes">
+        <source>Appointment</source>
+        <target>Termin</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_closure" approved="yes">
+        <source>Closing day / absence</source>
+        <target>Schließtag / Abwesenheit</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_closure.title" approved="yes">
+        <source>Occasion</source>
+        <target>Anlass</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_closure.title.description" approved="yes">
+        <source>E.g. “Christmas” or “Holiday”. Internal only.</source>
+        <target>Z. B. „Weihnachten“ oder „Urlaub“. Nur intern.</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_closure.date_from" approved="yes">
+        <source>from (day)</source>
+        <target>von (Tag)</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_closure.date_to" approved="yes">
+        <source>to (day, inclusive; empty = one day only)</source>
+        <target>bis einschließlich (Tag, leer = nur ein Tag)</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_closure.resource" approved="yes">
+        <source>Applies to</source>
+        <target>Betrifft</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_closure.resource.all" approved="yes">
+        <source>all (whole business closed)</source>
+        <target>alle (ganzer Betrieb geschlossen)</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours" approved="yes">
+        <source>Bookable time</source>
+        <target>Buchbare Zeit</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday" approved="yes">
+        <source>Weekday</source>
+        <target>Wochentag</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday.1" approved="yes">
+        <source>Monday</source>
+        <target>Montag</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday.2" approved="yes">
+        <source>Tuesday</source>
+        <target>Dienstag</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday.3" approved="yes">
+        <source>Wednesday</source>
+        <target>Mittwoch</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday.4" approved="yes">
+        <source>Thursday</source>
+        <target>Donnerstag</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday.5" approved="yes">
+        <source>Friday</source>
+        <target>Freitag</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday.6" approved="yes">
+        <source>Saturday</source>
+        <target>Samstag</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday.7" approved="yes">
+        <source>Sunday</source>
+        <target>Sonntag</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.start_time" approved="yes">
+        <source>from</source>
+        <target>von</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.end_time" approved="yes">
+        <source>to</source>
+        <target>bis</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext" approved="yes">
+        <source>E-mail text</source>
+        <target>E-Mail-Text</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext.kind" approved="yes">
+        <source>E-mail</source>
+        <target>E-Mail</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext.subject" approved="yes">
+        <source>Subject</source>
+        <target>Betreff</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext.subject.description" approved="yes">
+        <source>Placeholders: {name}, {service}, {date}, {time}, {company}</source>
+        <target>Platzhalter: {name}, {behandlung}, {datum}, {uhrzeit}, {firma}</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext.intro" approved="yes">
+        <source>Text before the appointment details</source>
+        <target>Text vor den Termindaten</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext.intro.description" approved="yes">
+        <source>Greeting and introduction. Placeholders: {name}, {service}, {date}, {time}, {company}. Treatment, date, time and location follow automatically.</source>
+        <target>Anrede und Einleitung. Platzhalter: {name}, {behandlung}, {datum}, {uhrzeit}, {firma}. Danach folgen automatisch Behandlung, Datum, Uhrzeit und Ort.</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext.outro" approved="yes">
+        <source>Closing text</source>
+        <target>Text am Schluss</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext.outro.description" approved="yes">
+        <source>Closing and signature. The cancellation link and the phone number come automatically before it, legal notice and privacy after it.</source>
+        <target>Gruß und Unterschrift. Davor stehen automatisch der Link zum Absagen und die Telefonnummer, danach Impressum und Datenschutz.</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_resource" approved="yes">
+        <source>Resource (person, room, table …)</source>
+        <target>Ressource (Person, Raum, Liege …)</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_resource.title" approved="yes">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_resource.title.description" approved="yes">
+        <source>Only shown to customers if the choice is enabled in the settings.</source>
+        <target>Wird Kunden nur angezeigt, wenn die Auswahl in den Einstellungen eingeschaltet ist.</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_resource.email" approved="yes">
+        <source>E-mail for notifications (optional)</source>
+        <target>E-Mail für Benachrichtigungen (optional)</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_resource.email.description" approved="yes">
+        <source>Additionally receives an e-mail for new bookings of this resource.</source>
+        <target>Bekommt zusätzlich eine Mail bei neuen Buchungen dieser Ressource.</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_resource.hours" approved="yes">
+        <source>Bookable times per weekday</source>
+        <target>Buchbare Zeiten pro Wochentag</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_resource.hours.description" approved="yes">
+        <source>Several rows per day are possible, e.g. for a lunch break.</source>
+        <target>Mehrere Zeilen pro Tag sind möglich, z. B. für eine Mittagspause.</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service" approved="yes">
+        <source>Service</source>
+        <target>Leistung</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.title" approved="yes">
+        <source>Title</source>
+        <target>Bezeichnung</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.description" approved="yes">
+        <source>Short description</source>
+        <target>Kurzbeschreibung</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.variants" approved="yes">
+        <source>Duration and price</source>
+        <target>Dauer und Preis</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.variants.description" approved="yes">
+        <source>One row per bookable duration, e.g. 30, 60 and 90 minutes.</source>
+        <target>Eine Zeile pro buchbarer Dauer, z. B. 30, 60 und 90 Minuten.</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.buffer" approved="yes">
+        <source>Buffer time afterwards (minutes), deviating</source>
+        <target>Pufferzeit danach (Minuten), abweichend</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.buffer.description" approved="yes">
+        <source>Empty = default from the settings (Online booking → buffer time). 0 = no buffer.</source>
+        <target>Leer = Standard aus den Einstellungen (Online-Terminbuchung → Pufferzeit). 0 = kein Puffer.</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.resources" approved="yes">
+        <source>Who or what is needed?</source>
+        <target>Wer bzw. was wird benötigt?</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.resources.description" approved="yes">
+        <source>Empty = every resource can take this service.</source>
+        <target>Leer = jede Ressource kann diese Leistung übernehmen.</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_variant" approved="yes">
+        <source>Duration and price</source>
+        <target>Dauer und Preis</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_variant.duration" approved="yes">
+        <source>Duration (minutes)</source>
+        <target>Dauer (Minuten)</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_variant.label" approved="yes">
+        <source>Label (optional)</source>
+        <target>Bezeichnung (optional)</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_variant.label.description" approved="yes">
+        <source>Empty = “60 min”. Otherwise e.g. “Partial treatment back”.</source>
+        <target>Leer = „60 Min.“. Sonst z. B. „Teilbehandlung Rücken“.</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_variant.price" approved="yes">
+        <source>Price (display)</source>
+        <target>Preis (Anzeige)</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_variant.price.description" approved="yes">
+        <source>Display only, e.g. “53 €”.</source>
+        <target>Wird nur angezeigt, z. B. „53 €“.</target>
+      </trans-unit>
+      <trans-unit id="plugin.title" approved="yes">
+        <source>Online booking</source>
+        <target>Online-Terminbuchung</target>
+      </trans-unit>
+      <trans-unit id="plugin.description" approved="yes">
+        <source>Customers choose a service, duration and free time and book or request it. Settings in the site configuration under “Online booking”.</source>
+        <target>Kunden wählen Leistung, Dauer und freie Zeit und buchen bzw. fragen an. Einstellungen in der Site-Konfiguration unter „Online-Terminbuchung“.</target>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.variants.add" approved="yes">
+        <source>Add duration</source>
+        <target>Dauer hinzufügen</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

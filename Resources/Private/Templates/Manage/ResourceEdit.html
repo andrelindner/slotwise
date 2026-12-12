@@ -3,60 +3,60 @@
 <f:section name="Content">
 <f:render partial="Backend/Tabs" arguments="{tabs: tabs}" />
 <div class="tk tk-edit">
-    <p><a href="{backUrl}">← Team &amp; Räume</a></p>
-    <h1><f:if condition="{values.uid}"><f:then>{values.title}</f:then><f:else>Neuer Eintrag</f:else></f:if></h1>
-    <f:if condition="{error}"><f:be.infobox state="2" title="Nicht gespeichert">{error}</f:be.infobox></f:if>
+    <p><a href="{backUrl}">{f:translate(key: 'be.team.back', extensionName: 'slotwise')}</a></p>
+    <h1><f:if condition="{values.uid}"><f:then>{values.title}</f:then><f:else>{f:translate(key: 'be.team.newEntry', extensionName: 'slotwise')}</f:else></f:if></h1>
+    <f:if condition="{error}"><f:be.infobox state="2" title="{f:translate(key: 'be.notSaved', extensionName: 'slotwise')}">{error}</f:be.infobox></f:if>
 
     <form method="post" action="{saveUrl}" class="tk-form">
         <input type="hidden" name="resource[uid]" value="{values.uid}">
         <div class="tk-form-row">
             <div class="form-group">
-                <label class="form-label" for="tk-title">Name</label>
-                <input class="form-control" id="tk-title" name="resource[title]" value="{values.title}" required maxlength="255" placeholder="z. B. Therapeutin 1 oder Raum 2">
+                <label class="form-label" for="tk-title">{f:translate(key: 'be.team.name', extensionName: 'slotwise')}</label>
+                <input class="form-control" id="tk-title" name="resource[title]" value="{values.title}" required maxlength="255" placeholder="{f:translate(key: 'be.team.namePlaceholder', extensionName: 'slotwise')}">
             </div>
             <div class="form-group">
-                <label class="form-label" for="tk-email">E-Mail für Benachrichtigungen <span class="text-body-secondary">(optional)</span></label>
+                <label class="form-label" for="tk-email">{f:translate(key: 'be.team.email', extensionName: 'slotwise')} <span class="text-body-secondary">{f:translate(key: 'be.optional', extensionName: 'slotwise')}</span></label>
                 <input class="form-control" type="email" id="tk-email" name="resource[email]" value="{values.email}" maxlength="255">
             </div>
         </div>
 
         <fieldset class="tk-fieldset">
-            <legend>Arbeitszeiten</legend>
-            <p class="tk-help">Freie Tage leer lassen. Für eine Pause am Tag das zweite Zeitfenster nutzen (z. B. 10–14 und 15–20 Uhr).</p>
+            <legend>{f:translate(key: 'be.team.hours', extensionName: 'slotwise')}</legend>
+            <p class="tk-help">{f:translate(key: 'be.team.hoursHelp', extensionName: 'slotwise')}</p>
             <div class="tk-hours">
                 <f:for each="{values.hours}" as="day" key="weekday">
                     <div class="tk-hours-row">
                         <span class="tk-hours-day">{day.name}</span>
                         <f:for each="{day.ranges}" as="range" key="i">
                             <span class="tk-hours-range{f:if(condition: '{i} == 1', then: ' tk-hours-range--second')}">
-                                <input class="form-control" type="time" step="900" name="resource[hours][{weekday}][{i}][from]" value="{range.from}" aria-label="{day.name} von">
+                                <input class="form-control" type="time" step="900" name="resource[hours][{weekday}][{i}][from]" value="{range.from}" aria-label="{f:translate(key: 'be.team.dayFrom', extensionName: 'slotwise', arguments: {0: day.name})}">
                                 <span aria-hidden="true">–</span>
-                                <input class="form-control" type="time" step="900" name="resource[hours][{weekday}][{i}][to]" value="{range.to}" aria-label="{day.name} bis">
+                                <input class="form-control" type="time" step="900" name="resource[hours][{weekday}][{i}][to]" value="{range.to}" aria-label="{f:translate(key: 'be.team.dayTo', extensionName: 'slotwise', arguments: {0: day.name})}">
                             </span>
                         </f:for>
-                        <button type="button" class="btn btn-default btn-sm" data-tk-clear-day title="Frei" aria-label="{day.name} frei">frei</button>
+                        <button type="button" class="btn btn-default btn-sm" data-tk-clear-day title="{f:translate(key: 'be.team.dayOff', extensionName: 'slotwise')}" aria-label="{f:translate(key: 'be.team.dayOffLabel', extensionName: 'slotwise', arguments: {0: day.name})}">{f:translate(key: 'be.team.dayOffButton', extensionName: 'slotwise')}</button>
                     </div>
                 </f:for>
             </div>
-            <button type="button" class="btn btn-default btn-sm" data-tk-copy-monday>Montag auf alle Werktage übertragen</button>
+            <button type="button" class="btn btn-default btn-sm" data-tk-copy-monday>{f:translate(key: 'be.team.copyMonday', extensionName: 'slotwise')}</button>
         </fieldset>
 
         <div class="form-check form-switch">
             <input class="form-check-input" type="checkbox" role="switch" name="resource[active]" value="1" id="tk-active"{f:if(condition: values.active, then: ' checked')}>
-            <label class="form-check-label" for="tk-active">Buchbar (aus = erscheint weder online noch im Kalender)</label>
+            <label class="form-check-label" for="tk-active">{f:translate(key: 'be.team.active', extensionName: 'slotwise')}</label>
         </div>
-        <p class="tk-help">Für Urlaub oder Krankheit bitte den Reiter „Urlaub &amp; Schließtage“ nutzen.</p>
+        <p class="tk-help">{f:translate(key: 'be.team.absenceHint', extensionName: 'slotwise')}</p>
 
         <div class="tk-form-actions">
-            <button type="submit" class="btn btn-primary">Speichern</button>
-            <a href="{backUrl}" class="btn btn-default">Abbrechen</a>
+            <button type="submit" class="btn btn-primary">{f:translate(key: 'be.save', extensionName: 'slotwise')}</button>
+            <a href="{backUrl}" class="btn btn-default">{f:translate(key: 'be.cancel', extensionName: 'slotwise')}</a>
         </div>
     </form>
 
     <f:if condition="{values.uid}">
         <form method="post" action="{deleteUrl}" class="tk-delete">
             <input type="hidden" name="uid" value="{values.uid}">
-            <button class="btn btn-danger btn-sm" data-tk-confirm="„{values.title}“ löschen?">Eintrag löschen</button>
+            <button class="btn btn-danger btn-sm" data-tk-confirm="{f:translate(key: 'be.deleteConfirm', extensionName: 'slotwise', arguments: {0: values.title})}">{f:translate(key: 'be.team.delete', extensionName: 'slotwise')}</button>
         </form>
     </f:if>
 </div>

@@ -3,29 +3,29 @@
 <f:section name="Content">
 <f:render partial="Backend/Tabs" arguments="{tabs: tabs}" />
 <div class="tk tk-manage">
-    <h1>Urlaub &amp; Schließtage</h1>
-    <p class="tk-intro">An diesen Tagen werden online keine Termine angeboten. Im Kalender ist der Tag schraffiert.</p>
+    <h1>{f:translate(key: 'be.absences.title', extensionName: 'slotwise')}</h1>
+    <p class="tk-intro">{f:translate(key: 'be.absences.intro', extensionName: 'slotwise')}</p>
 
     <form method="post" action="{saveUrl}" class="tk-form tk-absence-form">
         <input type="hidden" name="absence[uid]" value="{values.uid}">
-        <h2><f:if condition="{values.uid}"><f:then>Eintrag ändern</f:then><f:else>Neu eintragen</f:else></f:if></h2>
+        <h2><f:if condition="{values.uid}"><f:then>{f:translate(key: 'be.absences.edit', extensionName: 'slotwise')}</f:then><f:else>{f:translate(key: 'be.absences.new', extensionName: 'slotwise')}</f:else></f:if></h2>
         <div class="tk-absence-fields">
             <div class="form-group">
-                <label class="form-label" for="tk-a-title">Anlass</label>
-                <input class="form-control" id="tk-a-title" name="absence[title]" value="{values.title}" placeholder="Urlaub" maxlength="255">
+                <label class="form-label" for="tk-a-title">{f:translate(key: 'be.absences.occasion', extensionName: 'slotwise')}</label>
+                <input class="form-control" id="tk-a-title" name="absence[title]" value="{values.title}" placeholder="{f:translate(key: 'be.absences.occasionPlaceholder', extensionName: 'slotwise')}" maxlength="255">
             </div>
             <div class="form-group">
-                <label class="form-label" for="tk-a-from">Von</label>
+                <label class="form-label" for="tk-a-from">{f:translate(key: 'be.absences.from', extensionName: 'slotwise')}</label>
                 <input class="form-control" type="date" id="tk-a-from" name="absence[from]" value="{values.from}" required>
             </div>
             <div class="form-group">
-                <label class="form-label" for="tk-a-to">Bis einschließlich <span class="text-body-secondary">(leer = 1 Tag)</span></label>
+                <label class="form-label" for="tk-a-to">{f:translate(key: 'be.absences.to', extensionName: 'slotwise')} <span class="text-body-secondary">{f:translate(key: 'be.absences.toHint', extensionName: 'slotwise')}</span></label>
                 <input class="form-control" type="date" id="tk-a-to" name="absence[to]" value="{values.to}">
             </div>
             <div class="form-group">
-                <label class="form-label" for="tk-a-resource">Wer</label>
+                <label class="form-label" for="tk-a-resource">{f:translate(key: 'be.absences.who', extensionName: 'slotwise')}</label>
                 <select class="form-select" id="tk-a-resource" name="absence[resource]">
-                    <option value="0">Ganzer Betrieb geschlossen</option>
+                    <option value="0">{f:translate(key: 'be.absences.wholeBusiness', extensionName: 'slotwise')}</option>
                     <f:for each="{resources}" as="resource">
                         <option value="{resource.uid}"{f:if(condition: '{resource.uid} == {values.resource}', then: ' selected')}>{resource.title}</option>
                     </f:for>
@@ -33,14 +33,14 @@
             </div>
         </div>
         <div class="tk-form-actions">
-            <button type="submit" class="btn btn-primary"><f:if condition="{values.uid}"><f:then>Speichern</f:then><f:else>Eintragen</f:else></f:if></button>
-            <f:if condition="{values.uid}"><a href="{cancelUrl}" class="btn btn-default">Abbrechen</a></f:if>
+            <button type="submit" class="btn btn-primary"><f:if condition="{values.uid}"><f:then>{f:translate(key: 'be.save', extensionName: 'slotwise')}</f:then><f:else>{f:translate(key: 'be.add', extensionName: 'slotwise')}</f:else></f:if></button>
+            <f:if condition="{values.uid}"><a href="{cancelUrl}" class="btn btn-default">{f:translate(key: 'be.cancel', extensionName: 'slotwise')}</a></f:if>
         </div>
     </form>
 
     <div class="tk-manage-head">
-        <h2><f:if condition="{showPast}"><f:then>Alle Einträge</f:then><f:else>Kommende</f:else></f:if></h2>
-        <a href="{pastUrl}" class="btn btn-default btn-sm"><f:if condition="{showPast}"><f:then>Nur kommende zeigen</f:then><f:else>Auch vergangene zeigen</f:else></f:if></a>
+        <h2><f:if condition="{showPast}"><f:then>{f:translate(key: 'be.absences.all', extensionName: 'slotwise')}</f:then><f:else>{f:translate(key: 'be.absences.upcoming', extensionName: 'slotwise')}</f:else></f:if></h2>
+        <a href="{pastUrl}" class="btn btn-default btn-sm"><f:if condition="{showPast}"><f:then>{f:translate(key: 'be.absences.onlyUpcoming', extensionName: 'slotwise')}</f:then><f:else>{f:translate(key: 'be.absences.showPast', extensionName: 'slotwise')}</f:else></f:if></a>
     </div>
     <f:if condition="{items}">
         <f:then>
@@ -53,13 +53,13 @@
                         </a>
                         <form method="post" action="{deleteUrl}" class="tk-card-order">
                             <input type="hidden" name="uid" value="{item.uid}">
-                            <button class="btn btn-sm btn-default" data-tk-confirm="Eintrag „{item.title}“ ({item.period}) löschen?" aria-label="{item.title} löschen">Löschen</button>
+                            <button class="btn btn-sm btn-default" data-tk-confirm="{f:translate(key: 'be.absences.deleteConfirm', extensionName: 'slotwise', arguments: {0: item.title, 1: item.period})}" aria-label="{f:translate(key: 'be.deleteLabel', extensionName: 'slotwise', arguments: {0: item.title})}">{f:translate(key: 'be.delete', extensionName: 'slotwise')}</button>
                         </form>
                     </li>
                 </f:for>
             </ul>
         </f:then>
-        <f:else><p>Keine Einträge.</p></f:else>
+        <f:else><p>{f:translate(key: 'be.absences.none', extensionName: 'slotwise')}</p></f:else>
     </f:if>
 </div>
 <f:asset.module identifier="@andrelindner/slotwise/calendar.js" />

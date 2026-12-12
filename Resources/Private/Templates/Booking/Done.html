@@ -4,16 +4,16 @@
   <div class="tx-slotwise__result" role="status">
     <f:if condition="{instant}">
       <f:then>
-        <h2 class="tx-slotwise__result-title">Ihr Termin ist gebucht.</h2>
-        <p>Die Bestätigung mit Kalendereintrag ist unterwegs an <strong>{booking.email}</strong>.</p>
+        <h2 class="tx-slotwise__result-title">{f:translate(key: 'fe.done.instantTitle', extensionName: 'slotwise')}</h2>
+        <p>{f:translate(key: 'fe.done.instantText', extensionName: 'slotwise')} <strong>{booking.email}</strong>.</p>
       </f:then>
       <f:else>
-        <h2 class="tx-slotwise__result-title">Danke, Ihre Anfrage ist eingegangen.</h2>
-        <p>Wir halten die Zeit für Sie frei und bestätigen so schnell wie möglich per E-Mail<f:if condition="{booking.email}"> an <strong>{booking.email}</strong></f:if>.</p>
+        <h2 class="tx-slotwise__result-title">{f:translate(key: 'fe.done.requestTitle', extensionName: 'slotwise')}</h2>
+        <p>{f:translate(key: 'fe.done.requestText', extensionName: 'slotwise')}<f:if condition="{booking.email}"> {f:translate(key: 'fe.done.requestTo', extensionName: 'slotwise')} <strong>{booking.email}</strong></f:if>.</p>
       </f:else>
     </f:if>
     <f:if condition="{booking}"><f:render partial="Summary" arguments="{booking: booking, config: config}" /></f:if>
-    <p class="tx-slotwise__small">Keine Mail bekommen? Bitte auch im Spam-Ordner nachsehen.<f:render partial="Phone" arguments="{config: config}" /></p>
+    <p class="tx-slotwise__small">{f:translate(key: 'fe.done.noMail', extensionName: 'slotwise')}<f:render partial="Phone" arguments="{config: config}" /></p>
   </div>
 </f:section>
 </html>

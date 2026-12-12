@@ -59,7 +59,7 @@ final class Config
     public static function setOverride(Site $site, string $key, ?int $value): void
     {
         if (!isset(self::OVERRIDABLE[$key])) {
-            throw new \InvalidArgumentException('Nicht überschreibbar: ' . $key, 1765440000);
+            throw new \InvalidArgumentException('Not overridable: ' . $key, 1765440000);
         }
         $overrides = self::overrides($site);
         if ($value === null) {
@@ -87,7 +87,7 @@ final class Config
     public function horizonDays(): int { return max(1, (int)($this->values['horizonDays'] ?? 60)); }
     public function cancelHours(): int { return max(0, (int)($this->values['cancelHours'] ?? 24)); }
     public function chooseResource(): bool { return (bool)($this->values['chooseResource'] ?? false); }
-    public function resourceLabel(): string { return (string)($this->values['resourceLabel'] ?: 'Mitarbeiter/in'); }
+    public function resourceLabel(): string { return (string)($this->values['resourceLabel'] ?: L10n::t('resourceLabel.default')); }
     public function phoneRequired(): bool { return (bool)($this->values['phoneRequired'] ?? true); }
     public function bookingPage(): int { return (int)($this->values['bookingPage'] ?? 0); }
     public function privacyPage(): int { return (int)($this->values['privacyPage'] ?? 0); }

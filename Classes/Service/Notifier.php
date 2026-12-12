@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AndreLindner\Slotwise\Service;
 
+use AndreLindner\Slotwise\Domain\L10n;
 use AndreLindner\Slotwise\Domain\Config;
 use AndreLindner\Slotwise\Domain\Format;
 use AndreLindner\Slotwise\Domain\MailTexts;
@@ -18,7 +19,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Fluid\View\TemplatePaths;
 
 /**
- * E-Mails an Kunden und Betrieb.
+ * E-mails to customers and the business, rendered in the default language of the site.
  */
 final class Notifier
 {
@@ -29,61 +30,69 @@ final class Notifier
         private readonly MailTexts $mailTexts,
     ) {}
 
-    /** Neue Buchung oder Anfrage */
+    /** New booking or request */
     public function created(Config $config, array $booking): void
     {
         $instant = (int)$booking['status'] === Status::CONFIRMED;
-        $this->toCustomer($config, $booking, $instant ? 'confirmed' : 'requested',
-            $instant ? 'Ihr Termin ist gebucht' : 'Ihre Terminanfrage ist eingegangen');
-        $this->toBusiness($config, $booking, $instant ? 'new' : 'request',
-            ($instant ? 'Neue Buchung: ' : 'Neue Terminanfrage: '));
+        $this->toCustomer($config, $booking, $instant ? 'confirmed' : 'requested');
+        $this->toBusiness($config, $booking, $instant ? 'new' : 'request');
     }
 
-    /** Bestätigt oder abgesagt durch den Betrieb */
+    /** Confirmed or declined by the business */
     public function statusChanged(Config $config, array $booking): void
     {
         match ((int)$booking['status']) {
-            Status::CONFIRMED => $this->toCustomer($config, $booking, 'confirmed', 'Ihr Termin ist bestätigt'),
-            Status::DECLINED => $this->toCustomer($config, $booking, 'declined', 'Ihr Termin kann leider nicht stattfinden'),
+            Status::CONFIRMED => $this->toCustomer($config, $booking, 'confirmed'),
+            Status::DECLINED => $this->toCustomer($config, $booking, 'declined'),
             default => null,
         };
     }
 
-    /** Zeit oder Ressource im Backend geändert */
+    /** Time or resource changed in the backend */
     public function moved(Config $config, array $booking): void
     {
-        $this->toCustomer($config, $booking, 'moved', 'Ihr Termin wurde geändert');
+        $this->toCustomer($config, $booking, 'moved');
     }
 
     public function cancelledByCustomer(Config $config, array $booking): void
     {
-        $this->toCustomer($config, $booking, 'cancelled', 'Ihr Termin ist storniert');
-        $this->toBusiness($config, $booking, 'cancelled', 'Storniert: ');
+        $this->toCustomer($config, $booking, 'cancelled');
+        $this->toBusiness($config, $booking, 'cancelled');
     }
 
-    private function toCustomer(Config $config, array $booking, string $kind, string $subject): void
+    private function toCustomer(Config $config, array $booking, string $kind): void
     {
         if (!filter_var($booking['email'], FILTER_VALIDATE_EMAIL)) {
             return;
         }
+        L10n::forSite($config->site, fn() => $this->sendToCustomer($config, $booking, $kind));
+    }
+
+    private function sendToCustomer(Config $config, array $booking, string $kind): void
+    {
         $ics = in_array($kind, ['confirmed', 'requested', 'moved'], true) ? $this->ics($config, $booking, $kind === 'requested' || ($kind === 'moved' && (int)$booking['status'] === Status::REQUESTED)) : null;
         $texts = $this->texts($config, $booking, $kind);
         $this->send($config, 'Customer', [$booking['email']], $texts['subject'], $kind, $booking, $config->notifyEmails()[0] ?? null, $ics, $texts);
     }
 
     /**
-     * HTML einer Kunden-Mail mit Beispieldaten, für die Vorschau im Backend.
+     * HTML of a customer e-mail with sample data, for the preview in the backend.
      * @return array{subject: string, html: string}
      */
     public function preview(Config $config, string $kind): array
+    {
+        return L10n::forSite($config->site, fn() => $this->renderPreview($config, $kind));
+    }
+
+    private function renderPreview(Config $config, string $kind): array
     {
         $tz = $config->timezone();
         $start = (new \DateTimeImmutable('tomorrow 14:00', $tz))->getTimestamp();
         $booking = [
             'uid' => 0, 'pid' => $config->storagePid(), 'page' => 0, 'start' => $start, 'end' => $start + 3600, 'buffer' => 0,
             'status' => $kind === 'requested' ? Status::REQUESTED : Status::CONFIRMED, 'service' => 0, 'variant' => 0,
-            'resource' => 0, 'service_title' => 'Rückenmassage, 60 Min.', 'name' => 'Maria Muster',
-            'email' => 'maria@example.org', 'phone' => '0170 1234567', 'note' => '', 'token' => 'vorschau', 'admin_token' => 'vorschau',
+            'resource' => 0, 'service_title' => L10n::t('mail.sample.service'), 'name' => L10n::t('mail.sample.name'),
+            'email' => 'jane@example.org', 'phone' => '0170 1234567', 'note' => '', 'token' => 'preview', 'admin_token' => 'preview',
         ];
         $texts = $this->texts($config, $booking, $kind);
         $email = $this->build($config, 'Customer', $kind, $booking, $texts)->subject($texts['subject']);
@@ -95,14 +104,14 @@ final class Notifier
         $when = Format::booking($booking, $config->timezone());
         return $this->mailTexts->render($config->storagePid(), $kind, [
             'name' => (string)$booking['name'],
-            'behandlung' => (string)$booking['service_title'],
-            'datum' => (string)$when['date'],
-            'uhrzeit' => (string)$when['start'] . ' Uhr',
-            'firma' => (string)($config->site->getConfiguration()['websiteTitle'] ?? ''),
+            'service' => (string)$booking['service_title'],
+            'date' => (string)$when['date'],
+            'time' => Format::clock((string)$when['start']),
+            'company' => (string)($config->site->getConfiguration()['websiteTitle'] ?? ''),
         ], $config->site);
     }
 
-    private function toBusiness(Config $config, array $booking, string $kind, string $prefix): void
+    private function toBusiness(Config $config, array $booking, string $kind): void
     {
         $to = $config->notifyEmails();
         $resource = $this->store->row('tx_slotwise_resource', (int)$booking['resource']);
@@ -113,16 +122,19 @@ final class Notifier
         if ($to === []) {
             return;
         }
-        $when = Format::booking($booking, $config->timezone());
-        $replyTo = filter_var($booking['email'], FILTER_VALIDATE_EMAIL) ? $booking['email'] : null;
-        $this->send($config, 'Business', $to, $prefix . $when['date'] . ', ' . $when['start'] . ' Uhr – ' . $booking['name'], $kind, $booking, $replyTo, null);
+        L10n::forSite($config->site, function () use ($config, $booking, $kind, $to): void {
+            $when = Format::booking($booking, $config->timezone());
+            $replyTo = filter_var($booking['email'], FILTER_VALIDATE_EMAIL) ? $booking['email'] : null;
+            $subject = L10n::t('mail.subject.' . $kind, $when['date'], Format::clock($when['start']), $booking['name']);
+            $this->send($config, 'Business', $to, $subject, $kind, $booking, $replyTo, null);
+        });
     }
 
     private function send(Config $config, string $template, array $to, string $subject, string $kind, array $booking, ?string $replyTo, ?string $ics, array $texts = []): void
     {
         $sender = $config->senderEmail();
         if ($sender === '') {
-            $this->logger->warning('Terminbuchung: keine Absenderadresse (slotwise.senderEmail) eingestellt, E-Mail nicht versendet');
+            $this->logger->warning('Slotwise: no sender address (slotwise.senderEmail) configured, e-mail not sent');
             return;
         }
         $email = $this->build($config, $template, $kind, $booking, $texts)
@@ -134,12 +146,12 @@ final class Notifier
             $email->replyTo($replyTo);
         }
         if ($ics !== null) {
-            $email->attach($ics, 'termin.ics', 'text/calendar; charset=utf-8; method=PUBLISH');
+            $email->attach($ics, L10n::t('mail.ics.filename'), 'text/calendar; charset=utf-8; method=PUBLISH');
         }
         try {
             $this->mailer->send($email);
         } catch (\Throwable $e) {
-            $this->logger->error('Terminbuchung: E-Mail an ' . implode(', ', $to) . ' fehlgeschlagen: ' . $e->getMessage());
+            $this->logger->error('Slotwise: e-mail to ' . implode(', ', $to) . ' failed: ' . $e->getMessage());
         }
     }
 
@@ -161,6 +173,7 @@ final class Notifier
                 'siteTitle' => $config->site->getConfiguration()['websiteTitle'] ?? '',
                 'texts' => $texts,
                 'subject' => $texts['subject'] ?? '',
+                'lang' => L10n::languageKey($config->site),
             ]);
     }
 
@@ -179,8 +192,8 @@ final class Notifier
     }
 
     /**
-     * Seite mit dem Plugin für Buchungen ohne eigene Seite (im Backend eingetragen):
-     * Einstellung slotwise.bookingPage, sonst die erste Plugin-Seite dieser Site, zuletzt der Ordner.
+     * Page with the plugin for bookings without their own page (added in the backend):
+     * setting slotwise.bookingPage, otherwise the first plugin page of this site, finally the folder.
      */
     private function bookingPage(Config $config, int $fallback): int
     {
@@ -199,7 +212,7 @@ final class Notifier
         return $fallback;
     }
 
-    /** Absolute Adresse einer Seite, leer wenn nicht eingestellt oder nicht erreichbar */
+    /** Absolute URL of a page, empty if not set or not reachable */
     private function pageUri(Config $config, int $page): string
     {
         if ($page <= 0) {
@@ -220,14 +233,14 @@ final class Notifier
         $lines = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//Slotwise//TYPO3//DE',
+            'PRODID:-//Slotwise//TYPO3//EN',
             'METHOD:PUBLISH',
             'BEGIN:VEVENT',
             'UID:' . $booking['token'] . '@' . $config->site->getBase()->getHost(),
             'DTSTAMP:' . $utc(time()),
             'DTSTART:' . $utc((int)$booking['start']),
             'DTEND:' . $utc((int)$booking['end']),
-            'SUMMARY:' . $esc(($tentative ? 'Angefragt – ' : '') . $title),
+            'SUMMARY:' . $esc($tentative ? L10n::t('mail.ics.tentative', $title) : $title),
             'LOCATION:' . $esc($config->location()),
             'STATUS:' . ($tentative ? 'TENTATIVE' : 'CONFIRMED'),
             'END:VEVENT',

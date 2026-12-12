@@ -3,30 +3,30 @@
 <f:section name="Content">
 <f:render partial="Backend/Tabs" arguments="{tabs: tabs}" />
 <div class="tk tk-manage">
-    <h1>E-Mails an Kunden</h1>
-    <p class="tk-intro">Betreff, Anrede und Gruß jeder E-Mail lassen sich hier anpassen. Termindaten, der Link zum Absagen, die Telefonnummer sowie Impressum und Datenschutz fügt das System automatisch ein.</p>
-    <p class="tk-intro">Platzhalter: <code>{placeholders}</code></p>
+    <h1>{f:translate(key: 'be.mails.title', extensionName: 'slotwise')}</h1>
+    <p class="tk-intro">{f:translate(key: 'be.mails.intro', extensionName: 'slotwise')}</p>
+    <p class="tk-intro">{f:translate(key: 'be.mails.placeholders', extensionName: 'slotwise')} <code>{placeholders}</code></p>
     <f:if condition="{missingPages}">
-        <div class="alert alert-warning">Für {missingPages} ist keine Seite eingestellt, der Link fehlt deshalb in den E-Mails. Einstellen unter <em>Site Management → Settings → Online-Terminbuchung → Ablauf</em>.</div>
+        <div class="alert alert-warning"><f:format.raw>{f:translate(key: 'be.mails.missingPages', extensionName: 'slotwise', arguments: {0: missingPages})}</f:format.raw></div>
     </f:if>
     <ul class="tk-cards">
         <f:for each="{items}" as="item">
             <li class="tk-card">
                 <a href="{item.previewUrl}" class="tk-card-main">
                     <strong class="tk-card-title">{item.title}</strong>
-                    <f:if condition="{item.custom}"><f:then><span class="tk-pill tk-pill-custom">angepasst</span></f:then><f:else><span class="tk-pill">Standardtext</span></f:else></f:if>
-                    <span class="tk-card-meta">Betreff: {item.subject}</span>
+                    <f:if condition="{item.custom}"><f:then><span class="tk-pill tk-pill-custom">{f:translate(key: 'be.mails.custom', extensionName: 'slotwise')}</span></f:then><f:else><span class="tk-pill">{f:translate(key: 'be.mails.default', extensionName: 'slotwise')}</span></f:else></f:if>
+                    <span class="tk-card-meta">{f:translate(key: 'be.mails.subjectValue', extensionName: 'slotwise', arguments: {0: item.subject})}</span>
                 </a>
                 <div class="tk-card-order">
-                    <a href="{item.previewUrl}" class="btn btn-sm btn-default">Vorschau</a>
+                    <a href="{item.previewUrl}" class="btn btn-sm btn-default">{f:translate(key: 'be.mails.preview', extensionName: 'slotwise')}</a>
                     <form method="post" action="{editUrl}">
                         <input type="hidden" name="kind" value="{item.kind}">
-                        <button class="btn btn-sm btn-primary">Bearbeiten</button>
+                        <button class="btn btn-sm btn-primary">{f:translate(key: 'be.edit', extensionName: 'slotwise')}</button>
                     </form>
                     <f:if condition="{item.custom}">
                         <form method="post" action="{resetUrl}">
                             <input type="hidden" name="kind" value="{item.kind}">
-                            <button class="btn btn-sm btn-default" data-tk-confirm="Eigenen Text für „{item.title}“ verwerfen und den Standardtext verwenden?">Standard</button>
+                            <button class="btn btn-sm btn-default" data-tk-confirm="{f:translate(key: 'be.mails.resetConfirm', extensionName: 'slotwise', arguments: {0: item.title})}">{f:translate(key: 'be.mails.reset', extensionName: 'slotwise')}</button>
                         </form>
                     </f:if>
                 </div>

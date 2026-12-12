@@ -2,7 +2,7 @@
 
 return [
     'ctrl' => [
-        'title' => 'Ressource (Person, Raum, Liege …)',
+        'title' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_resource',
         'label' => 'title',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
@@ -14,18 +14,18 @@ return [
     ],
     'columns' => [
         'title' => [
-            'label' => 'Name',
-            'description' => 'Wird Kunden nur angezeigt, wenn die Auswahl in den Einstellungen eingeschaltet ist.',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_resource.title',
+            'description' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_resource.title.description',
             'config' => ['type' => 'input', 'size' => 30, 'max' => 255, 'required' => true],
         ],
         'email' => [
-            'label' => 'E-Mail für Benachrichtigungen (optional)',
-            'description' => 'Bekommt zusätzlich eine Mail bei neuen Buchungen dieser Ressource.',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_resource.email',
+            'description' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_resource.email.description',
             'config' => ['type' => 'email', 'size' => 30],
         ],
         'hours' => [
-            'label' => 'Buchbare Zeiten pro Wochentag',
-            'description' => 'Mehrere Zeilen pro Tag sind möglich, z. B. für eine Mittagspause.',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_resource.hours',
+            'description' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_resource.hours.description',
             'config' => [
                 'type' => 'inline',
                 'foreign_table' => 'tx_slotwise_hours',

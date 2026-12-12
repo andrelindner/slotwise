@@ -2,7 +2,7 @@
 
 return [
     'ctrl' => [
-        'title' => 'Buchbare Zeit',
+        'title' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_hours',
         'label' => 'weekday',
         'label_alt' => 'start_time,end_time',
         'label_alt_force' => true,
@@ -16,27 +16,27 @@ return [
     'columns' => [
         'resource' => ['config' => ['type' => 'passthrough']],
         'weekday' => [
-            'label' => 'Wochentag',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_hours.weekday',
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
                 'items' => [
-                    ['label' => 'Montag', 'value' => 1],
-                    ['label' => 'Dienstag', 'value' => 2],
-                    ['label' => 'Mittwoch', 'value' => 3],
-                    ['label' => 'Donnerstag', 'value' => 4],
-                    ['label' => 'Freitag', 'value' => 5],
-                    ['label' => 'Samstag', 'value' => 6],
-                    ['label' => 'Sonntag', 'value' => 7],
+                    ['label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_hours.weekday.1', 'value' => 1],
+                    ['label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_hours.weekday.2', 'value' => 2],
+                    ['label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_hours.weekday.3', 'value' => 3],
+                    ['label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_hours.weekday.4', 'value' => 4],
+                    ['label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_hours.weekday.5', 'value' => 5],
+                    ['label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_hours.weekday.6', 'value' => 6],
+                    ['label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_hours.weekday.7', 'value' => 7],
                 ],
             ],
         ],
         'start_time' => [
-            'label' => 'von',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_hours.start_time',
             'config' => ['type' => 'datetime', 'format' => 'time', 'dbType' => 'time', 'required' => true],
         ],
         'end_time' => [
-            'label' => 'bis',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_hours.end_time',
             'config' => ['type' => 'datetime', 'format' => 'time', 'dbType' => 'time', 'required' => true],
         ],
     ],

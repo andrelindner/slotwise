@@ -5,11 +5,10 @@
 <div class="tk tk-manage">
     <div class="tk-manage-head">
         <div>
-            <h1>Team &amp; Räume</h1>
-            <p class="tk-intro">Jeder Eintrag kann zur selben Zeit einen Termin übernehmen, zum Beispiel eine Therapeutin oder ein Behandlungsraum.
-                Die Arbeitszeiten bestimmen, wann online gebucht werden kann.</p>
+            <h1>{f:translate(key: 'be.team.title', extensionName: 'slotwise')}</h1>
+            <p class="tk-intro">{f:translate(key: 'be.team.intro', extensionName: 'slotwise')}</p>
         </div>
-        <a href="{newUrl}" class="btn btn-primary">Neuer Eintrag</a>
+        <a href="{newUrl}" class="btn btn-primary">{f:translate(key: 'be.team.newEntry', extensionName: 'slotwise')}</a>
     </div>
     <f:if condition="{resources}">
         <f:then>
@@ -18,20 +17,20 @@
                     <li class="tk-card{f:if(condition: resource.active, else: ' is-inactive')}">
                         <a href="{resource.editUrl}" class="tk-card-main">
                             <strong class="tk-card-title">{resource.title}</strong>
-                            <f:if condition="{resource.active}"><f:else><span class="tk-pill">nicht buchbar</span></f:else></f:if>
+                            <f:if condition="{resource.active}"><f:else><span class="tk-pill">{f:translate(key: 'be.team.inactive', extensionName: 'slotwise')}</span></f:else></f:if>
                             <span class="tk-card-meta">{resource.hours}</span>
-                            <f:if condition="{resource.email}"><span class="tk-card-meta">Benachrichtigung an {resource.email}</span></f:if>
+                            <f:if condition="{resource.email}"><span class="tk-card-meta">{f:translate(key: 'be.team.notifyTo', extensionName: 'slotwise', arguments: {0: resource.email})}</span></f:if>
                         </a>
                         <form method="post" action="{moveUrl}" class="tk-card-order">
                             <input type="hidden" name="uid" value="{resource.uid}">
-                            <button class="btn btn-sm btn-default" name="direction" value="-1" title="Nach oben" aria-label="{resource.title} nach oben"{f:if(condition: it.isFirst, then: ' disabled')}>↑</button>
-                            <button class="btn btn-sm btn-default" name="direction" value="1" title="Nach unten" aria-label="{resource.title} nach unten"{f:if(condition: it.isLast, then: ' disabled')}>↓</button>
+                            <button class="btn btn-sm btn-default" name="direction" value="-1" title="{f:translate(key: 'be.moveUp', extensionName: 'slotwise')}" aria-label="{f:translate(key: 'be.moveUpLabel', extensionName: 'slotwise', arguments: {0: resource.title})}"{f:if(condition: it.isFirst, then: ' disabled')}>↑</button>
+                            <button class="btn btn-sm btn-default" name="direction" value="1" title="{f:translate(key: 'be.moveDown', extensionName: 'slotwise')}" aria-label="{f:translate(key: 'be.moveDownLabel', extensionName: 'slotwise', arguments: {0: resource.title})}"{f:if(condition: it.isLast, then: ' disabled')}>↓</button>
                         </form>
                     </li>
                 </f:for>
             </ul>
         </f:then>
-        <f:else><p>Noch niemand eingetragen.</p></f:else>
+        <f:else><p>{f:translate(key: 'be.team.none', extensionName: 'slotwise')}</p></f:else>
     </f:if>
 </div>
 </f:section>

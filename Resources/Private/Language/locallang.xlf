@@ -1,0 +1,1112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" datatype="plaintext" original="EXT:slotwise/Resources/Private/Language/locallang.xlf" date="2026-12-12T12:00:00Z" product-name="slotwise">
+    <header/>
+    <body>
+      <trans-unit id="fe.callUs">
+        <source>Please call us.</source>
+      </trans-unit>
+      <trans-unit id="fe.cancel.doneText">
+        <source>You will receive a confirmation by e-mail.</source>
+      </trans-unit>
+      <trans-unit id="fe.cancel.doneTitle">
+        <source>Your appointment has been cancelled.</source>
+      </trans-unit>
+      <trans-unit id="fe.cancel.submit">
+        <source>Cancel appointment now</source>
+      </trans-unit>
+      <trans-unit id="fe.cancel.title">
+        <source>Cancel appointment</source>
+      </trans-unit>
+      <trans-unit id="fe.cancel.tooLate">
+        <source>This appointment can no longer be cancelled online.</source>
+      </trans-unit>
+      <trans-unit id="fe.change">
+        <source>change</source>
+      </trans-unit>
+      <trans-unit id="fe.done.instantText">
+        <source>The confirmation with a calendar entry is on its way to</source>
+      </trans-unit>
+      <trans-unit id="fe.done.instantTitle">
+        <source>Your appointment is booked.</source>
+      </trans-unit>
+      <trans-unit id="fe.done.noMail">
+        <source>No e-mail received? Please also check your spam folder.</source>
+      </trans-unit>
+      <trans-unit id="fe.done.requestText">
+        <source>We are holding the time for you and will confirm by e-mail as soon as possible</source>
+      </trans-unit>
+      <trans-unit id="fe.done.requestTitle">
+        <source>Thank you, we have received your request.</source>
+      </trans-unit>
+      <trans-unit id="fe.done.requestTo">
+        <source>to</source>
+      </trans-unit>
+      <trans-unit id="fe.error.email">
+        <source>Please enter a valid e-mail address.</source>
+      </trans-unit>
+      <trans-unit id="fe.error.name">
+        <source>Please enter your name.</source>
+      </trans-unit>
+      <trans-unit id="fe.error.phone">
+        <source>Please enter a phone number where we can reach you.</source>
+      </trans-unit>
+      <trans-unit id="fe.error.privacy">
+        <source>Please agree to the processing of your details.</source>
+      </trans-unit>
+      <trans-unit id="fe.error.slotTaken">
+        <source>Sorry, this time has just been taken. Please choose another one.</source>
+      </trans-unit>
+      <trans-unit id="fe.form.cancelHint">
+        <source>You can cancel online up to %s hours before.</source>
+      </trans-unit>
+      <trans-unit id="fe.form.email">
+        <source>E-mail</source>
+      </trans-unit>
+      <trans-unit id="fe.form.hintInstant">
+        <source>You will receive a confirmation by e-mail right away.</source>
+      </trans-unit>
+      <trans-unit id="fe.form.hintRequest">
+        <source>We will confirm your request by e-mail as soon as possible.</source>
+      </trans-unit>
+      <trans-unit id="fe.form.name">
+        <source>Name</source>
+      </trans-unit>
+      <trans-unit id="fe.form.note">
+        <source>Message (optional)</source>
+      </trans-unit>
+      <trans-unit id="fe.form.notePlaceholder">
+        <source>e.g. complaints, wishes, preferred pressure</source>
+      </trans-unit>
+      <trans-unit id="fe.form.otherTime">
+        <source>Choose another time</source>
+      </trans-unit>
+      <trans-unit id="fe.form.phone">
+        <source>Phone</source>
+      </trans-unit>
+      <trans-unit id="fe.form.privacy">
+        <source>I agree that my details will be stored and processed to arrange the appointment.</source>
+      </trans-unit>
+      <trans-unit id="fe.form.privacyLink">
+        <source>privacy policy</source>
+      </trans-unit>
+      <trans-unit id="fe.form.privacyMore">
+        <source>More in the</source>
+      </trans-unit>
+      <trans-unit id="fe.form.submitInstant">
+        <source>Book appointment</source>
+      </trans-unit>
+      <trans-unit id="fe.form.submitRequest">
+        <source>Request appointment</source>
+      </trans-unit>
+      <trans-unit id="fe.invalidLink">
+        <source>This link is invalid.</source>
+      </trans-unit>
+      <trans-unit id="fe.list.durationFor">
+        <source>Duration for %s</source>
+      </trans-unit>
+      <trans-unit id="fe.list.lead">
+        <source>Choose a treatment, then the duration.</source>
+      </trans-unit>
+      <trans-unit id="fe.list.unavailable">
+        <source>Online booking is currently not available.</source>
+      </trans-unit>
+      <trans-unit id="fe.manage.confirm">
+        <source>Confirm</source>
+      </trans-unit>
+      <trans-unit id="fe.manage.confirmed">
+        <source>The appointment is confirmed. The customer has received an e-mail.</source>
+      </trans-unit>
+      <trans-unit id="fe.manage.decline">
+        <source>Decline</source>
+      </trans-unit>
+      <trans-unit id="fe.manage.declined">
+        <source>The appointment is declined. The customer has received an e-mail.</source>
+      </trans-unit>
+      <trans-unit id="fe.manage.email">
+        <source>E-mail</source>
+      </trans-unit>
+      <trans-unit id="fe.manage.name">
+        <source>Name</source>
+      </trans-unit>
+      <trans-unit id="fe.manage.note">
+        <source>Message</source>
+      </trans-unit>
+      <trans-unit id="fe.manage.phone">
+        <source>Phone</source>
+      </trans-unit>
+      <trans-unit id="fe.manage.title">
+        <source>Appointment request</source>
+      </trans-unit>
+      <trans-unit id="fe.newWindow">
+        <source>(opens in a new window)</source>
+      </trans-unit>
+      <trans-unit id="fe.phone">
+        <source>Phone:</source>
+      </trans-unit>
+      <trans-unit id="fe.priceFrom">
+        <source>from %s</source>
+      </trans-unit>
+      <trans-unit id="fe.slots.any">
+        <source>any</source>
+      </trans-unit>
+      <trans-unit id="fe.slots.dayFree">
+        <source>%1$s, %2$s free times</source>
+      </trans-unit>
+      <trans-unit id="fe.slots.dayFull">
+        <source>%s, fully booked</source>
+      </trans-unit>
+      <trans-unit id="fe.slots.nextWeek">
+        <source>Next week</source>
+      </trans-unit>
+      <trans-unit id="fe.slots.none">
+        <source>Unfortunately there is nothing free online this week. Please go to the next week</source>
+      </trans-unit>
+      <trans-unit id="fe.slots.orCall">
+        <source>or call us.</source>
+      </trans-unit>
+      <trans-unit id="fe.slots.prevWeek">
+        <source>Previous week</source>
+      </trans-unit>
+      <trans-unit id="fe.spam.nameOnly">
+        <source>Please enter only your name.</source>
+      </trans-unit>
+      <trans-unit id="fe.spam.noLinks">
+        <source>Please do not include links in the message.</source>
+      </trans-unit>
+      <trans-unit id="fe.spam.openLimit">
+        <source>There are already several open appointments for this e-mail address. Please call us for further appointments.</source>
+      </trans-unit>
+      <trans-unit id="fe.spam.rateLimit">
+        <source>We have already received several requests from you in a short time. Please call us and we will find an appointment together.</source>
+      </trans-unit>
+      <trans-unit id="fe.spam.tooFast">
+        <source>Please check your details briefly and then submit the form again.</source>
+      </trans-unit>
+      <trans-unit id="fe.spam.tooOld">
+        <source>The form was open for too long. Please check your details and submit it again.</source>
+      </trans-unit>
+      <trans-unit id="fe.step.details">
+        <source>Details</source>
+      </trans-unit>
+      <trans-unit id="fe.step.service">
+        <source>Treatment</source>
+      </trans-unit>
+      <trans-unit id="fe.step.serviceChange">
+        <source>Change treatment or duration</source>
+      </trans-unit>
+      <trans-unit id="fe.step.slot">
+        <source>Time</source>
+      </trans-unit>
+      <trans-unit id="fe.step.slotChange">
+        <source>Change day or time</source>
+      </trans-unit>
+      <trans-unit id="fe.steps.label">
+        <source>Booking steps</source>
+      </trans-unit>
+      <trans-unit id="fe.summary.date">
+        <source>Date</source>
+      </trans-unit>
+      <trans-unit id="fe.summary.service">
+        <source>Treatment</source>
+      </trans-unit>
+      <trans-unit id="fe.summary.status">
+        <source>Status</source>
+      </trans-unit>
+      <trans-unit id="fe.summary.time">
+        <source>Time</source>
+      </trans-unit>
+      <trans-unit id="mail.business.backendHint">
+        <source>Alternatively, change the status in the TYPO3 backend in the “Appointments” module.</source>
+      </trans-unit>
+      <trans-unit id="mail.business.cancelled">
+        <source>The customer has cancelled.</source>
+      </trans-unit>
+      <trans-unit id="mail.business.cancelledText">
+        <source>The time is available online again.</source>
+      </trans-unit>
+      <trans-unit id="mail.business.confirmOrDecline">
+        <source>Confirm or decline</source>
+      </trans-unit>
+      <trans-unit id="mail.business.new">
+        <source>New booking.</source>
+      </trans-unit>
+      <trans-unit id="mail.business.newText">
+        <source>The appointment is already confirmed.</source>
+      </trans-unit>
+      <trans-unit id="mail.business.request">
+        <source>New appointment request.</source>
+      </trans-unit>
+      <trans-unit id="mail.business.requestText">
+        <source>Please confirm or decline – the customer then automatically receives an e-mail.</source>
+      </trans-unit>
+      <trans-unit id="mail.customer.attachment">
+        <source>You will find the calendar entry attached.</source>
+      </trans-unit>
+      <trans-unit id="mail.customer.cancelUntil">
+        <source>You can cancel online up to %s hours before:</source>
+      </trans-unit>
+      <trans-unit id="mail.customer.cancelUntilShort">
+        <source>(up to %s hours before)</source>
+      </trans-unit>
+      <trans-unit id="mail.customer.questions">
+        <source>Questions? Call us:</source>
+      </trans-unit>
+      <trans-unit id="mail.date">
+        <source>Date</source>
+      </trans-unit>
+      <trans-unit id="mail.default.cancelled.intro">
+        <source>&lt;p&gt;Hello {name},&lt;/p&gt;&lt;p&gt;your appointment has been cancelled as requested.&lt;/p&gt;</source>
+      </trans-unit>
+      <trans-unit id="mail.default.cancelled.subject">
+        <source>Your appointment has been cancelled – {company}</source>
+      </trans-unit>
+      <trans-unit id="mail.default.confirmed.intro">
+        <source>&lt;p&gt;Hello {name},&lt;/p&gt;&lt;p&gt;your appointment is confirmed. We look forward to seeing you!&lt;/p&gt;</source>
+      </trans-unit>
+      <trans-unit id="mail.default.confirmed.subject">
+        <source>Your appointment is confirmed – {company}</source>
+      </trans-unit>
+      <trans-unit id="mail.default.declined.intro">
+        <source>&lt;p&gt;Hello {name},&lt;/p&gt;&lt;p&gt;unfortunately we cannot offer the following appointment. Please choose another time online or give us a call.&lt;/p&gt;</source>
+      </trans-unit>
+      <trans-unit id="mail.default.declined.subject">
+        <source>Unfortunately your appointment cannot take place – {company}</source>
+      </trans-unit>
+      <trans-unit id="mail.default.moved.intro">
+        <source>&lt;p&gt;Hello {name},&lt;/p&gt;&lt;p&gt;we have changed your appointment. Here are the new details:&lt;/p&gt;</source>
+      </trans-unit>
+      <trans-unit id="mail.default.moved.subject">
+        <source>Your appointment has been changed – {company}</source>
+      </trans-unit>
+      <trans-unit id="mail.default.outro">
+        <source>&lt;p&gt;Kind regards&lt;br&gt;{company}&lt;/p&gt;</source>
+      </trans-unit>
+      <trans-unit id="mail.default.requested.intro">
+        <source>&lt;p&gt;Hello {name},&lt;/p&gt;&lt;p&gt;thank you for your appointment request. We are holding the time for you and will get back to you with a confirmation.&lt;/p&gt;</source>
+      </trans-unit>
+      <trans-unit id="mail.default.requested.subject">
+        <source>Your appointment request has been received – {company}</source>
+      </trans-unit>
+      <trans-unit id="mail.email">
+        <source>E-mail</source>
+      </trans-unit>
+      <trans-unit id="mail.ics.filename">
+        <source>appointment.ics</source>
+      </trans-unit>
+      <trans-unit id="mail.ics.tentative">
+        <source>Requested – %s</source>
+      </trans-unit>
+      <trans-unit id="mail.imprint">
+        <source>Legal notice</source>
+      </trans-unit>
+      <trans-unit id="mail.kind.cancelled">
+        <source>Cancelled (by customer)</source>
+      </trans-unit>
+      <trans-unit id="mail.kind.confirmed">
+        <source>Appointment confirmed</source>
+      </trans-unit>
+      <trans-unit id="mail.kind.declined">
+        <source>Appointment declined (by us)</source>
+      </trans-unit>
+      <trans-unit id="mail.kind.moved">
+        <source>Appointment changed</source>
+      </trans-unit>
+      <trans-unit id="mail.kind.requested">
+        <source>Request received</source>
+      </trans-unit>
+      <trans-unit id="mail.location">
+        <source>Location</source>
+      </trans-unit>
+      <trans-unit id="mail.name">
+        <source>Name</source>
+      </trans-unit>
+      <trans-unit id="mail.note">
+        <source>Message</source>
+      </trans-unit>
+      <trans-unit id="mail.phone">
+        <source>Phone</source>
+      </trans-unit>
+      <trans-unit id="mail.placeholder.company">
+        <source>company</source>
+      </trans-unit>
+      <trans-unit id="mail.placeholder.date">
+        <source>date</source>
+      </trans-unit>
+      <trans-unit id="mail.placeholder.name">
+        <source>name</source>
+      </trans-unit>
+      <trans-unit id="mail.placeholder.service">
+        <source>service</source>
+      </trans-unit>
+      <trans-unit id="mail.placeholder.time">
+        <source>time</source>
+      </trans-unit>
+      <trans-unit id="mail.privacy">
+        <source>Privacy</source>
+      </trans-unit>
+      <trans-unit id="mail.sample.name">
+        <source>Jane Doe</source>
+      </trans-unit>
+      <trans-unit id="mail.sample.service">
+        <source>Back massage, 60 min</source>
+      </trans-unit>
+      <trans-unit id="mail.service">
+        <source>Treatment</source>
+      </trans-unit>
+      <trans-unit id="mail.subject.cancelled">
+        <source>Cancelled: %1$s, %2$s – %3$s</source>
+      </trans-unit>
+      <trans-unit id="mail.subject.new">
+        <source>New booking: %1$s, %2$s – %3$s</source>
+      </trans-unit>
+      <trans-unit id="mail.subject.request">
+        <source>New appointment request: %1$s, %2$s – %3$s</source>
+      </trans-unit>
+      <trans-unit id="mail.time">
+        <source>Time</source>
+      </trans-unit>
+      <trans-unit id="mail.viewOrCancel">
+        <source>View or cancel appointment</source>
+      </trans-unit>
+      <trans-unit id="be.absences.all">
+        <source>All entries</source>
+      </trans-unit>
+      <trans-unit id="be.absences.deleteConfirm">
+        <source>Delete entry “%1$s” (%2$s)?</source>
+      </trans-unit>
+      <trans-unit id="be.absences.edit">
+        <source>Edit entry</source>
+      </trans-unit>
+      <trans-unit id="be.absences.from">
+        <source>From</source>
+      </trans-unit>
+      <trans-unit id="be.absences.intro">
+        <source>No appointments are offered online on these days. In the calendar the day is hatched.</source>
+      </trans-unit>
+      <trans-unit id="be.absences.new">
+        <source>New entry</source>
+      </trans-unit>
+      <trans-unit id="be.absences.none">
+        <source>No entries.</source>
+      </trans-unit>
+      <trans-unit id="be.absences.occasion">
+        <source>Occasion</source>
+      </trans-unit>
+      <trans-unit id="be.absences.occasionPlaceholder">
+        <source>Holiday</source>
+      </trans-unit>
+      <trans-unit id="be.absences.onlyUpcoming">
+        <source>Show upcoming only</source>
+      </trans-unit>
+      <trans-unit id="be.absences.showPast">
+        <source>Show past entries too</source>
+      </trans-unit>
+      <trans-unit id="be.absences.title">
+        <source>Holidays &amp; closures</source>
+      </trans-unit>
+      <trans-unit id="be.absences.to">
+        <source>To (inclusive)</source>
+      </trans-unit>
+      <trans-unit id="be.absences.toHint">
+        <source>(empty = 1 day)</source>
+      </trans-unit>
+      <trans-unit id="be.absences.upcoming">
+        <source>Upcoming</source>
+      </trans-unit>
+      <trans-unit id="be.absences.who">
+        <source>Who</source>
+      </trans-unit>
+      <trans-unit id="be.absences.wholeBusiness">
+        <source>Whole business closed</source>
+      </trans-unit>
+      <trans-unit id="be.absences.wholeBusinessShort">
+        <source>whole business</source>
+      </trans-unit>
+      <trans-unit id="be.add">
+        <source>Add</source>
+      </trans-unit>
+      <trans-unit id="be.and">
+        <source> and </source>
+      </trans-unit>
+      <trans-unit id="be.back">
+        <source>Back</source>
+      </trans-unit>
+      <trans-unit id="be.cal.add">
+        <source>Add appointment</source>
+      </trans-unit>
+      <trans-unit id="be.cal.addedBackend">
+        <source>Added in the backend</source>
+      </trans-unit>
+      <trans-unit id="be.cal.addedBackendShort">
+        <source>added in the backend</source>
+      </trans-unit>
+      <trans-unit id="be.cal.all">
+        <source>All</source>
+      </trans-unit>
+      <trans-unit id="be.cal.allFields">
+        <source>All fields</source>
+      </trans-unit>
+      <trans-unit id="be.cal.allowOutside">
+        <source>Add anyway (outside working hours or on a closing day)</source>
+      </trans-unit>
+      <trans-unit id="be.cal.at">
+        <source>%s</source>
+      </trans-unit>
+      <trans-unit id="be.cal.bookingOf">
+        <source>Appointment of %s</source>
+      </trans-unit>
+      <trans-unit id="be.cal.change">
+        <source>Change</source>
+      </trans-unit>
+      <trans-unit id="be.cal.choose">
+        <source>Please choose</source>
+      </trans-unit>
+      <trans-unit id="be.cal.closed">
+        <source>closed</source>
+      </trans-unit>
+      <trans-unit id="be.cal.closure">
+        <source>Holiday / closing day</source>
+      </trans-unit>
+      <trans-unit id="be.cal.confirm">
+        <source>Confirm</source>
+      </trans-unit>
+      <trans-unit id="be.cal.createdAt">
+        <source>%1$s, %2$s</source>
+      </trans-unit>
+      <trans-unit id="be.cal.createdOn">
+        <source>on %s</source>
+      </trans-unit>
+      <trans-unit id="be.cal.customerCancelled">
+        <source>Customer cancelled</source>
+      </trans-unit>
+      <trans-unit id="be.cal.customerCancelledConfirm">
+        <source>Mark as “cancelled by the customer”? The time becomes available again.</source>
+      </trans-unit>
+      <trans-unit id="be.cal.date">
+        <source>Date</source>
+      </trans-unit>
+      <trans-unit id="be.cal.day">
+        <source>Day</source>
+      </trans-unit>
+      <trans-unit id="be.cal.decline">
+        <source>Decline (by us)</source>
+      </trans-unit>
+      <trans-unit id="be.cal.declineConfirm">
+        <source>Decline appointment? The time becomes available again.</source>
+      </trans-unit>
+      <trans-unit id="be.cal.edit">
+        <source>Edit appointment</source>
+      </trans-unit>
+      <trans-unit id="be.cal.email">
+        <source>E-mail</source>
+      </trans-unit>
+      <trans-unit id="be.cal.hint">
+        <source>Click on a free spot in the calendar to add an appointment there. Clicking an appointment opens it.</source>
+      </trans-unit>
+      <trans-unit id="be.cal.legend.buffer">
+        <source>Buffer time</source>
+      </trans-unit>
+      <trans-unit id="be.cal.legend.confirmed">
+        <source>confirmed</source>
+      </trans-unit>
+      <trans-unit id="be.cal.legend.declined">
+        <source>declined / cancelled</source>
+      </trans-unit>
+      <trans-unit id="be.cal.legend.open">
+        <source>Working hours</source>
+      </trans-unit>
+      <trans-unit id="be.cal.legend.requested">
+        <source>Request (to be confirmed)</source>
+      </trans-unit>
+      <trans-unit id="be.cal.name">
+        <source>Name</source>
+      </trans-unit>
+      <trans-unit id="be.cal.new">
+        <source>New appointment</source>
+      </trans-unit>
+      <trans-unit id="be.cal.newAt">
+        <source>New appointment at %s</source>
+      </trans-unit>
+      <trans-unit id="be.cal.next">
+        <source>Next</source>
+      </trans-unit>
+      <trans-unit id="be.cal.notConfigured">
+        <source>Online booking not set up</source>
+      </trans-unit>
+      <trans-unit id="be.cal.notConfiguredText">
+        <source>No folder for online booking (slotwise.storagePid) is set in the site settings.</source>
+      </trans-unit>
+      <trans-unit id="be.cal.note">
+        <source>Note</source>
+      </trans-unit>
+      <trans-unit id="be.cal.notifyMove">
+        <source>Inform the customer by e-mail if the time or %s changes</source>
+      </trans-unit>
+      <trans-unit id="be.cal.notifyNew">
+        <source>Send a confirmation e-mail to the customer (if an e-mail address is given)</source>
+      </trans-unit>
+      <trans-unit id="be.cal.notifyStatus">
+        <source>Inform the customer by e-mail (on confirm and decline)</source>
+      </trans-unit>
+      <trans-unit id="be.cal.period">
+        <source>Period</source>
+      </trans-unit>
+      <trans-unit id="be.cal.phone">
+        <source>Phone</source>
+      </trans-unit>
+      <trans-unit id="be.cal.prev">
+        <source>Back</source>
+      </trans-unit>
+      <trans-unit id="be.cal.request">
+        <source>Request</source>
+      </trans-unit>
+      <trans-unit id="be.cal.requestedOnline">
+        <source>Requested online</source>
+      </trans-unit>
+      <trans-unit id="be.cal.requests">
+        <source>Open requests</source>
+      </trans-unit>
+      <trans-unit id="be.cal.restore">
+        <source>Restore (confirmed)</source>
+      </trans-unit>
+      <trans-unit id="be.cal.time">
+        <source>Time</source>
+      </trans-unit>
+      <trans-unit id="be.cal.title">
+        <source>Appointments</source>
+      </trans-unit>
+      <trans-unit id="be.cal.today">
+        <source>Today</source>
+      </trans-unit>
+      <trans-unit id="be.cal.variant">
+        <source>Treatment and duration</source>
+      </trans-unit>
+      <trans-unit id="be.cal.view">
+        <source>View</source>
+      </trans-unit>
+      <trans-unit id="be.cal.week">
+        <source>Week</source>
+      </trans-unit>
+      <trans-unit id="be.cancel">
+        <source>Cancel</source>
+      </trans-unit>
+      <trans-unit id="be.delete">
+        <source>Delete</source>
+      </trans-unit>
+      <trans-unit id="be.deleteConfirm">
+        <source>Delete “%s”?</source>
+      </trans-unit>
+      <trans-unit id="be.deleteLabel">
+        <source>Delete %s</source>
+      </trans-unit>
+      <trans-unit id="be.edit">
+        <source>Edit</source>
+      </trans-unit>
+      <trans-unit id="be.error.closed">
+        <source>A closing day or holiday is entered for this day.</source>
+      </trans-unit>
+      <trans-unit id="be.error.outsideHours">
+        <source>The time is outside working hours.</source>
+      </trans-unit>
+      <trans-unit id="be.error.overlap">
+        <source>The time overlaps with another appointment (including buffer time).</source>
+      </trans-unit>
+      <trans-unit id="be.mails.custom">
+        <source>customised</source>
+      </trans-unit>
+      <trans-unit id="be.mails.default">
+        <source>Default text</source>
+      </trans-unit>
+      <trans-unit id="be.mails.imprint">
+        <source>legal notice</source>
+      </trans-unit>
+      <trans-unit id="be.mails.intro">
+        <source>Subject, greeting and closing of each e-mail can be adjusted here. The appointment details, the cancellation link, the phone number as well as legal notice and privacy links are added automatically.</source>
+      </trans-unit>
+      <trans-unit id="be.mails.missingPages">
+        <source>No page is set for %s, so the link is missing in the e-mails. Set it under &lt;em&gt;Site Management → Settings → Online booking → Process&lt;/em&gt;.</source>
+      </trans-unit>
+      <trans-unit id="be.mails.placeholders">
+        <source>Placeholders:</source>
+      </trans-unit>
+      <trans-unit id="be.mails.preview">
+        <source>Preview</source>
+      </trans-unit>
+      <trans-unit id="be.mails.previewFrame">
+        <source>E-mail preview</source>
+      </trans-unit>
+      <trans-unit id="be.mails.previewTitle">
+        <source>Preview: %s</source>
+      </trans-unit>
+      <trans-unit id="be.mails.privacy">
+        <source>privacy policy</source>
+      </trans-unit>
+      <trans-unit id="be.mails.reset">
+        <source>Default</source>
+      </trans-unit>
+      <trans-unit id="be.mails.resetConfirm">
+        <source>Discard the custom text for “%s” and use the default text?</source>
+      </trans-unit>
+      <trans-unit id="be.mails.sampleData">
+        <source>With sample data.</source>
+      </trans-unit>
+      <trans-unit id="be.mails.subject">
+        <source>Subject:</source>
+      </trans-unit>
+      <trans-unit id="be.mails.subjectValue">
+        <source>Subject: %s</source>
+      </trans-unit>
+      <trans-unit id="be.mails.title">
+        <source>E-mails to customers</source>
+      </trans-unit>
+      <trans-unit id="be.moveDown">
+        <source>Move down</source>
+      </trans-unit>
+      <trans-unit id="be.moveDownLabel">
+        <source>Move %s down</source>
+      </trans-unit>
+      <trans-unit id="be.moveUp">
+        <source>Move up</source>
+      </trans-unit>
+      <trans-unit id="be.moveUpLabel">
+        <source>Move %s up</source>
+      </trans-unit>
+      <trans-unit id="be.msg.absenceAdded">
+        <source>“%s” added. No appointments are offered online during this time.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.absenceConflicts">
+        <source>Attention: there are already %s appointment(s) in this period. Please move or decline them in the calendar.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.bookingAdded">
+        <source>Appointment for %s added.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.bookingNotFound">
+        <source>The appointment was not found.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.bookingSaved">
+        <source>Appointment for %s saved.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.bufferRange">
+        <source>The buffer time must be a number between 0 and 240 (or empty).</source>
+      </trans-unit>
+      <trans-unit id="be.msg.cancelRange">
+        <source>Please enter a whole number from %1$s to %2$s hours.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.cancelReset">
+        <source>Cancellation period taken from the site configuration again: %s hours.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.cancelSaved">
+        <source>Cancellation period saved: %s hours.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.chooseResource">
+        <source>Please choose %s.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.customerConfirmed">
+        <source>The customer has received a confirmation by e-mail.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.customerInformed">
+        <source>The customer has been informed by e-mail.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.dateInvalid">
+        <source>Please enter a valid date (the end must not be before the start).</source>
+      </trans-unit>
+      <trans-unit id="be.msg.dateTimeRequired">
+        <source>Please enter date and time.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.deleted">
+        <source>“%s” deleted.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.durationRange">
+        <source>The duration must be between 5 and 600 minutes.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.durationRequired">
+        <source>Please enter at least one duration.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.emailInvalid">
+        <source>The e-mail address is invalid.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.entryDeleted">
+        <source>Entry deleted.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.hoursInvalid">
+        <source>%s: Please enter start and end, the end must be after the start.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.mailReset">
+        <source>Default text for “%s” restored.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.nameRequired">
+        <source>Please enter a name.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.noAccess">
+        <source>No permission for this section.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.noEditAccess">
+        <source>No permission to change appointments.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.notFound">
+        <source>Not found.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.resourceHasBookings">
+        <source>“%1$s” still has %2$s upcoming appointments. Please move or decline them first, or just set the entry to “not bookable”.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.resourceRequired">
+        <source>Please select at least one entry under “%s”. To switch off the service, untick “active”.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.serviceDeleted">
+        <source>“%s” deleted. Existing appointments are kept.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.serviceName">
+        <source>Please enter a name for the service.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.serviceNotFound">
+        <source>The service was not found.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.serviceRequired">
+        <source>Please choose a treatment.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.slotTaken">
+        <source>The time has meanwhile been taken. Please move the appointment.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.statusChanged">
+        <source>Appointment of %1$s: %2$s.</source>
+      </trans-unit>
+      <trans-unit id="be.msg.unknownMail">
+        <source>Unknown e-mail.</source>
+      </trans-unit>
+      <trans-unit id="be.notSaved">
+        <source>Not saved</source>
+      </trans-unit>
+      <trans-unit id="be.optional">
+        <source>(optional)</source>
+      </trans-unit>
+      <trans-unit id="be.save">
+        <source>Save</source>
+      </trans-unit>
+      <trans-unit id="be.services.active">
+        <source>Bookable online</source>
+      </trans-unit>
+      <trans-unit id="be.services.addDuration">
+        <source>+ Another duration</source>
+      </trans-unit>
+      <trans-unit id="be.services.allHint">
+        <source>If all are ticked, the service also applies to entries added later.</source>
+      </trans-unit>
+      <trans-unit id="be.services.back">
+        <source>← All services</source>
+      </trans-unit>
+      <trans-unit id="be.services.buffer">
+        <source>Buffer time afterwards (minutes)</source>
+      </trans-unit>
+      <trans-unit id="be.services.bufferHelp">
+        <source>Leave empty for the default (%s minutes).</source>
+      </trans-unit>
+      <trans-unit id="be.services.bufferIntro">
+        <source>After each treatment %s minutes are kept free by default (buffer time). This can be changed per service.</source>
+      </trans-unit>
+      <trans-unit id="be.services.bufferPlaceholder">
+        <source>Default: %s</source>
+      </trans-unit>
+      <trans-unit id="be.services.delete">
+        <source>Delete service</source>
+      </trans-unit>
+      <trans-unit id="be.services.deleteConfirm">
+        <source>Delete service “%s”? Existing appointments are kept.</source>
+      </trans-unit>
+      <trans-unit id="be.services.description">
+        <source>Short description</source>
+      </trans-unit>
+      <trans-unit id="be.services.descriptionHint">
+        <source>(optional, shown during booking)</source>
+      </trans-unit>
+      <trans-unit id="be.services.durationLabel">
+        <source>Duration in minutes</source>
+      </trans-unit>
+      <trans-unit id="be.services.durationPrice">
+        <source>Duration and price</source>
+      </trans-unit>
+      <trans-unit id="be.services.inactive">
+        <source>inactive</source>
+      </trans-unit>
+      <trans-unit id="be.services.intro">
+        <source>What can be booked online, with duration and price. Inactive services are not visible online.</source>
+      </trans-unit>
+      <trans-unit id="be.services.label">
+        <source>Label (optional)</source>
+      </trans-unit>
+      <trans-unit id="be.services.labelPlaceholder">
+        <source>e.g. couples massage</source>
+      </trans-unit>
+      <trans-unit id="be.services.labelShort">
+        <source>Label</source>
+      </trans-unit>
+      <trans-unit id="be.services.minutes">
+        <source>Minutes</source>
+      </trans-unit>
+      <trans-unit id="be.services.name">
+        <source>Name</source>
+      </trans-unit>
+      <trans-unit id="be.services.new">
+        <source>New service</source>
+      </trans-unit>
+      <trans-unit id="be.services.noTeam">
+        <source>No team entered yet.</source>
+      </trans-unit>
+      <trans-unit id="be.services.none">
+        <source>No services yet.</source>
+      </trans-unit>
+      <trans-unit id="be.services.price">
+        <source>Price</source>
+      </trans-unit>
+      <trans-unit id="be.services.priceHelp">
+        <source>Enter the price as a number (e.g. 53), the € sign is added automatically.</source>
+      </trans-unit>
+      <trans-unit id="be.services.pricePlaceholder">
+        <source>53</source>
+      </trans-unit>
+      <trans-unit id="be.services.remove">
+        <source>Remove</source>
+      </trans-unit>
+      <trans-unit id="be.services.removeLabel">
+        <source>Remove this duration</source>
+      </trans-unit>
+      <trans-unit id="be.services.title">
+        <source>Services</source>
+      </trans-unit>
+      <trans-unit id="be.services.who">
+        <source>Who can offer this?</source>
+      </trans-unit>
+      <trans-unit id="be.settings.cancelHelp">
+        <source>0 = until shortly before the start. After that, cancelling is only possible by phone. Shown in the booking form, in the confirmation e-mails and on the cancellation page.</source>
+      </trans-unit>
+      <trans-unit id="be.settings.cancelLabel">
+        <source>Customers can cancel online up to … hours before the appointment</source>
+      </trans-unit>
+      <trans-unit id="be.settings.cancelPeriod">
+        <source>Cancellation period</source>
+      </trans-unit>
+      <trans-unit id="be.settings.fromSite">
+        <source>Value from the site configuration.</source>
+      </trans-unit>
+      <trans-unit id="be.settings.hours">
+        <source>hours</source>
+      </trans-unit>
+      <trans-unit id="be.settings.intro">
+        <source>These values can be changed here at short notice. They apply immediately to online booking and e-mails.</source>
+      </trans-unit>
+      <trans-unit id="be.settings.overridden">
+        <source>Changed here. Value from the site configuration: %s hours.</source>
+      </trans-unit>
+      <trans-unit id="be.settings.pagesHint">
+        <source>If the period is mentioned in page texts (e.g. FAQ or prices), adjust those texts manually.</source>
+      </trans-unit>
+      <trans-unit id="be.settings.reset">
+        <source>Reset to %s hours</source>
+      </trans-unit>
+      <trans-unit id="be.settings.resetConfirm">
+        <source>Take the cancellation period from the site configuration again (%s hours)?</source>
+      </trans-unit>
+      <trans-unit id="be.settings.title">
+        <source>Settings</source>
+      </trans-unit>
+      <trans-unit id="be.tab.absences">
+        <source>Holidays &amp; closures</source>
+      </trans-unit>
+      <trans-unit id="be.tab.calendar">
+        <source>Calendar</source>
+      </trans-unit>
+      <trans-unit id="be.tab.mails">
+        <source>E-mails</source>
+      </trans-unit>
+      <trans-unit id="be.tab.services">
+        <source>Services</source>
+      </trans-unit>
+      <trans-unit id="be.tab.settings">
+        <source>Settings</source>
+      </trans-unit>
+      <trans-unit id="be.tab.team">
+        <source>Team &amp; rooms</source>
+      </trans-unit>
+      <trans-unit id="be.tabs.label">
+        <source>Sections</source>
+      </trans-unit>
+      <trans-unit id="be.team.absenceHint">
+        <source>For holidays or sick leave please use the “Holidays &amp; closures” tab.</source>
+      </trans-unit>
+      <trans-unit id="be.team.active">
+        <source>Bookable (off = appears neither online nor in the calendar)</source>
+      </trans-unit>
+      <trans-unit id="be.team.back">
+        <source>← Team &amp; rooms</source>
+      </trans-unit>
+      <trans-unit id="be.team.copyMonday">
+        <source>Copy Monday to all weekdays</source>
+      </trans-unit>
+      <trans-unit id="be.team.dayFrom">
+        <source>%s from</source>
+      </trans-unit>
+      <trans-unit id="be.team.dayOff">
+        <source>Off</source>
+      </trans-unit>
+      <trans-unit id="be.team.dayOffButton">
+        <source>off</source>
+      </trans-unit>
+      <trans-unit id="be.team.dayOffLabel">
+        <source>%s off</source>
+      </trans-unit>
+      <trans-unit id="be.team.dayTo">
+        <source>%s to</source>
+      </trans-unit>
+      <trans-unit id="be.team.delete">
+        <source>Delete entry</source>
+      </trans-unit>
+      <trans-unit id="be.team.email">
+        <source>E-mail for notifications</source>
+      </trans-unit>
+      <trans-unit id="be.team.hours">
+        <source>Working hours</source>
+      </trans-unit>
+      <trans-unit id="be.team.hoursHelp">
+        <source>Leave days off empty. For a break during the day use the second time range (e.g. 10–14 and 15–20).</source>
+      </trans-unit>
+      <trans-unit id="be.team.inactive">
+        <source>not bookable</source>
+      </trans-unit>
+      <trans-unit id="be.team.intro">
+        <source>Each entry can take one appointment at a time, for example a therapist or a treatment room. The working hours determine when online booking is possible.</source>
+      </trans-unit>
+      <trans-unit id="be.team.name">
+        <source>Name</source>
+      </trans-unit>
+      <trans-unit id="be.team.namePlaceholder">
+        <source>e.g. Therapist 1 or Room 2</source>
+      </trans-unit>
+      <trans-unit id="be.team.newEntry">
+        <source>New entry</source>
+      </trans-unit>
+      <trans-unit id="be.team.noHours">
+        <source>no working hours</source>
+      </trans-unit>
+      <trans-unit id="be.team.none">
+        <source>Nobody entered yet.</source>
+      </trans-unit>
+      <trans-unit id="be.team.notifyTo">
+        <source>Notifications to %s</source>
+      </trans-unit>
+      <trans-unit id="be.team.title">
+        <source>Team &amp; rooms</source>
+      </trans-unit>
+      <trans-unit id="be.title.editEntry">
+        <source>Edit entry</source>
+      </trans-unit>
+      <trans-unit id="be.title.editService">
+        <source>Edit service</source>
+      </trans-unit>
+      <trans-unit id="format.longDate">
+        <source>%1$s, %3$s %2$s, %4$s</source>
+      </trans-unit>
+      <trans-unit id="format.minutes">
+        <source>%s min</source>
+      </trans-unit>
+      <trans-unit id="format.numericDate">
+        <source>Y-m-d</source>
+      </trans-unit>
+      <trans-unit id="format.time">
+        <source>%s</source>
+      </trans-unit>
+      <trans-unit id="month.1">
+        <source>January</source>
+      </trans-unit>
+      <trans-unit id="month.10">
+        <source>October</source>
+      </trans-unit>
+      <trans-unit id="month.11">
+        <source>November</source>
+      </trans-unit>
+      <trans-unit id="month.12">
+        <source>December</source>
+      </trans-unit>
+      <trans-unit id="month.2">
+        <source>February</source>
+      </trans-unit>
+      <trans-unit id="month.3">
+        <source>March</source>
+      </trans-unit>
+      <trans-unit id="month.4">
+        <source>April</source>
+      </trans-unit>
+      <trans-unit id="month.5">
+        <source>May</source>
+      </trans-unit>
+      <trans-unit id="month.6">
+        <source>June</source>
+      </trans-unit>
+      <trans-unit id="month.7">
+        <source>July</source>
+      </trans-unit>
+      <trans-unit id="month.8">
+        <source>August</source>
+      </trans-unit>
+      <trans-unit id="month.9">
+        <source>September</source>
+      </trans-unit>
+      <trans-unit id="resourceLabel.default">
+        <source>Staff member</source>
+      </trans-unit>
+      <trans-unit id="status.0">
+        <source>requested</source>
+      </trans-unit>
+      <trans-unit id="status.1">
+        <source>confirmed</source>
+      </trans-unit>
+      <trans-unit id="status.2">
+        <source>declined</source>
+      </trans-unit>
+      <trans-unit id="status.3">
+        <source>cancelled</source>
+      </trans-unit>
+      <trans-unit id="weekday.1">
+        <source>Monday</source>
+      </trans-unit>
+      <trans-unit id="weekday.2">
+        <source>Tuesday</source>
+      </trans-unit>
+      <trans-unit id="weekday.3">
+        <source>Wednesday</source>
+      </trans-unit>
+      <trans-unit id="weekday.4">
+        <source>Thursday</source>
+      </trans-unit>
+      <trans-unit id="weekday.5">
+        <source>Friday</source>
+      </trans-unit>
+      <trans-unit id="weekday.6">
+        <source>Saturday</source>
+      </trans-unit>
+      <trans-unit id="weekday.7">
+        <source>Sunday</source>
+      </trans-unit>
+      <trans-unit id="weekday.short.1">
+        <source>Mo</source>
+      </trans-unit>
+      <trans-unit id="weekday.short.2">
+        <source>Tu</source>
+      </trans-unit>
+      <trans-unit id="weekday.short.3">
+        <source>We</source>
+      </trans-unit>
+      <trans-unit id="weekday.short.4">
+        <source>Th</source>
+      </trans-unit>
+      <trans-unit id="weekday.short.5">
+        <source>Fr</source>
+      </trans-unit>
+      <trans-unit id="weekday.short.6">
+        <source>Sa</source>
+      </trans-unit>
+      <trans-unit id="weekday.short.7">
+        <source>Su</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

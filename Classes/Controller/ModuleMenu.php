@@ -4,20 +4,21 @@ declare(strict_types=1);
 
 namespace AndreLindner\Slotwise\Controller;
 
+use AndreLindner\Slotwise\Domain\L10n;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 
 /**
- * Reiter des Moduls „Termine“. Verwaltungsreiter nur für Benutzer, die die jeweilige Tabelle bearbeiten dürfen.
+ * Tabs of the appointments module. Management tabs only for users who may modify the respective table.
  */
 final class ModuleMenu
 {
     private const TABS = [
-        'calendar' => ['Kalender', 'slotwise', 'tx_slotwise_booking'],
-        'services' => ['Leistungen', 'slotwise.services', 'tx_slotwise_service'],
-        'team' => ['Team & Räume', 'slotwise.team', 'tx_slotwise_resource'],
-        'absences' => ['Urlaub & Schließtage', 'slotwise.absences', 'tx_slotwise_closure'],
-        'mails' => ['E-Mails', 'slotwise.mails', 'tx_slotwise_mailtext'],
-        'settings' => ['Einstellungen', 'slotwise.settings', 'tx_slotwise_service'],
+        'calendar' => ['be.tab.calendar', 'slotwise', 'tx_slotwise_booking'],
+        'services' => ['be.tab.services', 'slotwise.services', 'tx_slotwise_service'],
+        'team' => ['be.tab.team', 'slotwise.team', 'tx_slotwise_resource'],
+        'absences' => ['be.tab.absences', 'slotwise.absences', 'tx_slotwise_closure'],
+        'mails' => ['be.tab.mails', 'slotwise.mails', 'tx_slotwise_mailtext'],
+        'settings' => ['be.tab.settings', 'slotwise.settings', 'tx_slotwise_service'],
     ];
 
     public function __construct(private readonly UriBuilder $uriBuilder) {}
@@ -29,7 +30,7 @@ final class ModuleMenu
             if ($key !== 'calendar' && !$GLOBALS['BE_USER']->check('tables_modify', $table)) {
                 continue;
             }
-            $tabs[] = ['title' => $title, 'url' => (string)$this->uriBuilder->buildUriFromRoute($route), 'active' => $key === $active];
+            $tabs[] = ['title' => L10n::t($title), 'url' => (string)$this->uriBuilder->buildUriFromRoute($route), 'active' => $key === $active];
         }
         return count($tabs) > 1 ? $tabs : [];
     }

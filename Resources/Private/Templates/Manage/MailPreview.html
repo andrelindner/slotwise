@@ -5,18 +5,18 @@
 <div class="tk tk-manage">
     <div class="tk-manage-head">
         <div>
-            <h1>Vorschau: {title}</h1>
-            <p class="tk-intro">Mit Beispieldaten. <strong>Betreff:</strong> {subject}</p>
+            <h1>{f:translate(key: 'be.mails.previewTitle', extensionName: 'slotwise', arguments: {0: title})}</h1>
+            <p class="tk-intro">{f:translate(key: 'be.mails.sampleData', extensionName: 'slotwise')} <strong>{f:translate(key: 'be.mails.subject', extensionName: 'slotwise')}</strong> {subject}</p>
         </div>
         <div class="tk-form-actions">
-            <a href="{backUrl}" class="btn btn-default">Zurück</a>
+            <a href="{backUrl}" class="btn btn-default">{f:translate(key: 'be.back', extensionName: 'slotwise')}</a>
             <form method="post" action="{editUrl}">
                 <input type="hidden" name="kind" value="{kind}">
-                <button class="btn btn-primary">Bearbeiten</button>
+                <button class="btn btn-primary">{f:translate(key: 'be.edit', extensionName: 'slotwise')}</button>
             </form>
         </div>
     </div>
-    <iframe class="tk-mail-preview" title="Vorschau der E-Mail" sandbox="" srcdoc="{html}"></iframe>
+    <iframe class="tk-mail-preview" title="{f:translate(key: 'be.mails.previewFrame', extensionName: 'slotwise')}" sandbox="" srcdoc="{html}"></iframe>
 </div>
 </f:section>
 </html>

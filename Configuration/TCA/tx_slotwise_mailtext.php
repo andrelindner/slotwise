@@ -9,7 +9,7 @@ foreach (MailTexts::KINDS as $value => $label) {
 
 return [
     'ctrl' => [
-        'title' => 'E-Mail-Text',
+        'title' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_mailtext',
         'label' => 'kind',
         'label_alt' => 'subject',
         'label_alt_force' => true,
@@ -21,22 +21,22 @@ return [
     ],
     'columns' => [
         'kind' => [
-            'label' => 'E-Mail',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_mailtext.kind',
             'config' => ['type' => 'select', 'renderType' => 'selectSingle', 'items' => $items, 'readOnly' => true],
         ],
         'subject' => [
-            'label' => 'Betreff',
-            'description' => 'Platzhalter: {name}, {behandlung}, {datum}, {uhrzeit}, {firma}',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_mailtext.subject',
+            'description' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_mailtext.subject.description',
             'config' => ['type' => 'input', 'size' => 60, 'max' => 255, 'required' => true],
         ],
         'intro' => [
-            'label' => 'Text vor den Termindaten',
-            'description' => 'Anrede und Einleitung. Platzhalter: {name}, {behandlung}, {datum}, {uhrzeit}, {firma}. Danach folgen automatisch Behandlung, Datum, Uhrzeit und Ort.',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_mailtext.intro',
+            'description' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_mailtext.intro.description',
             'config' => ['type' => 'text', 'enableRichtext' => true, 'richtextConfiguration' => 'slotwise_mail', 'rows' => 6],
         ],
         'outro' => [
-            'label' => 'Text am Schluss',
-            'description' => 'Gruß und Unterschrift. Davor stehen automatisch der Link zum Absagen und die Telefonnummer, danach Impressum und Datenschutz.',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_mailtext.outro',
+            'description' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_mailtext.outro.description',
             'config' => ['type' => 'text', 'enableRichtext' => true, 'richtextConfiguration' => 'slotwise_mail', 'rows' => 4],
         ],
     ],

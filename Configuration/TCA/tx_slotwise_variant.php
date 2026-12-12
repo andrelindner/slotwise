@@ -2,7 +2,7 @@
 
 return [
     'ctrl' => [
-        'title' => 'Dauer und Preis',
+        'title' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_variant',
         'label' => 'duration',
         'label_alt' => 'label,price',
         'label_alt_force' => true,
@@ -17,17 +17,17 @@ return [
     'columns' => [
         'service' => ['config' => ['type' => 'passthrough']],
         'duration' => [
-            'label' => 'Dauer (Minuten)',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_variant.duration',
             'config' => ['type' => 'number', 'size' => 5, 'range' => ['lower' => 5, 'upper' => 600], 'default' => 60, 'required' => true],
         ],
         'label' => [
-            'label' => 'Bezeichnung (optional)',
-            'description' => 'Leer = „60 Min.“. Sonst z. B. „Teilbehandlung Rücken“.',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_variant.label',
+            'description' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_variant.label.description',
             'config' => ['type' => 'input', 'size' => 30, 'max' => 255],
         ],
         'price' => [
-            'label' => 'Preis (Anzeige)',
-            'description' => 'Wird nur angezeigt, z. B. „53 €“.',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_variant.price',
+            'description' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_variant.price.description',
             'config' => ['type' => 'input', 'size' => 10, 'max' => 64],
         ],
     ],

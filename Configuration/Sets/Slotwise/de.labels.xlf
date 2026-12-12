@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="de" datatype="plaintext" original="EXT:slotwise/Configuration/Sets/Slotwise/labels.xlf" date="2026-12-12T12:00:00Z" product-name="slotwise">
+    <header/>
+    <body>
+      <trans-unit id="label" approved="yes">
+        <source>Online booking</source>
+        <target>Online-Terminbuchung</target>
+      </trans-unit>
+      <trans-unit id="categories.slotwise" approved="yes">
+        <source>Online booking</source>
+        <target>Online-Terminbuchung</target>
+      </trans-unit>
+      <trans-unit id="categories.slotwise.general" approved="yes">
+        <source>Process</source>
+        <target>Ablauf</target>
+      </trans-unit>
+      <trans-unit id="categories.slotwise.mail" approved="yes">
+        <source>E-mail</source>
+        <target>E-Mail</target>
+      </trans-unit>
+      <trans-unit id="categories.slotwise.contact" approved="yes">
+        <source>Details for customers</source>
+        <target>Angaben für Kunden</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.storagePid" approved="yes">
+        <source>Folder with services, resources, closing days and bookings</source>
+        <target>Ordner mit Leistungen, Ressourcen, Schließtagen und Buchungen</target>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.storagePid" approved="yes">
+        <source>Empty = the page the plugin is on.</source>
+        <target>Leer = die Seite, auf der das Plugin liegt.</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mode" approved="yes">
+        <source>Booking mode</source>
+        <target>Buchungsmodus</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.interval" approved="yes">
+        <source>Grid of start times (minutes)</source>
+        <target>Raster der Startzeiten (Minuten)</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.leadTime" approved="yes">
+        <source>Earliest appointment from now (minutes)</source>
+        <target>Frühester Termin ab jetzt (Minuten)</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.horizonDays" approved="yes">
+        <source>Bookable up to … days in advance</source>
+        <target>Buchbar bis zu … Tage im Voraus</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.buffer" approved="yes">
+        <source>Buffer time after each treatment (minutes)</source>
+        <target>Pufferzeit nach jeder Behandlung (Minuten)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.buffer" approved="yes">
+        <source>Time for tidying up during which nothing can be booked. Can be set differently per service.</source>
+        <target>Zeit zum Aufräumen, in der nichts gebucht werden kann. Pro Leistung abweichend einstellbar.</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.cancelHours" approved="yes">
+        <source>Online cancellation up to … hours before</source>
+        <target>Online-Storno bis … Stunden vorher</target>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.cancelHours" approved="yes">
+        <source>After that only by phone.</source>
+        <target>Danach nur noch telefonisch.</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.chooseResource" approved="yes">
+        <source>Customers may choose the resource (e.g. therapist)</source>
+        <target>Kunden dürfen die Ressource (z. B. Therapeut/in) wählen</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.resourceLabel" approved="yes">
+        <source>Name of the resource for customers</source>
+        <target>Bezeichnung der Ressource für Kunden</target>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.resourceLabel" approved="yes">
+        <source>Empty = “Staff member” in the language of the site.</source>
+        <target>Leer = „Mitarbeiter/in“ in der Sprache der Website.</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.phoneRequired" approved="yes">
+        <source>Phone number is required</source>
+        <target>Telefonnummer ist Pflicht</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.bookingPage" approved="yes">
+        <source>Page with the booking plugin</source>
+        <target>Seite mit dem Buchungs-Plugin</target>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.bookingPage" approved="yes">
+        <source>Target of the “View or cancel appointment” links in e-mails about appointments added in the backend. Empty = automatically the first page with the plugin.</source>
+        <target>Ziel der Links „Termin ansehen oder absagen“ in E-Mails zu Terminen, die im Backend eingetragen wurden. Leer = automatisch die erste Seite mit dem Plugin.</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.privacyPage" approved="yes">
+        <source>Privacy policy page</source>
+        <target>Seite Datenschutzerklärung</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.imprintPage" approved="yes">
+        <source>Legal notice page</source>
+        <target>Seite Impressum</target>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.imprintPage" approved="yes">
+        <source>Linked together with the privacy policy at the bottom of the e-mails to customers.</source>
+        <target>Wird zusammen mit dem Datenschutz unten in den E-Mails an Kunden verlinkt.</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.retentionDays" approved="yes">
+        <source>Delete past bookings after … days (command slotwise:cleanup)</source>
+        <target>Vergangene Buchungen löschen nach … Tagen (Befehl slotwise:cleanup)</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.timezone" approved="yes">
+        <source>Time zone</source>
+        <target>Zeitzone</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.notifyEmail" approved="yes">
+        <source>Notifications to (separate several with commas)</source>
+        <target>Benachrichtigungen an (mehrere mit Komma trennen)</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.senderEmail" approved="yes">
+        <source>Sender address</source>
+        <target>Absenderadresse</target>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.senderEmail" approved="yes">
+        <source>Must match the domain, otherwise e-mails end up in spam.</source>
+        <target>Muss zur Domain passen, sonst landen Mails im Spam.</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.senderName" approved="yes">
+        <source>Sender name</source>
+        <target>Absendername</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.phone" approved="yes">
+        <source>Phone for questions</source>
+        <target>Telefon für Rückfragen</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.location" approved="yes">
+        <source>Location (for the calendar entry)</source>
+        <target>Ort (für den Kalendereintrag)</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mode.enum.request" approved="yes">
+        <source>Request – the business confirms via link from the e-mail</source>
+        <target>Anfrage – der Betrieb bestätigt per Link aus der E-Mail</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mode.enum.instant" approved="yes">
+        <source>Instant booking – the appointment is fixed immediately</source>
+        <target>Sofortbuchung – der Termin ist sofort fest</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

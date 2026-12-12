@@ -3,7 +3,7 @@
 <f:section name="main">
   <f:if condition="{services}">
     <f:then>
-      <p class="tx-slotwise__lead">Wählen Sie eine Behandlung, dann die Dauer.</p>
+      <p class="tx-slotwise__lead">{f:translate(key: 'fe.list.lead', extensionName: 'slotwise')}</p>
       <div class="tx-slotwise__services">
         <f:for each="{services}" as="service">
           <f:if condition="{service.open}"><f:then><details class="tx-slotwise__service" name="tx-slotwise-service" open></f:then><f:else><details class="tx-slotwise__service" name="tx-slotwise-service"></f:else></f:if>
@@ -18,7 +18,7 @@
               </span>
               <span class="tx-slotwise__service-toggle" aria-hidden="true"></span>
             </summary>
-            <ul class="tx-slotwise__variants" aria-label="Dauer für {service.title}">
+            <ul class="tx-slotwise__variants" aria-label="{f:translate(key: 'fe.list.durationFor', extensionName: 'slotwise', arguments: {0: service.title})}">
               <f:for each="{service.variants}" as="variant">
                 <li>
                   <f:link.action action="slots" arguments="{variant: variant.uid}" class="tx-slotwise__variant">
@@ -34,7 +34,7 @@
       </div>
     </f:then>
     <f:else>
-      <p class="tx-slotwise__notice">Die Online-Buchung ist gerade nicht verfügbar.<f:render partial="Phone" arguments="{config: config}" /></p>
+      <p class="tx-slotwise__notice">{f:translate(key: 'fe.list.unavailable', extensionName: 'slotwise')}<f:render partial="Phone" arguments="{config: config}" /></p>
     </f:else>
   </f:if>
 </f:section>

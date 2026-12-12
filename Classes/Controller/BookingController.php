@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AndreLindner\Slotwise\Controller;
 
+use AndreLindner\Slotwise\Domain\L10n;
 use AndreLindner\Slotwise\Domain\Config;
 use AndreLindner\Slotwise\Domain\Format;
 use AndreLindner\Slotwise\Domain\Status;
@@ -39,8 +40,8 @@ final class BookingController extends ActionController
             $prices = array_filter(array_map(fn($v) => self::amount((string)$v['price']), $s['variants']), fn($p) => $p !== null);
             $min = min($durations);
             $max = max($durations);
-            $s['durationRange'] = $min === $max ? $min . ' Min.' : $min . '–' . $max . ' Min.';
-            $s['priceFrom'] = $prices === [] ? '' : (count($prices) > 1 ? 'ab ' : '') . self::euro(min($prices));
+            $s['durationRange'] = Format::minutes($min === $max ? $min : $min . '–' . $max);
+            $s['priceFrom'] = $prices === [] ? '' : (count($prices) > 1 ? L10n::t('fe.priceFrom', self::euro(min($prices))) : self::euro(min($prices)));
             $s['open'] = (int)$s['uid'] === $service || count($services) === 1;
         }
         unset($s);
@@ -125,7 +126,7 @@ final class BookingController extends ActionController
             'resource' => $resource,
             'resourceTitle' => $resourceRecord['title'] ?? '',
             'date' => Format::longDate($when),
-            'time' => Format::time($when) . ' Uhr',
+            'time' => Format::clock(Format::time($when)),
             'dayParam' => $when->format('Y-m-d'),
             'values' => $values + ['name' => '', 'email' => '', 'phone' => '', 'note' => ''],
             'errors' => $errors,
@@ -165,16 +166,16 @@ final class BookingController extends ActionController
         ];
         $errors = [];
         if ($values['name'] === '') {
-            $errors['name'] = 'Bitte geben Sie Ihren Namen an.';
+            $errors['name'] = L10n::t('fe.error.name');
         }
         if (!filter_var($values['email'], FILTER_VALIDATE_EMAIL)) {
-            $errors['email'] = 'Bitte geben Sie eine gültige E-Mail-Adresse an.';
+            $errors['email'] = L10n::t('fe.error.email');
         }
         if ($config->phoneRequired() && !preg_match('/\d{5,}/', preg_replace('/\D/', '', $values['phone']))) {
-            $errors['phone'] = 'Bitte geben Sie eine Telefonnummer an, unter der wir Sie erreichen.';
+            $errors['phone'] = L10n::t('fe.error.phone');
         }
         if ($privacy === '') {
-            $errors['privacy'] = 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.';
+            $errors['privacy'] = L10n::t('fe.error.privacy');
         }
         if ($errors === []) {
             $errors = $this->spamGuard->check($this->request, $this->pid(), $ts, $values);
@@ -187,7 +188,7 @@ final class BookingController extends ActionController
                 $booking = $this->bookings->create($config, $this->pid(), $this->pageId(), $record, $start, $resource, $values);
                 return $this->redirect('done', null, null, ['token' => $booking['token']]);
             } catch (SlotTakenException) {
-                $errors['slot'] = 'Diese Zeit ist leider gerade vergeben worden. Bitte wählen Sie eine andere.';
+                $errors['slot'] = L10n::t('fe.error.slotTaken');
             }
         }
         return (new ForwardResponse('form'))->withArguments([
@@ -241,8 +242,8 @@ final class BookingController extends ActionController
             if ($new !== null && $new !== (int)$booking['status']) {
                 $booking = $this->bookings->changeStatus($config, $booking, $new);
                 $message = $new === Status::CONFIRMED
-                    ? 'Der Termin ist bestätigt. Der Kunde hat eine E-Mail bekommen.'
-                    : 'Der Termin ist abgesagt. Der Kunde hat eine E-Mail bekommen.';
+                    ? L10n::t('fe.manage.confirmed')
+                    : L10n::t('fe.manage.declined');
             }
         }
         $this->view->assignMultiple([

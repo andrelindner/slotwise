@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="de" datatype="plaintext" original="EXT:slotwise/Resources/Private/Language/locallang_mod.xlf" date="2026-12-12T12:00:00Z" product-name="slotwise">
+    <header/>
+    <body>
+      <trans-unit id="title" approved="yes">
+        <source>Appointments</source>
+        <target>Termine</target>
+      </trans-unit>
+      <trans-unit id="description" approved="yes">
+        <source>Appointment calendar plus services, team and rooms, holidays and closing days.</source>
+        <target>Terminkalender sowie Leistungen, Team und Räume, Urlaub und Schließtage.</target>
+      </trans-unit>
+      <trans-unit id="shortDescription" approved="yes">
+        <source>Appointment calendar</source>
+        <target>Terminkalender</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

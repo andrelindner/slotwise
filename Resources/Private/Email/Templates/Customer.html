@@ -1,17 +1,17 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="SlotwiseEmail" />
 <f:section name="main">
-<f:comment>Texte vor und nach den Termindaten kommen aus dem Backend (Modul Termine → E-Mails), ohne Pflege die Standardtexte.</f:comment>
+<f:comment>Texts before and after the appointment details come from the backend (module Appointments → E-mails), otherwise the default texts.</f:comment>
 <f:format.raw>{texts.intro}</f:format.raw>
-<f:render partial="Details" arguments="{booking: booking, config: config, showResource: config.chooseResource}" />
+<f:render partial="Details" arguments="{booking: booking, config: config, showResource: config.chooseResource, lang: lang}" />
 <f:if condition="{kind} == 'requested' || {kind} == 'confirmed' || {kind} == 'moved'">
-<p class="tm-muted" style="font-size:14px;color:#7a6a70;">Den Kalendereintrag finden Sie im Anhang.<f:if condition="{config.cancelHours}"> Absagen können Sie bis {config.cancelHours} Stunden vorher online:</f:if></p>
-<p><a href="{links.cancel}" class="tm-link" style="color:#7d2a5c;">Termin ansehen oder absagen</a></p>
+<p class="tm-muted" style="font-size:14px;color:#7a6a70;">{f:translate(key: 'mail.customer.attachment', extensionName: 'slotwise', languageKey: lang)}<f:if condition="{config.cancelHours}"> {f:translate(key: 'mail.customer.cancelUntil', extensionName: 'slotwise', arguments: {0: config.cancelHours}, languageKey: lang)}</f:if></p>
+<p><a href="{links.cancel}" class="tm-link" style="color:#7d2a5c;">{f:translate(key: 'mail.viewOrCancel', extensionName: 'slotwise', languageKey: lang)}</a></p>
 </f:if>
-<f:if condition="{config.phone}"><p>Fragen? Rufen Sie uns an:<br><a href="tel:{config.phoneRaw}" class="tm-link" style="color:#7d2a5c;white-space:nowrap;"><f:format.raw>{config.phoneHtml}</f:format.raw></a></p></f:if>
+<f:if condition="{config.phone}"><p>{f:translate(key: 'mail.customer.questions', extensionName: 'slotwise', languageKey: lang)}<br><a href="tel:{config.phoneRaw}" class="tm-link" style="color:#7d2a5c;white-space:nowrap;"><f:format.raw>{config.phoneHtml}</f:format.raw></a></p></f:if>
 <f:format.raw>{texts.outro}</f:format.raw>
 <f:if condition="{links.imprint} || {links.privacy}">
-<p class="tm-muted" style="font-size:13px;color:#7a6a70;margin-top:24px;"><f:if condition="{links.imprint}"><a href="{links.imprint}" class="tm-muted" style="color:#7a6a70;">Impressum</a></f:if><f:if condition="{links.imprint} && {links.privacy}"> · </f:if><f:if condition="{links.privacy}"><a href="{links.privacy}" class="tm-muted" style="color:#7a6a70;">Datenschutz</a></f:if></p>
+<p class="tm-muted" style="font-size:13px;color:#7a6a70;margin-top:24px;"><f:if condition="{links.imprint}"><a href="{links.imprint}" class="tm-muted" style="color:#7a6a70;">{f:translate(key: 'mail.imprint', extensionName: 'slotwise', languageKey: lang)}</a></f:if><f:if condition="{links.imprint} && {links.privacy}"> · </f:if><f:if condition="{links.privacy}"><a href="{links.privacy}" class="tm-muted" style="color:#7a6a70;">{f:translate(key: 'mail.privacy', extensionName: 'slotwise', languageKey: lang)}</a></f:if></p>
 </f:if>
 </f:section>
 </html>

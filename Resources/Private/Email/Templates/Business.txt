@@ -1,16 +1,16 @@
-<f:format.raw><f:switch expression="{kind}"><f:case value="request">Neue Terminanfrage. Bitte bestätigen oder absagen – der Kunde bekommt dann automatisch eine E-Mail.</f:case><f:case value="new">Neue Buchung. Der Termin ist bereits bestätigt.</f:case><f:case value="cancelled">Der Kunde hat storniert. Die Zeit ist online wieder frei.</f:case></f:switch>
+<f:format.raw><f:switch expression="{kind}"><f:case value="request">{f:translate(key: 'mail.business.request', extensionName: 'slotwise', languageKey: lang)} {f:translate(key: 'mail.business.requestText', extensionName: 'slotwise', languageKey: lang)}</f:case><f:case value="new">{f:translate(key: 'mail.business.new', extensionName: 'slotwise', languageKey: lang)} {f:translate(key: 'mail.business.newText', extensionName: 'slotwise', languageKey: lang)}</f:case><f:case value="cancelled">{f:translate(key: 'mail.business.cancelled', extensionName: 'slotwise', languageKey: lang)} {f:translate(key: 'mail.business.cancelledText', extensionName: 'slotwise', languageKey: lang)}</f:case></f:switch>
 
-Behandlung: {booking.service}
-Datum:      {booking.date}
-Uhrzeit:    {booking.time}<f:if condition="{booking.resource}">
+{f:translate(key: 'mail.service', extensionName: 'slotwise', languageKey: lang)}: {booking.service}
+{f:translate(key: 'mail.date', extensionName: 'slotwise', languageKey: lang)}: {booking.date}
+{f:translate(key: 'mail.time', extensionName: 'slotwise', languageKey: lang)}: {booking.time}<f:if condition="{booking.resource}">
 {config.resourceLabel}: {booking.resource}</f:if>
 
-Name:       {booking.name}
-E-Mail:     {booking.email}
-Telefon:    {booking.phone}<f:if condition="{booking.note}">
-Nachricht:  {booking.note}</f:if>
+{f:translate(key: 'mail.name', extensionName: 'slotwise', languageKey: lang)}: {booking.name}
+{f:translate(key: 'mail.email', extensionName: 'slotwise', languageKey: lang)}: {booking.email}
+{f:translate(key: 'mail.phone', extensionName: 'slotwise', languageKey: lang)}: {booking.phone}<f:if condition="{booking.note}">
+{f:translate(key: 'mail.note', extensionName: 'slotwise', languageKey: lang)}: {booking.note}</f:if>
 <f:if condition="{kind} != 'cancelled'">
-Bestätigen oder absagen:
+{f:translate(key: 'mail.business.confirmOrDecline', extensionName: 'slotwise', languageKey: lang)}:
 {links.manage}
 </f:if>
 </f:format.raw>

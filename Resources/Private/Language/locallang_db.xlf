@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" datatype="plaintext" original="EXT:slotwise/Resources/Private/Language/locallang_db.xlf" date="2026-12-12T12:00:00Z" product-name="slotwise">
+    <header/>
+    <body>
+      <trans-unit id="tx_slotwise_booking">
+        <source>Booking</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.start">
+        <source>Start</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.end">
+        <source>End</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.buffer">
+        <source>Buffer time afterwards (minutes)</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.status">
+        <source>Status</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.status.description">
+        <source>Changing to “confirmed” or “declined” sends an e-mail to the customer.</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.status.0">
+        <source>requested</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.status.1">
+        <source>confirmed</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.status.2">
+        <source>declined (by us)</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.status.3">
+        <source>cancelled (by customer)</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.service">
+        <source>Service</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.service_title">
+        <source>Service (as booked)</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.resource">
+        <source>Resource</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.name">
+        <source>Name</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.email">
+        <source>E-mail</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.phone">
+        <source>Phone</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.note">
+        <source>Message</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.source">
+        <source>Added via</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.source.website">
+        <source>Website</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.source.backend">
+        <source>Backend (calendar)</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_booking.palette.time">
+        <source>Appointment</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_closure">
+        <source>Closing day / absence</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_closure.title">
+        <source>Occasion</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_closure.title.description">
+        <source>E.g. “Christmas” or “Holiday”. Internal only.</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_closure.date_from">
+        <source>from (day)</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_closure.date_to">
+        <source>to (day, inclusive; empty = one day only)</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_closure.resource">
+        <source>Applies to</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_closure.resource.all">
+        <source>all (whole business closed)</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours">
+        <source>Bookable time</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday">
+        <source>Weekday</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday.1">
+        <source>Monday</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday.2">
+        <source>Tuesday</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday.3">
+        <source>Wednesday</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday.4">
+        <source>Thursday</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday.5">
+        <source>Friday</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday.6">
+        <source>Saturday</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.weekday.7">
+        <source>Sunday</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.start_time">
+        <source>from</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_hours.end_time">
+        <source>to</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext">
+        <source>E-mail text</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext.kind">
+        <source>E-mail</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext.subject">
+        <source>Subject</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext.subject.description">
+        <source>Placeholders: {name}, {service}, {date}, {time}, {company}</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext.intro">
+        <source>Text before the appointment details</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext.intro.description">
+        <source>Greeting and introduction. Placeholders: {name}, {service}, {date}, {time}, {company}. Treatment, date, time and location follow automatically.</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext.outro">
+        <source>Closing text</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_mailtext.outro.description">
+        <source>Closing and signature. The cancellation link and the phone number come automatically before it, legal notice and privacy after it.</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_resource">
+        <source>Resource (person, room, table …)</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_resource.title">
+        <source>Name</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_resource.title.description">
+        <source>Only shown to customers if the choice is enabled in the settings.</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_resource.email">
+        <source>E-mail for notifications (optional)</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_resource.email.description">
+        <source>Additionally receives an e-mail for new bookings of this resource.</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_resource.hours">
+        <source>Bookable times per weekday</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_resource.hours.description">
+        <source>Several rows per day are possible, e.g. for a lunch break.</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service">
+        <source>Service</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.title">
+        <source>Title</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.description">
+        <source>Short description</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.variants">
+        <source>Duration and price</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.variants.description">
+        <source>One row per bookable duration, e.g. 30, 60 and 90 minutes.</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.buffer">
+        <source>Buffer time afterwards (minutes), deviating</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.buffer.description">
+        <source>Empty = default from the settings (Online booking → buffer time). 0 = no buffer.</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.resources">
+        <source>Who or what is needed?</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.resources.description">
+        <source>Empty = every resource can take this service.</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_variant">
+        <source>Duration and price</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_variant.duration">
+        <source>Duration (minutes)</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_variant.label">
+        <source>Label (optional)</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_variant.label.description">
+        <source>Empty = “60 min”. Otherwise e.g. “Partial treatment back”.</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_variant.price">
+        <source>Price (display)</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_variant.price.description">
+        <source>Display only, e.g. “53 €”.</source>
+      </trans-unit>
+      <trans-unit id="plugin.title">
+        <source>Online booking</source>
+      </trans-unit>
+      <trans-unit id="plugin.description">
+        <source>Customers choose a service, duration and free time and book or request it. Settings in the site configuration under “Online booking”.</source>
+      </trans-unit>
+      <trans-unit id="tx_slotwise_service.variants.add">
+        <source>Add duration</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

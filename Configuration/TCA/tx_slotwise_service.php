@@ -2,7 +2,7 @@
 
 return [
     'ctrl' => [
-        'title' => 'Leistung',
+        'title' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_service',
         'label' => 'title',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
@@ -14,16 +14,16 @@ return [
     ],
     'columns' => [
         'title' => [
-            'label' => 'Bezeichnung',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_service.title',
             'config' => ['type' => 'input', 'size' => 40, 'max' => 255, 'required' => true],
         ],
         'description' => [
-            'label' => 'Kurzbeschreibung',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_service.description',
             'config' => ['type' => 'text', 'rows' => 3, 'cols' => 40],
         ],
         'variants' => [
-            'label' => 'Dauer und Preis',
-            'description' => 'Eine Zeile pro buchbarer Dauer, z. B. 30, 60 und 90 Minuten.',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_service.variants',
+            'description' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_service.variants.description',
             'config' => [
                 'type' => 'inline',
                 'foreign_table' => 'tx_slotwise_variant',
@@ -34,18 +34,18 @@ return [
                     'collapseAll' => true,
                     'useSortable' => true,
                     'showAllLocalizationLink' => false,
-                    'newRecordLinkTitle' => 'Dauer hinzufügen',
+                    'newRecordLinkTitle' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_service.variants.add',
                 ],
             ],
         ],
         'buffer' => [
-            'label' => 'Pufferzeit danach (Minuten), abweichend',
-            'description' => 'Leer = Standard aus den Einstellungen (Online-Terminbuchung → Pufferzeit). 0 = kein Puffer.',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_service.buffer',
+            'description' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_service.buffer.description',
             'config' => ['type' => 'number', 'size' => 5, 'range' => ['lower' => 0, 'upper' => 240], 'nullable' => true, 'default' => null],
         ],
         'resources' => [
-            'label' => 'Wer bzw. was wird benötigt?',
-            'description' => 'Leer = jede Ressource kann diese Leistung übernehmen.',
+            'label' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_service.resources',
+            'description' => 'LLL:EXT:slotwise/Resources/Private/Language/locallang_db.xlf:tx_slotwise_service.resources.description',
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectCheckBox',

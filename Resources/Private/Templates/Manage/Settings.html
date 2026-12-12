@@ -3,32 +3,32 @@
 <f:section name="Content">
 <f:render partial="Backend/Tabs" arguments="{tabs: tabs}" />
 <div class="tk tk-edit">
-    <h1>Einstellungen</h1>
-    <p class="tk-intro">Diese Werte lassen sich hier kurzfristig ändern. Sie gelten sofort für die Online-Buchung und die E-Mails.</p>
+    <h1>{f:translate(key: 'be.settings.title', extensionName: 'slotwise')}</h1>
+    <p class="tk-intro">{f:translate(key: 'be.settings.intro', extensionName: 'slotwise')}</p>
 
     <form method="post" action="{saveUrl}" class="tk-form">
         <fieldset class="tk-fieldset">
-            <legend>Absagefrist</legend>
+            <legend>{f:translate(key: 'be.settings.cancelPeriod', extensionName: 'slotwise')}</legend>
             <div class="form-group">
-                <label class="form-label" for="tk-cancel">Kunden können online absagen bis … Stunden vor dem Termin</label>
+                <label class="form-label" for="tk-cancel">{f:translate(key: 'be.settings.cancelLabel', extensionName: 'slotwise')}</label>
                 <div class="tk-inline">
                     <input class="form-control tk-input-short" type="number" id="tk-cancel" name="cancelHours" value="{cancelHours}" min="{min}" max="{max}" step="1" required inputmode="numeric">
-                    <span>Stunden</span>
+                    <span>{f:translate(key: 'be.settings.hours', extensionName: 'slotwise')}</span>
                 </div>
-                <p class="tk-help">0 = bis kurz vor Beginn. Später ist die Absage nur noch telefonisch möglich. Erscheint im Buchungsformular, in den Bestätigungs-E-Mails und beim Absage-Link.</p>
+                <p class="tk-help">{f:translate(key: 'be.settings.cancelHelp', extensionName: 'slotwise')}</p>
                 <p class="tk-help">
                     <f:if condition="{cancelHoursOverridden}">
-                        <f:then>Hier geändert. Wert aus der Site-Konfiguration: {cancelHoursSite} Stunden.</f:then>
-                        <f:else>Wert aus der Site-Konfiguration.</f:else>
+                        <f:then>{f:translate(key: 'be.settings.overridden', extensionName: 'slotwise', arguments: {0: cancelHoursSite})}</f:then>
+                        <f:else>{f:translate(key: 'be.settings.fromSite', extensionName: 'slotwise')}</f:else>
                     </f:if>
-                    Die Frist steht auch im Text der Seiten „Häufige Fragen“ und „Preise“; dort bitte von Hand anpassen.
+                    {f:translate(key: 'be.settings.pagesHint', extensionName: 'slotwise')}
                 </p>
             </div>
         </fieldset>
         <div class="tk-form-actions">
-            <button class="btn btn-primary" name="do" value="save">Speichern</button>
+            <button class="btn btn-primary" name="do" value="save">{f:translate(key: 'be.save', extensionName: 'slotwise')}</button>
             <f:if condition="{cancelHoursOverridden}">
-                <button class="btn btn-default" name="do" value="reset" formnovalidate data-tk-confirm="Absagefrist wieder aus der Site-Konfiguration übernehmen ({cancelHoursSite} Stunden)?">Auf {cancelHoursSite} Stunden zurücksetzen</button>
+                <button class="btn btn-default" name="do" value="reset" formnovalidate data-tk-confirm="{f:translate(key: 'be.settings.resetConfirm', extensionName: 'slotwise', arguments: {0: cancelHoursSite})}">{f:translate(key: 'be.settings.reset', extensionName: 'slotwise', arguments: {0: cancelHoursSite})}</button>
             </f:if>
         </div>
     </form>

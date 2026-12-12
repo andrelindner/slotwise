@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" datatype="plaintext" original="EXT:slotwise/Configuration/Sets/Slotwise/labels.xlf" date="2026-12-12T12:00:00Z" product-name="slotwise">
+    <header/>
+    <body>
+      <trans-unit id="label">
+        <source>Online booking</source>
+      </trans-unit>
+      <trans-unit id="categories.slotwise">
+        <source>Online booking</source>
+      </trans-unit>
+      <trans-unit id="categories.slotwise.general">
+        <source>Process</source>
+      </trans-unit>
+      <trans-unit id="categories.slotwise.mail">
+        <source>E-mail</source>
+      </trans-unit>
+      <trans-unit id="categories.slotwise.contact">
+        <source>Details for customers</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.storagePid">
+        <source>Folder with services, resources, closing days and bookings</source>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.storagePid">
+        <source>Empty = the page the plugin is on.</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mode">
+        <source>Booking mode</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.interval">
+        <source>Grid of start times (minutes)</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.leadTime">
+        <source>Earliest appointment from now (minutes)</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.horizonDays">
+        <source>Bookable up to … days in advance</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.buffer">
+        <source>Buffer time after each treatment (minutes)</source>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.buffer">
+        <source>Time for tidying up during which nothing can be booked. Can be set differently per service.</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.cancelHours">
+        <source>Online cancellation up to … hours before</source>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.cancelHours">
+        <source>After that only by phone.</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.chooseResource">
+        <source>Customers may choose the resource (e.g. therapist)</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.resourceLabel">
+        <source>Name of the resource for customers</source>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.resourceLabel">
+        <source>Empty = “Staff member” in the language of the site.</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.phoneRequired">
+        <source>Phone number is required</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.bookingPage">
+        <source>Page with the booking plugin</source>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.bookingPage">
+        <source>Target of the “View or cancel appointment” links in e-mails about appointments added in the backend. Empty = automatically the first page with the plugin.</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.privacyPage">
+        <source>Privacy policy page</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.imprintPage">
+        <source>Legal notice page</source>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.imprintPage">
+        <source>Linked together with the privacy policy at the bottom of the e-mails to customers.</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.retentionDays">
+        <source>Delete past bookings after … days (command slotwise:cleanup)</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.timezone">
+        <source>Time zone</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.notifyEmail">
+        <source>Notifications to (separate several with commas)</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.senderEmail">
+        <source>Sender address</source>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.senderEmail">
+        <source>Must match the domain, otherwise e-mails end up in spam.</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.senderName">
+        <source>Sender name</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.phone">
+        <source>Phone for questions</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.location">
+        <source>Location (for the calendar entry)</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mode.enum.request">
+        <source>Request – the business confirms via link from the e-mail</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mode.enum.instant">
+        <source>Instant booking – the appointment is fixed immediately</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

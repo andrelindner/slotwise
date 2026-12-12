@@ -6,11 +6,11 @@
       <f:then>
         <f:if condition="{done}">
           <f:then>
-            <h2 class="tx-slotwise__result-title">Ihr Termin ist storniert.</h2>
-            <p>Sie bekommen eine Bestätigung per E-Mail.</p>
+            <h2 class="tx-slotwise__result-title">{f:translate(key: 'fe.cancel.doneTitle', extensionName: 'slotwise')}</h2>
+            <p>{f:translate(key: 'fe.cancel.doneText', extensionName: 'slotwise')}</p>
           </f:then>
           <f:else>
-            <h2 class="tx-slotwise__result-title">Termin absagen</h2>
+            <h2 class="tx-slotwise__result-title">{f:translate(key: 'fe.cancel.title', extensionName: 'slotwise')}</h2>
           </f:else>
         </f:if>
         <f:render partial="Summary" arguments="{booking: booking, config: config, showStatus: 1}" />
@@ -19,16 +19,16 @@
             <f:form action="cancel" method="post">
               <f:form.hidden name="token" value="{token}" />
               <f:form.hidden name="confirm" value="1" />
-              <button type="submit" class="tx-slotwise__submit">Termin jetzt absagen</button>
+              <button type="submit" class="tx-slotwise__submit">{f:translate(key: 'fe.cancel.submit', extensionName: 'slotwise')}</button>
             </f:form>
           </f:then>
           <f:else>
-            <f:if condition="!{done}"><p class="tx-slotwise__notice">Online lässt sich dieser Termin nicht mehr absagen.<f:if condition="{config.phone}"> Bitte rufen Sie uns an.<f:render partial="Phone" arguments="{config: config}" /></f:if></p></f:if>
+            <f:if condition="!{done}"><p class="tx-slotwise__notice">{f:translate(key: 'fe.cancel.tooLate', extensionName: 'slotwise')}<f:if condition="{config.phone}"> {f:translate(key: 'fe.callUs', extensionName: 'slotwise')}<f:render partial="Phone" arguments="{config: config}" /></f:if></p></f:if>
           </f:else>
         </f:if>
       </f:then>
       <f:else>
-        <p class="tx-slotwise__notice">Dieser Link ist ungültig.<f:render partial="Phone" arguments="{config: config}" /></p>
+        <p class="tx-slotwise__notice">{f:translate(key: 'fe.invalidLink', extensionName: 'slotwise')}<f:render partial="Phone" arguments="{config: config}" /></p>
       </f:else>
     </f:if>
   </div>
