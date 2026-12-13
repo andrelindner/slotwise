@@ -24,6 +24,16 @@ final class Config
     public const OVERRIDABLE = ['cancelHours' => [0, 168]];
     private const REGISTRY_NAMESPACE = 'tx_slotwise';
 
+    /** Farben der E-Mails: Einstellung => Standardwert */
+    public const MAIL_COLORS = [
+        'mailBackgroundColor' => '#f2f2f0',
+        'mailHeaderColor' => '#2b2b2b',
+        'mailHeaderTextColor' => '#ffffff',
+        'mailButtonColor' => '#2b2b2b',
+        'mailButtonTextColor' => '#ffffff',
+        'mailLinkColor' => '#1a56a8',
+    ];
+
     private function __construct(
         public readonly Site $site,
         private readonly array $values,
@@ -38,6 +48,9 @@ final class Config
             'senderEmail', 'senderName', 'chooseResource', 'resourceLabel', 'phoneRequired', 'bookingPage', 'privacyPage', 'imprintPage',
             'timezone', 'location', 'phone', 'retentionDays', 'buffer',
         ] as $key) {
+            $values[$key] = $settings->get('slotwise.' . $key);
+        }
+        foreach (array_keys(self::MAIL_COLORS) as $key) {
             $values[$key] = $settings->get('slotwise.' . $key);
         }
         foreach (self::overrides($site) as $key => $value) {
@@ -128,7 +141,29 @@ final class Config
         }
     }
 
-    /** Für Templates */
+    /**
+     * Farben für die E-Mail-Templates (Schlüssel ohne Präfix „mail“ und Suffix „Color“, z. B. headerText).
+     * Nur Hex-, rgb()- und rgba()-Werte, damit nichts anderes in die style-Attribute gelangt.
+     */
+    public function mailColors(): array
+    {
+        $colors = [];
+        foreach (self::MAIL_COLORS as $key => $default) {
+            $value = trim((string)($this->values[$key] ?? ''));
+            if (!preg_match('/^(#[0-9a-f]{3,8}|rgba?\([0-9., %]+\))$/i', $value)) {
+                $value = $default;
+            }
+            $colors[lcfirst(substr($key, 4, -5))] = $value;
+        }
+        // Dunkelmodus-Regeln als fertiges CSS, weil Fluid geschweifte Klammern im <style>-Block sonst als Array liest
+        $colors['darkCss'] = sprintf(
+            '.tm-head { background: %1$s !important; color: %2$s !important; } .tm-link { color: %2$s !important; } .tm-btn { background: %3$s !important; color: %4$s !important; }',
+            $colors['header'], $colors['headerText'], $colors['button'], $colors['buttonText']
+        );
+        return $colors;
+    }
+
+        /** Für Templates */
     public function toArray(): array
     {
         return [

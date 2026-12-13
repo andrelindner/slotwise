@@ -123,6 +123,38 @@
         <source>Sender name</source>
         <target>Absendername</target>
       </trans-unit>
+      <trans-unit id="categories.slotwise.mailDesign" approved="yes">
+        <source>E-mail colours</source>
+        <target>Farben der E-Mails</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mailBackgroundColor" approved="yes">
+        <source>Background</source>
+        <target>Hintergrund</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mailHeaderColor" approved="yes">
+        <source>Header bar</source>
+        <target>Kopfzeile</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mailHeaderTextColor" approved="yes">
+        <source>Text in the header bar</source>
+        <target>Schrift in der Kopfzeile</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mailButtonColor" approved="yes">
+        <source>Button</source>
+        <target>Schaltfläche</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mailButtonTextColor" approved="yes">
+        <source>Text on the button</source>
+        <target>Schrift auf der Schaltfläche</target>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mailLinkColor" approved="yes">
+        <source>Links</source>
+        <target>Links</target>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.mailHeaderTextColor" approved="yes">
+        <source>Also used for links when the mail client shows the e-mail in dark mode.</source>
+        <target>Wird im Dunkelmodus des Mailprogramms auch für Links verwendet.</target>
+      </trans-unit>
       <trans-unit id="settings.slotwise.phone" approved="yes">
         <source>Phone for questions</source>
         <target>Telefon für Rückfragen</target>

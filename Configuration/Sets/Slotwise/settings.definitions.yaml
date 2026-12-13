@@ -4,6 +4,8 @@ categories:
     parent: slotwise
   slotwise.mail:
     parent: slotwise
+  slotwise.mailDesign:
+    parent: slotwise
   slotwise.contact:
     parent: slotwise
 
@@ -83,6 +85,30 @@ settings:
     category: slotwise.mail
     type: string
     default: ''
+  slotwise.mailBackgroundColor:
+    category: slotwise.mailDesign
+    type: color
+    default: '#f2f2f0'
+  slotwise.mailHeaderColor:
+    category: slotwise.mailDesign
+    type: color
+    default: '#2b2b2b'
+  slotwise.mailHeaderTextColor:
+    category: slotwise.mailDesign
+    type: color
+    default: '#ffffff'
+  slotwise.mailButtonColor:
+    category: slotwise.mailDesign
+    type: color
+    default: '#2b2b2b'
+  slotwise.mailButtonTextColor:
+    category: slotwise.mailDesign
+    type: color
+    default: '#ffffff'
+  slotwise.mailLinkColor:
+    category: slotwise.mailDesign
+    type: color
+    default: '#1a56a8'
   slotwise.phone:
     category: slotwise.contact
     type: string

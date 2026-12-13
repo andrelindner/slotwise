@@ -93,6 +93,30 @@
       <trans-unit id="settings.slotwise.senderName">
         <source>Sender name</source>
       </trans-unit>
+      <trans-unit id="categories.slotwise.mailDesign">
+        <source>E-mail colours</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mailBackgroundColor">
+        <source>Background</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mailHeaderColor">
+        <source>Header bar</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mailHeaderTextColor">
+        <source>Text in the header bar</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mailButtonColor">
+        <source>Button</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mailButtonTextColor">
+        <source>Text on the button</source>
+      </trans-unit>
+      <trans-unit id="settings.slotwise.mailLinkColor">
+        <source>Links</source>
+      </trans-unit>
+      <trans-unit id="settings.description.slotwise.mailHeaderTextColor">
+        <source>Also used for links when the mail client shows the e-mail in dark mode.</source>
+      </trans-unit>
       <trans-unit id="settings.slotwise.phone">
         <source>Phone for questions</source>
       </trans-unit>

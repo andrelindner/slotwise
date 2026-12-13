@@ -190,6 +190,72 @@ E-mail
 
         Sender name of all e-mails.
 
+..  _configuration-mail-colours:
+
+E-mail colours
+==============
+
+The HTML e-mails use neutral colours by default. Set your own colours
+(hex, ``rgb()`` or ``rgba()``) to match your website. Keep enough
+contrast between text and background.
+
+..  code-block:: yaml
+    :caption: config/sites/<identifier>/settings.yaml
+
+    slotwise:
+      mailHeaderColor: '#3a1a12'
+      mailHeaderTextColor: '#e8c88a'
+      mailButtonColor: '#dab876'
+      mailButtonTextColor: '#3a1a12'
+
+..  confval-menu::
+    :name: slotwise-mail-colours
+    :display: table
+    :type:
+    :default:
+
+    ..  confval:: slotwise.mailBackgroundColor
+        :name: slotwise-mailbackgroundcolor
+        :type: color
+        :default: ``#f2f2f0``
+
+        Background around the e-mail.
+
+    ..  confval:: slotwise.mailHeaderColor
+        :name: slotwise-mailheadercolor
+        :type: color
+        :default: ``#2b2b2b``
+
+        Background of the header bar with the website title.
+
+    ..  confval:: slotwise.mailHeaderTextColor
+        :name: slotwise-mailheadertextcolor
+        :type: color
+        :default: ``#ffffff``
+
+        Text in the header bar. In dark mode of the mail client also used for links, so pick a colour that is readable on a dark background.
+
+    ..  confval:: slotwise.mailButtonColor
+        :name: slotwise-mailbuttoncolor
+        :type: color
+        :default: ``#2b2b2b``
+
+        Background of the button in the e-mail to the business.
+
+    ..  confval:: slotwise.mailButtonTextColor
+        :name: slotwise-mailbuttontextcolor
+        :type: color
+        :default: ``#ffffff``
+
+        Text on that button.
+
+    ..  confval:: slotwise.mailLinkColor
+        :name: slotwise-maillinkcolor
+        :type: color
+        :default: ``#1a56a8``
+
+        Links in the e-mails, for example to view or cancel the appointment.
+
 ..  _configuration-contact:
 
 Details for customers

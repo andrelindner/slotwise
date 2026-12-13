@@ -10,21 +10,19 @@
 <style>
   :root { color-scheme: light dark; supported-color-schemes: light dark; }
   @media (prefers-color-scheme: dark) {
-    .tm-bg { background: #17111a !important; }
-    .tm-card { background: #231a24 !important; border-color: #3d2f3b !important; }
-    .tm-head { background: #2e0a2b !important; color: #e8c88a !important; }
-    .tm-text, .tm-text td, .tm-text p { color: #efe6ea !important; }
-    .tm-muted { color: #b5a6ae !important; }
-    .tm-link { color: #e8c88a !important; }
-    .tm-btn { background: #dab876 !important; color: #2e0a2b !important; }
+    .tm-bg { background: #161616 !important; }
+    .tm-card { background: #222222 !important; border-color: #3a3a3a !important; }
+    .tm-text, .tm-text td, .tm-text p { color: #eeeeee !important; }
+    .tm-muted { color: #b0b0b0 !important; }
+    <f:format.raw>{colors.darkCss}</f:format.raw>
   }
 </style>
 </head>
-<body class="tm-bg" style="margin:0;padding:0;background:#f4efe6;font-family:Arial,Helvetica,sans-serif;color:#2b2226;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="tm-bg" style="background:#f4efe6;"><tr><td align="center" style="padding:24px 12px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="tm-card" style="max-width:560px;background:#ffffff;border:1px solid #e4d9c6;">
-<tr><td class="tm-head" style="padding:20px 24px;background:#2e0a2b;color:#e8c88a;font-size:18px;">{siteTitle}</td></tr>
-<tr><td class="tm-text" style="padding:24px;font-size:16px;line-height:1.5;color:#2b2226;"><f:render section="main" /></td></tr>
+<body class="tm-bg" style="margin:0;padding:0;background:{colors.background};font-family:Arial,Helvetica,sans-serif;color:#222222;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="tm-bg" style="background:{colors.background};"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="tm-card" style="max-width:560px;background:#ffffff;border:1px solid #dddddd;">
+<tr><td class="tm-head" style="padding:20px 24px;background:{colors.header};color:{colors.headerText};font-size:18px;">{siteTitle}</td></tr>
+<tr><td class="tm-text" style="padding:24px;font-size:16px;line-height:1.5;color:#222222;"><f:render section="main" /></td></tr>
 </table>
 </td></tr></table>
 </body>

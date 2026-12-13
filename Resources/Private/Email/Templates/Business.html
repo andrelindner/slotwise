@@ -8,14 +8,14 @@
 </f:switch>
 <f:render partial="Details" arguments="{booking: booking, config: config, showResource: 1, lang: lang}" />
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px;border-collapse:collapse;width:100%;">
-<tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;width:110px;">{f:translate(key: 'mail.name', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;">{booking.name}</td></tr>
-<tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;">{f:translate(key: 'mail.email', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;"><a href="mailto:{booking.email}" class="tm-link" style="color:#7d2a5c;">{booking.email}</a></td></tr>
-<f:if condition="{booking.phone}"><tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;">{f:translate(key: 'mail.phone', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;"><a href="tel:{booking.phone}" class="tm-link" style="color:#7d2a5c;">{booking.phone}</a></td></tr></f:if>
-<f:if condition="{booking.note}"><tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#7a6a70;vertical-align:top;">{f:translate(key: 'mail.note', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;">{booking.note -> f:format.nl2br()}</td></tr></f:if>
+<tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#666666;width:110px;">{f:translate(key: 'mail.name', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;">{booking.name}</td></tr>
+<tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#666666;">{f:translate(key: 'mail.email', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;"><a href="mailto:{booking.email}" class="tm-link" style="color:{colors.link};">{booking.email}</a></td></tr>
+<f:if condition="{booking.phone}"><tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#666666;">{f:translate(key: 'mail.phone', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;"><a href="tel:{booking.phone}" class="tm-link" style="color:{colors.link};">{booking.phone}</a></td></tr></f:if>
+<f:if condition="{booking.note}"><tr><td class="tm-muted" style="padding:6px 12px 6px 0;color:#666666;vertical-align:top;">{f:translate(key: 'mail.note', extensionName: 'slotwise', languageKey: lang)}</td><td style="padding:6px 0;">{booking.note -> f:format.nl2br()}</td></tr></f:if>
 </table>
 <f:if condition="{kind} != 'cancelled'">
-<p><a href="{links.manage}" class="tm-btn" style="display:inline-block;background:#dab876;color:#2e0a2b;padding:12px 22px;text-decoration:none;font-weight:bold;"><f:if condition="{kind} == 'request'"><f:then>{f:translate(key: 'mail.business.confirmOrDecline', extensionName: 'slotwise', languageKey: lang)}</f:then><f:else>{f:translate(key: 'mail.viewOrCancel', extensionName: 'slotwise', languageKey: lang)}</f:else></f:if></a></p>
-<p class="tm-muted" style="font-size:13px;color:#7a6a70;">{f:translate(key: 'mail.business.backendHint', extensionName: 'slotwise', languageKey: lang)}</p>
+<p><a href="{links.manage}" class="tm-btn" style="display:inline-block;background:{colors.button};color:{colors.buttonText};padding:12px 22px;text-decoration:none;font-weight:bold;"><f:if condition="{kind} == 'request'"><f:then>{f:translate(key: 'mail.business.confirmOrDecline', extensionName: 'slotwise', languageKey: lang)}</f:then><f:else>{f:translate(key: 'mail.viewOrCancel', extensionName: 'slotwise', languageKey: lang)}</f:else></f:if></a></p>
+<p class="tm-muted" style="font-size:13px;color:#666666;">{f:translate(key: 'mail.business.backendHint', extensionName: 'slotwise', languageKey: lang)}</p>
 </f:if>
 </f:section>
 </html>

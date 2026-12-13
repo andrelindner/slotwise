@@ -170,6 +170,7 @@ final class Notifier
                 'booking' => Format::booking($booking, $config->timezone(), (string)($resource['title'] ?? '')),
                 'links' => $this->links($config, $booking),
                 'config' => $config->toArray(),
+                'colors' => $config->mailColors(),
                 'siteTitle' => $config->site->getConfiguration()['websiteTitle'] ?? '',
                 'texts' => $texts,
                 'subject' => $texts['subject'] ?? '',

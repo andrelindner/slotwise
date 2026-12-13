@@ -5,13 +5,13 @@
 <f:format.raw>{texts.intro}</f:format.raw>
 <f:render partial="Details" arguments="{booking: booking, config: config, showResource: config.chooseResource, lang: lang}" />
 <f:if condition="{kind} == 'requested' || {kind} == 'confirmed' || {kind} == 'moved'">
-<p class="tm-muted" style="font-size:14px;color:#7a6a70;">{f:translate(key: 'mail.customer.attachment', extensionName: 'slotwise', languageKey: lang)}<f:if condition="{config.cancelHours}"> {f:translate(key: 'mail.customer.cancelUntil', extensionName: 'slotwise', arguments: {0: config.cancelHours}, languageKey: lang)}</f:if></p>
-<p><a href="{links.cancel}" class="tm-link" style="color:#7d2a5c;">{f:translate(key: 'mail.viewOrCancel', extensionName: 'slotwise', languageKey: lang)}</a></p>
+<p class="tm-muted" style="font-size:14px;color:#666666;">{f:translate(key: 'mail.customer.attachment', extensionName: 'slotwise', languageKey: lang)}<f:if condition="{config.cancelHours}"> {f:translate(key: 'mail.customer.cancelUntil', extensionName: 'slotwise', arguments: {0: config.cancelHours}, languageKey: lang)}</f:if></p>
+<p><a href="{links.cancel}" class="tm-link" style="color:{colors.link};">{f:translate(key: 'mail.viewOrCancel', extensionName: 'slotwise', languageKey: lang)}</a></p>
 </f:if>
-<f:if condition="{config.phone}"><p>{f:translate(key: 'mail.customer.questions', extensionName: 'slotwise', languageKey: lang)}<br><a href="tel:{config.phoneRaw}" class="tm-link" style="color:#7d2a5c;white-space:nowrap;"><f:format.raw>{config.phoneHtml}</f:format.raw></a></p></f:if>
+<f:if condition="{config.phone}"><p>{f:translate(key: 'mail.customer.questions', extensionName: 'slotwise', languageKey: lang)}<br><a href="tel:{config.phoneRaw}" class="tm-link" style="color:{colors.link};white-space:nowrap;"><f:format.raw>{config.phoneHtml}</f:format.raw></a></p></f:if>
 <f:format.raw>{texts.outro}</f:format.raw>
 <f:if condition="{links.imprint} || {links.privacy}">
-<p class="tm-muted" style="font-size:13px;color:#7a6a70;margin-top:24px;"><f:if condition="{links.imprint}"><a href="{links.imprint}" class="tm-muted" style="color:#7a6a70;">{f:translate(key: 'mail.imprint', extensionName: 'slotwise', languageKey: lang)}</a></f:if><f:if condition="{links.imprint} && {links.privacy}"> · </f:if><f:if condition="{links.privacy}"><a href="{links.privacy}" class="tm-muted" style="color:#7a6a70;">{f:translate(key: 'mail.privacy', extensionName: 'slotwise', languageKey: lang)}</a></f:if></p>
+<p class="tm-muted" style="font-size:13px;color:#666666;margin-top:24px;"><f:if condition="{links.imprint}"><a href="{links.imprint}" class="tm-muted" style="color:#666666;">{f:translate(key: 'mail.imprint', extensionName: 'slotwise', languageKey: lang)}</a></f:if><f:if condition="{links.imprint} && {links.privacy}"> · </f:if><f:if condition="{links.privacy}"><a href="{links.privacy}" class="tm-muted" style="color:#666666;">{f:translate(key: 'mail.privacy', extensionName: 'slotwise', languageKey: lang)}</a></f:if></p>
 </f:if>
 </f:section>
 </html>

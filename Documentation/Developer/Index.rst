@@ -66,6 +66,9 @@ Available properties: ``--slotwise-accent``, ``--slotwise-accent-ink``,
 The file is loaded after the page CSS, so use a selector with a higher
 specificity such as :css:`html .tx-slotwise` for your overrides.
 
+The colours of the HTML e-mails are not CSS-based but site settings, see
+:ref:`configuration-mail-colours`.
+
 ..  _developer-templates:
 
 Overriding templates
