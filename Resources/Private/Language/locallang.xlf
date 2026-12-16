@@ -84,6 +84,12 @@
       <trans-unit id="fe.form.phone">
         <source>Phone</source>
       </trans-unit>
+      <trans-unit id="fe.form.requiredHint">
+        <source>Fields marked * are required.</source>
+      </trans-unit>
+      <trans-unit id="fe.form.errorsIntro">
+        <source>Please check your details:</source>
+      </trans-unit>
       <trans-unit id="fe.form.privacy">
         <source>I agree that my details will be stored and processed to arrange the appointment.</source>
       </trans-unit>

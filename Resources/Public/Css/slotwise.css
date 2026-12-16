@@ -98,6 +98,9 @@ a.tx-slotwise__day:hover, a.tx-slotwise__day:focus-visible { border-color: var(-
 .tx-slotwise__field.has-error input, .tx-slotwise__field.has-error textarea, .tx-slotwise__check.has-error input { border-color: var(--slotwise-error); outline-color: var(--slotwise-error); }
 .tx-slotwise__field-error { color: var(--slotwise-error); font-size: 14px; margin: 6px 0 0; width: 100%; }
 .tx-slotwise__error { color: var(--slotwise-error); padding: 12px 16px; border: 1px solid var(--slotwise-error); border-radius: var(--slotwise-radius); }
+.tx-slotwise__error p { margin: 0; }
+.tx-slotwise__error ul { margin: 6px 0 0; padding-left: 1.2em; }
+.tx-slotwise__error a { color: inherit; }
 .tx-slotwise__ok { color: var(--slotwise-ok); padding: 12px 16px; border: 1px solid var(--slotwise-ok); border-radius: var(--slotwise-radius); }
 .tx-slotwise__check { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; font-size: 15px; }
 .tx-slotwise__check input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--slotwise-active); }

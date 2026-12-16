@@ -111,6 +111,14 @@
         <source>Phone</source>
         <target>Telefon</target>
       </trans-unit>
+      <trans-unit id="fe.form.requiredHint" approved="yes">
+        <source>Fields marked * are required.</source>
+        <target>Pflichtfelder sind mit * markiert.</target>
+      </trans-unit>
+      <trans-unit id="fe.form.errorsIntro" approved="yes">
+        <source>Please check your details:</source>
+        <target>Bitte prüfen Sie Ihre Angaben:</target>
+      </trans-unit>
       <trans-unit id="fe.form.privacy" approved="yes">
         <source>I agree that my details will be stored and processed to arrange the appointment.</source>
         <target>Ich bin einverstanden, dass meine Angaben zur Terminvereinbarung gespeichert und verarbeitet werden.</target>

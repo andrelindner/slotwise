@@ -16,36 +16,45 @@
     <f:form.hidden name="resource" value="{resource}" />
     <f:form.hidden name="ts" value="{formToken}" />
 
+    <p class="tx-slotwise__small">{f:translate(key: 'fe.form.requiredHint', extensionName: 'slotwise')}</p>
+    <f:if condition="{errors.name} || {errors.email} || {errors.phone} || {errors.note} || {errors.privacy}">
+      <div class="tx-slotwise__error" role="alert">
+        <p>{f:translate(key: 'fe.form.errorsIntro', extensionName: 'slotwise')}</p>
+        <ul>
+          <f:for each="{0: 'name', 1: 'email', 2: 'phone', 3: 'note', 4: 'privacy'}" as="field"><f:if condition="{errors.{field}}"><li><a href="#slotwise-{field}">{errors.{field}}</a></li></f:if></f:for>
+        </ul>
+      </div>
+    </f:if>
     <f:if condition="{errors.form}"><p class="tx-slotwise__error" role="alert">{errors.form}<f:render partial="Phone" arguments="{config: config}" /></p></f:if>
 
     <div class="tx-slotwise__field {f:if(condition: errors.name, then: 'has-error')}">
       <label for="slotwise-name">{f:translate(key: 'fe.form.name', extensionName: 'slotwise')} <span aria-hidden="true">*</span></label>
-      <f:form.textfield id="slotwise-name" name="name" value="{values.name}" required="true" autocomplete="name" additionalAttributes="{aria-describedby: '{f:if(condition: errors.name, then: \'slotwise-name-error\')}'}" />
+      <f:form.textfield id="slotwise-name" name="name" value="{values.name}" required="true" autocomplete="name" additionalAttributes="{aria-invalid: '{f:if(condition: errors.name, then: \'true\', else: \'false\')}', aria-describedby: '{f:if(condition: errors.name, then: \'slotwise-name-error\')}'}" />
       <f:if condition="{errors.name}"><p class="tx-slotwise__field-error" id="slotwise-name-error">{errors.name}</p></f:if>
     </div>
     <div class="tx-slotwise__field {f:if(condition: errors.email, then: 'has-error')}">
       <label for="slotwise-email">{f:translate(key: 'fe.form.email', extensionName: 'slotwise')} <span aria-hidden="true">*</span></label>
-      <f:form.textfield type="email" id="slotwise-email" name="email" value="{values.email}" required="true" autocomplete="email" additionalAttributes="{inputmode: 'email'}" />
-      <f:if condition="{errors.email}"><p class="tx-slotwise__field-error">{errors.email}</p></f:if>
+      <f:form.textfield type="email" id="slotwise-email" name="email" value="{values.email}" required="true" autocomplete="email" additionalAttributes="{aria-invalid: '{f:if(condition: errors.email, then: \'true\', else: \'false\')}', aria-describedby: '{f:if(condition: errors.email, then: \'slotwise-email-error\')}', inputmode: 'email'}" />
+      <f:if condition="{errors.email}"><p class="tx-slotwise__field-error" id="slotwise-email-error">{errors.email}</p></f:if>
     </div>
     <div class="tx-slotwise__field {f:if(condition: errors.phone, then: 'has-error')}">
       <label for="slotwise-phone">{f:translate(key: 'fe.form.phone', extensionName: 'slotwise')} <f:if condition="{config.phoneRequired}"><span aria-hidden="true">*</span></f:if></label>
-      <f:form.textfield type="tel" id="slotwise-phone" name="phone" value="{values.phone}" required="{config.phoneRequired}" autocomplete="tel" />
-      <f:if condition="{errors.phone}"><p class="tx-slotwise__field-error">{errors.phone}</p></f:if>
+      <f:form.textfield type="tel" id="slotwise-phone" name="phone" value="{values.phone}" required="{config.phoneRequired}" autocomplete="tel" additionalAttributes="{aria-invalid: '{f:if(condition: errors.phone, then: \'true\', else: \'false\')}', aria-describedby: '{f:if(condition: errors.phone, then: \'slotwise-phone-error\')}'}" />
+      <f:if condition="{errors.phone}"><p class="tx-slotwise__field-error" id="slotwise-phone-error">{errors.phone}</p></f:if>
     </div>
     <div class="tx-slotwise__field {f:if(condition: errors.note, then: 'has-error')}">
       <label for="slotwise-note">{f:translate(key: 'fe.form.note', extensionName: 'slotwise')}</label>
-      <f:form.textarea id="slotwise-note" name="note" value="{values.note}" rows="3" placeholder="{f:translate(key: 'fe.form.notePlaceholder', extensionName: 'slotwise')}" />
-      <f:if condition="{errors.note}"><p class="tx-slotwise__field-error">{errors.note}</p></f:if>
+      <f:form.textarea id="slotwise-note" name="note" value="{values.note}" rows="3" placeholder="{f:translate(key: 'fe.form.notePlaceholder', extensionName: 'slotwise')}" additionalAttributes="{aria-invalid: '{f:if(condition: errors.note, then: \'true\', else: \'false\')}', aria-describedby: '{f:if(condition: errors.note, then: \'slotwise-note-error\')}'}" />
+      <f:if condition="{errors.note}"><p class="tx-slotwise__field-error" id="slotwise-note-error">{errors.note}</p></f:if>
     </div>
     <div class="tx-slotwise__hp" aria-hidden="true">
       <label for="slotwise-website">Website</label>
       <f:form.textfield id="slotwise-website" name="website" value="" additionalAttributes="{tabindex: '-1', autocomplete: 'off'}" />
     </div>
     <div class="tx-slotwise__check {f:if(condition: errors.privacy, then: 'has-error')}">
-      <f:form.checkbox id="slotwise-privacy" name="privacy" value="1" />
+      <f:form.checkbox id="slotwise-privacy" name="privacy" value="1" additionalAttributes="{aria-invalid: '{f:if(condition: errors.privacy, then: \'true\', else: \'false\')}', aria-describedby: '{f:if(condition: errors.privacy, then: \'slotwise-privacy-error\')}', required: 'required'}" />
       <label for="slotwise-privacy">{f:translate(key: 'fe.form.privacy', extensionName: 'slotwise')}<f:if condition="{config.privacyPage}"> {f:translate(key: 'fe.form.privacyMore', extensionName: 'slotwise')} <f:link.page pageUid="{config.privacyPage}" target="_blank">{f:translate(key: 'fe.form.privacyLink', extensionName: 'slotwise')}<svg class="tx-slotwise__newwin" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span class="tx-slotwise__sr"> {f:translate(key: 'fe.newWindow', extensionName: 'slotwise')}</span></f:link.page>.</f:if> <span aria-hidden="true">*</span></label>
-      <f:if condition="{errors.privacy}"><p class="tx-slotwise__field-error">{errors.privacy}</p></f:if>
+      <f:if condition="{errors.privacy}"><p class="tx-slotwise__field-error" id="slotwise-privacy-error">{errors.privacy}</p></f:if>
     </div>
     <button type="submit" class="tx-slotwise__submit"><f:if condition="{config.instant}"><f:then>{f:translate(key: 'fe.form.submitInstant', extensionName: 'slotwise')}</f:then><f:else>{f:translate(key: 'fe.form.submitRequest', extensionName: 'slotwise')}</f:else></f:if></button>
     <p class="tx-slotwise__small">
