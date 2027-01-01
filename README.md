@@ -16,7 +16,7 @@ businesses. No external service, no cookies, no JavaScript in the frontend.
 
 ## Requirements
 
-TYPO3 14.3, PHP 8.2, MySQL or MariaDB.
+TYPO3 14.3, PHP 8.2, MySQL or MariaDB recommended.
 
 ## Installation
 

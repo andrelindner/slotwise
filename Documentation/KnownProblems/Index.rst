@@ -6,10 +6,9 @@
 Known problems and limits
 ==========================
 
-*   **Database:** the protection against double bookings uses
-    ``GET_LOCK()`` and therefore only works with MySQL and MariaDB. On
-    other databases bookings still work, but two simultaneous bookings of
-    the same slot are not prevented.
+*   **Several web servers:** the protection against double bookings
+    uses ``GET_LOCK()`` on MySQL and MariaDB. On other databases it uses
+    the TYPO3 locking API, which only covers one web server.
 *   **Multilingual content:** labels are translated, but services and
     resources are stored in one language only. E-mails are always sent
     in the default language of the site.

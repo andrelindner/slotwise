@@ -145,8 +145,10 @@ is free as long as at least one suitable resource is free; the first free
 one is assigned.
 
 When a booking is saved, availability is checked again inside the named
-database lock ``tx_slotwise_booking`` (``GET_LOCK()``), so two customers
-cannot get the same slot at the same time.
+lock ``tx_slotwise_booking`` (``GET_LOCK()`` on MySQL and MariaDB, the
+TYPO3 locking API on other databases), so two customers cannot get the
+same slot at the same time. If the lock cannot be acquired within ten
+seconds, the booking is not saved.
 
 ..  _developer-overrides:
 

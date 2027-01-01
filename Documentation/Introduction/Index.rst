@@ -62,5 +62,5 @@ Requirements
 
 *   TYPO3 14.3 or later
 *   PHP 8.2 or later
-*   MySQL or MariaDB for the double-booking lock (see
-    :ref:`known-problems`)
+*   MySQL or MariaDB recommended; other databases work with a
+    double-booking lock for one web server (see :ref:`known-problems`)
