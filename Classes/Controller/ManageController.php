@@ -595,7 +595,6 @@ final class ManageController
         $view = $this->moduleTemplateFactory->create($request);
         $view->setTitle(L10n::t('be.cal.title'));
         $this->pageRenderer->addCssFile('EXT:slotwise/Resources/Public/Css/backend.css');
-        $view->assign('tabs', $this->menu->tabs($tab));
         $config = null;
         foreach ($this->siteFinder->getAllSites() as $site) {
             $candidate = Config::fromSite($site);
@@ -607,9 +606,10 @@ final class ManageController
         if ($config === null) {
             return [$view->assign('notConfigured', true)->renderResponse('Calendar/Index'), null];
         }
-        if (!$GLOBALS['BE_USER']->check('tables_modify', $table)) {
+        if (!Access::canEditTable($table, $config->storagePid())) {
             return [$this->redirect('slotwise', L10n::t('be.msg.noAccess'), ContextualFeedbackSeverity::ERROR), null];
         }
+        $view->assign('tabs', $this->menu->tabs($tab, $config->storagePid()));
         $view->assign('resourceLabel', $config->resourceLabel());
         return [$view, $config];
     }

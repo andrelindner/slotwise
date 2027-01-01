@@ -20,13 +20,19 @@ with:
     ``tx_slotwise_resource``, ``tx_slotwise_hours``,
     ``tx_slotwise_closure``, ``tx_slotwise_mailtext``
 *   **DB mount:** the booking folder
+*   **Page permissions** of the booking folder (module
+    :guilabel:`Permissions`): :guilabel:`Show page` and
+    :guilabel:`Edit content` for the group
 
-Each management tab is only shown if the user may modify its table:
-:guilabel:`Services` and :guilabel:`Settings` need
+Each management tab is only shown if the user may modify its table in
+the booking folder: :guilabel:`Services` and :guilabel:`Settings` need
 ``tx_slotwise_service``, :guilabel:`Team & rooms` needs
 ``tx_slotwise_resource``, :guilabel:`Holidays & closures` needs
 ``tx_slotwise_closure`` and :guilabel:`E-mails` needs
-``tx_slotwise_mailtext``. The calendar needs ``tx_slotwise_booking``.
+``tx_slotwise_mailtext``. Seeing the calendar needs read access to
+``tx_slotwise_booking`` and :guilabel:`Show page` on the booking folder;
+adding and changing appointments needs modify access and
+:guilabel:`Edit content` as well. Admins may do everything.
 
 Optionally set :typoscript:`setup.override.startModule = slotwise` in
 the user TSconfig of the group, so these users start in the calendar.

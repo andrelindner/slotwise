@@ -60,6 +60,9 @@ final class CalendarController
         if ($config === null) {
             return $this->notConfigured($view);
         }
+        if (!Access::canReadBookings($config->storagePid())) {
+            return $this->noAccess($view, $config);
+        }
         $pid = $config->storagePid();
         $tz = $config->timezone();
         $query = $request->getQueryParams();
@@ -211,7 +214,7 @@ final class CalendarController
             : Format::numericDate($first);
 
         return $view->assignMultiple([
-            'tabs' => $this->menu->tabs('calendar'),
+            'tabs' => $this->menu->tabs('calendar', $pid),
             'mode' => $mode,
             'explicitView' => $explicitView,
             'title' => $title,
@@ -243,6 +246,9 @@ final class CalendarController
         $config = $this->config();
         if ($config === null) {
             return $this->notConfigured($view);
+        }
+        if (!Access::canReadBookings($config->storagePid())) {
+            return $this->noAccess($view, $config);
         }
         $query = $request->getQueryParams();
         $tz = $config->timezone();
@@ -287,7 +293,7 @@ final class CalendarController
             return $this->notConfigured($view);
         }
         $returnUrl = $this->returnUrl($request);
-        if (!$this->backendUser()->check('tables_modify', 'tx_slotwise_booking')) {
+        if (!Access::canEditBookings($config->storagePid())) {
             $this->flash(L10n::t('be.msg.noEditAccess'), ContextualFeedbackSeverity::ERROR);
             return new RedirectResponse($returnUrl);
         }
@@ -357,7 +363,7 @@ final class CalendarController
     {
         $config = $this->config();
         $returnUrl = $this->returnUrl($request);
-        if ($config === null || !$this->backendUser()->check('tables_modify', 'tx_slotwise_booking')) {
+        if ($config === null || !Access::canEditBookings($config->storagePid())) {
             $this->flash(L10n::t('be.msg.noEditAccess'), ContextualFeedbackSeverity::ERROR);
             return new RedirectResponse($returnUrl);
         }
@@ -443,6 +449,16 @@ final class CalendarController
     private function notConfigured(ModuleTemplate $view): ResponseInterface
     {
         return $view->assign('notConfigured', true)->renderResponse('Calendar/Index');
+    }
+
+    /** The user may not see the bookings: first section the user may manage, otherwise a notice */
+    private function noAccess(ModuleTemplate $view, Config $config): ResponseInterface
+    {
+        $url = $this->menu->firstAllowedUrl($config->storagePid());
+        if ($url !== null) {
+            return new RedirectResponse($url);
+        }
+        return $view->assignMultiple(['notConfigured' => true, 'noAccess' => true])->renderResponse('Calendar/Index');
     }
 
     /** Erste Site mit eingestelltem Ordner für die Terminbuchung */

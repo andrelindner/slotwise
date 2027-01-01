@@ -7,9 +7,18 @@
 <f:if condition="{notConfigured}">
     <f:then>
         <h1>{f:translate(key: 'be.cal.title', extensionName: 'slotwise')}</h1>
-        <f:be.infobox state="1" title="{f:translate(key: 'be.cal.notConfigured', extensionName: 'slotwise')}">
-            {f:translate(key: 'be.cal.notConfiguredText', extensionName: 'slotwise')}
-        </f:be.infobox>
+        <f:if condition="{noAccess}">
+            <f:then>
+                <f:be.infobox state="2" title="{f:translate(key: 'be.msg.noAccess', extensionName: 'slotwise')}">
+                    {f:translate(key: 'be.cal.noAccessText', extensionName: 'slotwise')}
+                </f:be.infobox>
+            </f:then>
+            <f:else>
+                <f:be.infobox state="1" title="{f:translate(key: 'be.cal.notConfigured', extensionName: 'slotwise')}">
+                    {f:translate(key: 'be.cal.notConfiguredText', extensionName: 'slotwise')}
+                </f:be.infobox>
+            </f:else>
+        </f:if>
     </f:then>
     <f:else>
         <f:asset.module identifier="@andrelindner/slotwise/calendar.js" />

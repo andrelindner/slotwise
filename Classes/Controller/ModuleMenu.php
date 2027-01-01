@@ -8,7 +8,8 @@ use AndreLindner\Slotwise\Domain\L10n;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 
 /**
- * Tabs of the appointments module. Management tabs only for users who may modify the respective table.
+ * Tabs of the appointments module. The calendar only for users who may see the bookings,
+ * management tabs only for users who may modify the respective table in the booking folder.
  */
 final class ModuleMenu
 {
@@ -23,15 +24,31 @@ final class ModuleMenu
 
     public function __construct(private readonly UriBuilder $uriBuilder) {}
 
-    public function tabs(string $active): array
+    public function tabs(string $active, int $pid): array
     {
         $tabs = [];
         foreach (self::TABS as $key => [$title, $route, $table]) {
-            if ($key !== 'calendar' && !$GLOBALS['BE_USER']->check('tables_modify', $table)) {
+            if (!self::allowed($key, $table, $pid)) {
                 continue;
             }
             $tabs[] = ['title' => L10n::t($title), 'url' => (string)$this->uriBuilder->buildUriFromRoute($route), 'active' => $key === $active];
         }
         return count($tabs) > 1 ? $tabs : [];
+    }
+
+    /** URL of the first management tab the user may open, or null */
+    public function firstAllowedUrl(int $pid): ?string
+    {
+        foreach (self::TABS as $key => [, $route, $table]) {
+            if ($key !== 'calendar' && self::allowed($key, $table, $pid)) {
+                return (string)$this->uriBuilder->buildUriFromRoute($route);
+            }
+        }
+        return null;
+    }
+
+    private static function allowed(string $key, string $table, int $pid): bool
+    {
+        return $key === 'calendar' ? Access::canReadBookings($pid) : Access::canEditTable($table, $pid);
     }
 }
