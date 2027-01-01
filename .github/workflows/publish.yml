@@ -14,6 +14,9 @@ on:
         description: 'Existing tag to publish, e.g. v0.1.0'
         required: true
 
+permissions:
+  contents: read
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -49,8 +52,9 @@ jobs:
           extensions: intl, mbstring, json, zip, curl
           tools: composer:v2
 
+      # Fixed version, so a new release of tailor cannot change what runs with the TYPO3 token
       - name: Install tailor
-        run: composer global require typo3/tailor --prefer-dist --no-progress
+        run: composer global require typo3/tailor:2.1.0 --prefer-dist --no-progress
 
       - name: Publish to TER
         run: php ~/.composer/vendor/bin/tailor ter:publish --comment "$COMMENT" "$VERSION"
