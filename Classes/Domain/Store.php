@@ -4,17 +4,29 @@ declare(strict_types=1);
 
 namespace AndreLindner\Slotwise\Domain;
 
+use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 use TYPO3\CMS\Core\Database\Query\Restriction\DeletedRestriction;
+use TYPO3\CMS\Core\Locking\LockFactory;
+use TYPO3\CMS\Core\Locking\LockingStrategyInterface;
 
 /**
  * Datenbankzugriff der Terminbuchung.
  */
 final class Store
 {
-    public function __construct(private readonly ConnectionPool $pool) {}
+    private const LOCK_NAME = 'tx_slotwise_booking';
+    private const LOCK_SECONDS = 10;
+
+    /** Lock of the TYPO3 locking API while held (databases other than MySQL/MariaDB) */
+    private ?LockingStrategyInterface $locker = null;
+
+    public function __construct(
+        private readonly ConnectionPool $pool,
+        private readonly LockFactory $lockFactory,
+    ) {}
 
     /** Leistungen mit ihren Varianten (Dauer/Preis) */
     public function services(int $pid): array
@@ -221,20 +233,43 @@ final class Store
             ->executeStatement();
     }
 
-    /** Sperrt die Buchung neuer Termine gegen gleichzeitige Anfragen (MySQL/MariaDB) */
+    /**
+     * Locks the booking of new appointments against simultaneous requests.
+     * MySQL/MariaDB: GET_LOCK(), which also works with several web servers; other databases: TYPO3 locking API.
+     *
+     * @throws \RuntimeException if the lock cannot be acquired; then nothing may be saved
+     */
     public function lock(): void
     {
-        try {
-            $this->pool->getConnectionForTable('tx_slotwise_booking')->executeQuery("SELECT GET_LOCK('tx_slotwise_booking', 10)");
-        } catch (\Throwable) {
+        $connection = $this->pool->getConnectionForTable('tx_slotwise_booking');
+        if ($connection->getDatabasePlatform() instanceof AbstractMySQLPlatform) {
+            $acquired = $connection->executeQuery('SELECT GET_LOCK(?, ?)', [self::LOCK_NAME, self::LOCK_SECONDS])->fetchOne();
+            if ((int)$acquired !== 1) {
+                throw new \RuntimeException('Could not lock the bookings', 1767225601);
+            }
+            return;
         }
+        $locker = $this->lockFactory->createLocker(self::LOCK_NAME);
+        if (!$locker->acquire()) {
+            throw new \RuntimeException('Could not lock the bookings', 1767225602);
+        }
+        $this->locker = $locker;
     }
 
     public function unlock(): void
     {
-        try {
-            $this->pool->getConnectionForTable('tx_slotwise_booking')->executeQuery("SELECT RELEASE_LOCK('tx_slotwise_booking')");
-        } catch (\Throwable) {
+        if ($this->locker !== null) {
+            $this->locker->release();
+            $this->locker = null;
+            return;
+        }
+        $connection = $this->pool->getConnectionForTable('tx_slotwise_booking');
+        if ($connection->getDatabasePlatform() instanceof AbstractMySQLPlatform) {
+            try {
+                $connection->executeQuery('SELECT RELEASE_LOCK(?)', [self::LOCK_NAME]);
+            } catch (\Throwable) {
+                // MySQL releases the lock anyway when the connection closes; do not hide an earlier error
+            }
         }
     }
 
